@@ -4,715 +4,715 @@
 #include "../../emu_hostlib.h"
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float)" },
-	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 2 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 3 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "float" },
-	/* 4 */ { EMU_HL_FUNCTION, 0, 1, 2, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int)" },
-	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 6 */ { EMU_HL_FUNCTION, 0, 7, 4, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned int, unsigned long, unsigned int)" },
-	/* 7 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "unsigned char" },
-	/* 8 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "unsigned long" },
-	/* 9 */ { EMU_HL_FUNCTION, 0, 1, 7, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int)" },
-	/* 10 */ { EMU_HL_FUNCTION, 0, 1, 8, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int)" },
-	/* 11 */ { EMU_HL_FUNCTION, 0, 1, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const char *)" },
-	/* 12 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 13 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 14 */ { EMU_HL_FUNCTION, 0, 1, 12, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 15 */ { EMU_HL_FUNCTION, 0, 1, 18, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 16 */ { EMU_HL_FUNCTION, 0, 1, 27, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 17 */ { EMU_HL_FUNCTION, 0, 1, 39, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void (void)" },
-	/* 18 */ { EMU_HL_FUNCTION, 0, 7, 39, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (int, const unsigned int *, unsigned char *)" },
-	/* 19 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned int *" },
-	/* 20 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "const unsigned int" },
-	/* 21 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char *" },
-	/* 22 */ { EMU_HL_FUNCTION, 0, 1, 42, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (int)" },
-	/* 23 */ { EMU_HL_FUNCTION, 0, 1, 43, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, unsigned int, unsigned int)" },
-	/* 24 */ { EMU_HL_FUNCTION, 0, 2, 49, 13, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int, const unsigned int *, const unsigned long *, unsigned int, unsigned int, unsigned int, unsigned int, long, long, long, int, const unsigned int *, const unsigned long *)" },
-	/* 25 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned long *" },
-	/* 26 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "const unsigned long" },
-	/* 27 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 28 */ { EMU_HL_FUNCTION, 0, 2, 62, 23, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int, const unsigned int *, const unsigned long *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int, int, const unsigned int *, const unsigned long *)" },
-	/* 29 */ { EMU_HL_FUNCTION, 0, 1, 85, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int)" },
-	/* 30 */ { EMU_HL_FUNCTION, 0, 1, 88, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const char *)" },
-	/* 31 */ { EMU_HL_FUNCTION, 0, 1, 91, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, long)" },
-	/* 32 */ { EMU_HL_FUNCTION, 0, 1, 95, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, long, long)" },
-	/* 33 */ { EMU_HL_FUNCTION, 0, 1, 100, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const unsigned int *)" },
-	/* 34 */ { EMU_HL_FUNCTION, 0, 1, 104, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const unsigned int *, const long *, const long *)" },
-	/* 35 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const long *" },
-	/* 36 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const long" },
-	/* 37 */ { EMU_HL_FUNCTION, 0, 1, 110, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, const char *)" },
-	/* 38 */ { EMU_HL_FUNCTION, 0, 1, 114, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned char, int, unsigned int, unsigned int)" },
-	/* 39 */ { EMU_HL_FUNCTION, 0, 1, 121, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned char, int, unsigned int, int)" },
-	/* 40 */ { EMU_HL_FUNCTION, 0, 1, 128, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned int *)" },
-	/* 41 */ { EMU_HL_FUNCTION, 0, 2, 131, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, unsigned int)" },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 2, 133, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int)" },
-	/* 43 */ { EMU_HL_FUNCTION, 0, 2, 134, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, unsigned int, unsigned int)" },
-	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 137, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, long, int)" },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 1, 141, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned int *, const long *, const int *)" },
-	/* 46 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const int *" },
-	/* 47 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "const int" },
-	/* 48 */ { EMU_HL_FUNCTION, 0, 1, 146, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 151, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (signed char, signed char, signed char)" },
-	/* 50 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "signed char" },
-	/* 51 */ { EMU_HL_FUNCTION, 0, 1, 154, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const signed char *)" },
-	/* 52 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 53, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const signed char *" },
-	/* 53 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const signed char" },
-	/* 54 */ { EMU_HL_FUNCTION, 0, 1, 155, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (double, double, double)" },
-	/* 55 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "double" },
-	/* 56 */ { EMU_HL_FUNCTION, 0, 1, 158, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const double *)" },
-	/* 57 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 58, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const double *" },
-	/* 58 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "const double" },
-	/* 59 */ { EMU_HL_FUNCTION, 0, 1, 159, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float)" },
-	/* 60 */ { EMU_HL_FUNCTION, 0, 1, 162, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const float *)" },
-	/* 61 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 62, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const float *" },
-	/* 62 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "const float" },
-	/* 63 */ { EMU_HL_FUNCTION, 0, 1, 163, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int)" },
-	/* 64 */ { EMU_HL_FUNCTION, 0, 1, 166, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const int *)" },
-	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 167, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (short, short, short)" },
-	/* 66 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "short" },
-	/* 67 */ { EMU_HL_FUNCTION, 0, 1, 170, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const short *)" },
-	/* 68 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 69, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const short *" },
-	/* 69 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "const short" },
-	/* 70 */ { EMU_HL_FUNCTION, 0, 1, 171, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const void *)" },
-	/* 71 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 72, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void *" },
-	/* 72 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const void" },
-	/* 73 */ { EMU_HL_FUNCTION, 0, 1, 174, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, float, float, float, float, const unsigned char *)" },
-	/* 74 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char *" },
-	/* 75 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const unsigned char" },
-	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 181, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int, int, int, const unsigned char *)" },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 188, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float, float)" },
-	/* 78 */ { EMU_HL_FUNCTION, 0, 1, 192, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int)" },
-	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 196, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 200, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int, int, int, int, int, unsigned int, unsigned int)" },
-	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 210, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, int, int, int, unsigned int, unsigned int)" },
-	/* 82 */ { EMU_HL_FUNCTION, 0, 1, 222, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned long, long)" },
-	/* 83 */ { EMU_HL_FUNCTION, 0, 1, 226, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned long)" },
-	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 229, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, const void *, unsigned int)" },
-	/* 85 */ { EMU_HL_FUNCTION, 0, 1, 233, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long, unsigned char)" },
-	/* 86 */ { EMU_HL_FUNCTION, 0, 1, 237, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int)" },
-	/* 87 */ { EMU_HL_FUNCTION, 0, 1, 240, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long, void *, unsigned int)" },
-	/* 88 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 89 */ { EMU_HL_FUNCTION, 0, 1, 245, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, unsigned int, unsigned long)" },
-	/* 90 */ { EMU_HL_FUNCTION, 0, 1, 249, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long, const void *)" },
-	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 253, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const void *)" },
-	/* 92 */ { EMU_HL_FUNCTION, 0, 1, 256, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, const void *)" },
-	/* 93 */ { EMU_HL_FUNCTION, 0, 1, 261, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, long, long, unsigned int, unsigned int, const void *)" },
-	/* 94 */ { EMU_HL_FUNCTION, 0, 1, 268, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, float, int)" },
-	/* 95 */ { EMU_HL_FUNCTION, 0, 1, 272, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const float *)" },
-	/* 96 */ { EMU_HL_FUNCTION, 0, 1, 275, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const int *)" },
-	/* 97 */ { EMU_HL_FUNCTION, 0, 1, 278, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (double)" },
-	/* 98 */ { EMU_HL_FUNCTION, 0, 1, 279, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (float)" },
-	/* 99 */ { EMU_HL_FUNCTION, 0, 1, 280, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, float, int)" },
-	/* 100 */ { EMU_HL_FUNCTION, 0, 1, 285, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const float *)" },
-	/* 101 */ { EMU_HL_FUNCTION, 0, 1, 289, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const int *)" },
-	/* 102 */ { EMU_HL_FUNCTION, 0, 1, 293, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned int, const void *)" },
-	/* 103 */ { EMU_HL_FUNCTION, 0, 1, 298, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 104 */ { EMU_HL_FUNCTION, 0, 1, 309, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned int *, const unsigned long *)" },
-	/* 105 */ { EMU_HL_FUNCTION, 0, 2, 312, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct __GLsync *, unsigned int, unsigned long)" },
-	/* 106 */ { EMU_HL_POINTER, 0, 107, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct __GLsync *" },
-	/* 107 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct __GLsync" },
-	/* 108 */ { EMU_HL_FUNCTION, 0, 1, 315, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const double *)" },
-	/* 109 */ { EMU_HL_FUNCTION, 0, 1, 317, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const float *)" },
-	/* 110 */ { EMU_HL_FUNCTION, 0, 1, 319, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const int *)" },
-	/* 111 */ { EMU_HL_FUNCTION, 0, 1, 321, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float, float, float, float)" },
-	/* 112 */ { EMU_HL_FUNCTION, 0, 1, 327, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const float *, const float *)" },
-	/* 113 */ { EMU_HL_FUNCTION, 0, 1, 329, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned short, unsigned short, unsigned short)" },
-	/* 114 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "unsigned short" },
-	/* 115 */ { EMU_HL_FUNCTION, 0, 1, 332, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned short *)" },
-	/* 116 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 117, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned short *" },
-	/* 117 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "const unsigned short" },
-	/* 118 */ { EMU_HL_FUNCTION, 0, 1, 333, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char, unsigned char, unsigned char)" },
-	/* 119 */ { EMU_HL_FUNCTION, 0, 1, 336, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned char *)" },
-	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 337, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *)" },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 1, 338, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (signed char, signed char, signed char, signed char)" },
-	/* 122 */ { EMU_HL_FUNCTION, 0, 1, 342, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (double, double, double, double)" },
-	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 346, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float, float, float, float, float, float, float, float)" },
-	/* 124 */ { EMU_HL_FUNCTION, 0, 1, 356, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const float *, const float *, const float *)" },
-	/* 125 */ { EMU_HL_FUNCTION, 0, 1, 359, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned short, unsigned short, unsigned short, unsigned short)" },
-	/* 126 */ { EMU_HL_FUNCTION, 0, 1, 363, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (short, short, short, short)" },
-	/* 127 */ { EMU_HL_FUNCTION, 0, 1, 367, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char, unsigned char, unsigned char, unsigned char)" },
-	/* 128 */ { EMU_HL_FUNCTION, 0, 1, 371, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char, unsigned char, unsigned char, unsigned char, float, float)" },
-	/* 129 */ { EMU_HL_FUNCTION, 0, 1, 377, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned char *, const float *)" },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 1, 379, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)" },
-	/* 131 */ { EMU_HL_FUNCTION, 0, 1, 386, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, int)" },
-	/* 132 */ { EMU_HL_FUNCTION, 0, 1, 389, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 133 */ { EMU_HL_FUNCTION, 0, 1, 396, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 134 */ { EMU_HL_FUNCTION, 0, 1, 406, 13, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 135 */ { EMU_HL_FUNCTION, 0, 1, 419, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned char, unsigned char, unsigned char, unsigned char)" },
-	/* 136 */ { EMU_HL_FUNCTION, 0, 1, 424, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const unsigned int *)" },
-	/* 137 */ { EMU_HL_FUNCTION, 0, 1, 426, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, int, const void *)" },
-	/* 138 */ { EMU_HL_FUNCTION, 0, 1, 430, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, int, int, const void *)" },
-	/* 139 */ { EMU_HL_FUNCTION, 0, 1, 435, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, int, const void **, int)" },
-	/* 140 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void **" },
-	/* 141 */ { EMU_HL_FUNCTION, 0, 1, 440, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const void **)" },
-	/* 142 */ { EMU_HL_FUNCTION, 0, 1, 443, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 143 */ { EMU_HL_FUNCTION, 0, 1, 449, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, unsigned int, const void *)" },
-	/* 144 */ { EMU_HL_FUNCTION, 0, 1, 455, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const float *)" },
-	/* 145 */ { EMU_HL_FUNCTION, 0, 1, 458, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const int *)" },
-	/* 146 */ { EMU_HL_FUNCTION, 0, 1, 461, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char)" },
-	/* 147 */ { EMU_HL_FUNCTION, 0, 1, 471, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const char *const *, const int *)" },
-	/* 148 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 149, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *const *" },
-	/* 149 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *const" },
-	/* 150 */ { EMU_HL_FUNCTION, 0, 1, 475, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, int, const void *)" },
-	/* 151 */ { EMU_HL_FUNCTION, 0, 1, 483, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, const void *)" },
-	/* 152 */ { EMU_HL_FUNCTION, 0, 1, 492, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, int, const void *)" },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 1, 502, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, unsigned int, int, const void *)" },
-	/* 154 */ { EMU_HL_FUNCTION, 0, 1, 510, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, unsigned int, int, const void *)" },
-	/* 155 */ { EMU_HL_FUNCTION, 0, 1, 520, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, int, int, unsigned int, int, const void *)" },
-	/* 156 */ { EMU_HL_FUNCTION, 0, 1, 532, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, const void *)" },
-	/* 157 */ { EMU_HL_FUNCTION, 0, 1, 539, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, int, const void *)" },
-	/* 158 */ { EMU_HL_FUNCTION, 0, 1, 547, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, int, int, const void *)" },
-	/* 159 */ { EMU_HL_FUNCTION, 0, 1, 556, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, unsigned int, int, const void *)" },
-	/* 160 */ { EMU_HL_FUNCTION, 0, 1, 563, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, unsigned int, int, const void *)" },
-	/* 161 */ { EMU_HL_FUNCTION, 0, 1, 572, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, unsigned int, int, const void *)" },
-	/* 162 */ { EMU_HL_FUNCTION, 0, 1, 583, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 163 */ { EMU_HL_FUNCTION, 0, 1, 590, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, float)" },
-	/* 164 */ { EMU_HL_FUNCTION, 0, 1, 593, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, long, long, long)" },
-	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 598, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int)" },
-	/* 166 */ { EMU_HL_FUNCTION, 0, 1, 603, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int)" },
-	/* 167 */ { EMU_HL_FUNCTION, 0, 1, 608, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int)" },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 1, 614, 15, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int)" },
-	/* 169 */ { EMU_HL_FUNCTION, 0, 1, 629, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, int, int)" },
-	/* 170 */ { EMU_HL_FUNCTION, 0, 1, 637, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, int)" },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 1, 646, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int)" },
-	/* 172 */ { EMU_HL_FUNCTION, 0, 1, 653, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, int, int)" },
-	/* 173 */ { EMU_HL_FUNCTION, 0, 1, 662, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, int, int, int)" },
-	/* 174 */ { EMU_HL_FUNCTION, 0, 1, 672, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int, unsigned int)" },
-	/* 175 */ { EMU_HL_FUNCTION, 0, 1, 677, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, int)" },
-	/* 176 */ { EMU_HL_FUNCTION, 0, 1, 684, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, int, int)" },
-	/* 177 */ { EMU_HL_FUNCTION, 0, 1, 692, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int)" },
-	/* 178 */ { EMU_HL_FUNCTION, 0, 1, 698, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int)" },
-	/* 179 */ { EMU_HL_FUNCTION, 0, 1, 706, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, int)" },
-	/* 180 */ { EMU_HL_FUNCTION, 0, 1, 715, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, const float *)" },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 1, 722, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const float *)" },
-	/* 182 */ { EMU_HL_FUNCTION, 0, 1, 724, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int *)" },
-	/* 183 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int *" },
-	/* 184 */ { EMU_HL_FUNCTION, 0, 1, 726, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int *)" },
-	/* 185 */ { EMU_HL_FUNCTION, 0, 2, 728, 0, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void)" },
-	/* 186 */ { EMU_HL_FUNCTION, 0, 1, 728, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int *)" },
-	/* 187 */ { EMU_HL_FUNCTION, 0, 2, 731, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, const char *)" },
-	/* 188 */ { EMU_HL_FUNCTION, 0, 2, 733, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, int, const char *const *)" },
-	/* 189 */ { EMU_HL_FUNCTION, 0, 106, 736, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct __GLsync *(struct _cl_context *, struct _cl_event *, unsigned int)" },
-	/* 190 */ { EMU_HL_POINTER, 0, 191, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _cl_context *" },
-	/* 191 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _cl_context" },
-	/* 192 */ { EMU_HL_POINTER, 0, 193, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _cl_event *" },
-	/* 193 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _cl_event" },
-	/* 194 */ { EMU_HL_FUNCTION, 0, 1, 739, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double *)" },
-	/* 195 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "double *" },
-	/* 196 */ { EMU_HL_FUNCTION, 0, 1, 741, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float *)" },
-	/* 197 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "float *" },
-	/* 198 */ { EMU_HL_FUNCTION, 0, 1, 750, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (void (*)(unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *), const void *)" },
-	/* 199 */ { EMU_HL_POINTER, 0, 200, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *)" },
-	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 743, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *)" },
-	/* 201 */ { EMU_HL_FUNCTION, 0, 1, 758, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (void (*)(unsigned int, unsigned int, unsigned int, int, const char *, void *), void *)" },
-	/* 202 */ { EMU_HL_POINTER, 0, 203, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(unsigned int, unsigned int, unsigned int, int, const char *, void *)" },
-	/* 203 */ { EMU_HL_FUNCTION, 0, 1, 752, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const char *, void *)" },
-	/* 204 */ { EMU_HL_FUNCTION, 0, 1, 760, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, unsigned char)" },
-	/* 205 */ { EMU_HL_FUNCTION, 0, 1, 766, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const unsigned int *, unsigned char)" },
-	/* 206 */ { EMU_HL_FUNCTION, 0, 1, 771, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, int, const char *)" },
-	/* 207 */ { EMU_HL_FUNCTION, 0, 1, 777, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const char *)" },
-	/* 208 */ { EMU_HL_FUNCTION, 0, 1, 782, 14, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double, double, int, int, double, double, int, int, double, double, int, int, const double *)" },
-	/* 209 */ { EMU_HL_FUNCTION, 0, 1, 796, 14, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, int, int, float, float, int, int, float, float, int, int, const float *)" },
-	/* 210 */ { EMU_HL_FUNCTION, 0, 1, 810, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned int *)" },
-	/* 211 */ { EMU_HL_FUNCTION, 0, 1, 812, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const char *)" },
-	/* 212 */ { EMU_HL_FUNCTION, 0, 1, 814, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const unsigned int *)" },
-	/* 213 */ { EMU_HL_FUNCTION, 0, 1, 817, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const int *)" },
-	/* 214 */ { EMU_HL_FUNCTION, 0, 1, 819, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct __GLsync *)" },
-	/* 215 */ { EMU_HL_FUNCTION, 0, 1, 820, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (double, double)" },
-	/* 216 */ { EMU_HL_FUNCTION, 0, 1, 822, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char)" },
-	/* 217 */ { EMU_HL_FUNCTION, 0, 1, 823, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const double *)" },
-	/* 218 */ { EMU_HL_FUNCTION, 0, 1, 826, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double, double)" },
-	/* 219 */ { EMU_HL_FUNCTION, 0, 1, 829, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float)" },
-	/* 220 */ { EMU_HL_FUNCTION, 0, 1, 831, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int)" },
-	/* 221 */ { EMU_HL_FUNCTION, 0, 1, 833, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (long)" },
-	/* 222 */ { EMU_HL_FUNCTION, 0, 1, 834, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int)" },
-	/* 223 */ { EMU_HL_FUNCTION, 0, 1, 837, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const void *)" },
-	/* 224 */ { EMU_HL_FUNCTION, 0, 1, 839, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int)" },
-	/* 225 */ { EMU_HL_FUNCTION, 0, 1, 843, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, unsigned int)" },
-	/* 226 */ { EMU_HL_FUNCTION, 0, 1, 848, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const unsigned long *, const int *, unsigned int)" },
-	/* 227 */ { EMU_HL_FUNCTION, 0, 1, 852, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const long *, const int *, unsigned int)" },
-	/* 228 */ { EMU_HL_FUNCTION, 0, 1, 857, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned long *, const int *, const unsigned int *, const unsigned int *, unsigned int)" },
-	/* 229 */ { EMU_HL_FUNCTION, 0, 1, 862, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const long *, const int *, const unsigned int *, const unsigned int *, unsigned int)" },
-	/* 230 */ { EMU_HL_FUNCTION, 0, 1, 868, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, const void *)" },
-	/* 231 */ { EMU_HL_FUNCTION, 0, 1, 872, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, const void *, int)" },
-	/* 232 */ { EMU_HL_FUNCTION, 0, 1, 877, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *)" },
-	/* 233 */ { EMU_HL_FUNCTION, 0, 1, 880, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, const void *, int, unsigned int)" },
-	/* 234 */ { EMU_HL_FUNCTION, 0, 1, 886, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, const void *, int, int)" },
-	/* 235 */ { EMU_HL_FUNCTION, 0, 1, 892, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, const void *, int, int, unsigned int)" },
-	/* 236 */ { EMU_HL_FUNCTION, 0, 1, 899, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, unsigned int, unsigned int, const void *)" },
-	/* 237 */ { EMU_HL_FUNCTION, 0, 1, 904, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int)" },
-	/* 238 */ { EMU_HL_FUNCTION, 0, 1, 909, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int)" },
-	/* 239 */ { EMU_HL_FUNCTION, 0, 1, 913, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, unsigned int, const void *)" },
-	/* 240 */ { EMU_HL_FUNCTION, 0, 1, 919, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, unsigned int, const void *, int)" },
-	/* 241 */ { EMU_HL_FUNCTION, 0, 1, 926, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, float, float, float, float, float, float, float, float, float)" },
-	/* 242 */ { EMU_HL_FUNCTION, 0, 1, 937, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned long, unsigned int, float, float, float, float, float, float, float, float, float)" },
-	/* 243 */ { EMU_HL_FUNCTION, 0, 1, 948, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, void *)" },
-	/* 244 */ { EMU_HL_FUNCTION, 0, 1, 950, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, void *, const int *)" },
-	/* 245 */ { EMU_HL_FUNCTION, 0, 1, 953, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const void *)" },
-	/* 246 */ { EMU_HL_FUNCTION, 0, 1, 955, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const unsigned char *)" },
-	/* 247 */ { EMU_HL_FUNCTION, 0, 1, 958, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned char **, int)" },
-	/* 248 */ { EMU_HL_POINTER, 0, 74, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char **" },
-	/* 249 */ { EMU_HL_FUNCTION, 0, 1, 961, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, float *)" },
-	/* 250 */ { EMU_HL_FUNCTION, 0, 1, 964, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const int *)" },
-	/* 251 */ { EMU_HL_FUNCTION, 0, 106, 967, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct __GLsync *(unsigned int, unsigned int)" },
-	/* 252 */ { EMU_HL_FUNCTION, 0, 5, 969, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (unsigned int *)" },
-	/* 253 */ { EMU_HL_FUNCTION, 0, 1, 970, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long)" },
-	/* 254 */ { EMU_HL_FUNCTION, 0, 1, 973, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, void *)" },
-	/* 255 */ { EMU_HL_FUNCTION, 0, 1, 975, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const void **, int)" },
-	/* 256 */ { EMU_HL_FUNCTION, 0, 1, 979, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned short)" },
-	/* 257 */ { EMU_HL_FUNCTION, 0, 1, 980, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, const float *)" },
-	/* 258 */ { EMU_HL_FUNCTION, 0, 1, 984, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, int)" },
-	/* 259 */ { EMU_HL_FUNCTION, 0, 1, 989, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, int, int)" },
-	/* 260 */ { EMU_HL_FUNCTION, 0, 1, 995, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, unsigned int)" },
-	/* 261 */ { EMU_HL_FUNCTION, 0, 1, 1000, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int, int)" },
-	/* 262 */ { EMU_HL_FUNCTION, 0, 1, 1006, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (double, double, double, double, double, double)" },
-	/* 263 */ { EMU_HL_FUNCTION, 0, 1, 1012, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int, int, int)" },
-	/* 264 */ { EMU_HL_FUNCTION, 0, 2, 1018, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int)" },
-	/* 265 */ { EMU_HL_FUNCTION, 0, 1, 1019, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int *)" },
-	/* 266 */ { EMU_HL_FUNCTION, 0, 1, 1022, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int *)" },
-	/* 267 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 268 */ { EMU_HL_FUNCTION, 0, 2, 1024, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 269 */ { EMU_HL_FUNCTION, 0, 1, 1028, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int *)" },
-	/* 270 */ { EMU_HL_FUNCTION, 0, 1, 1032, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int *, int *, unsigned int *, char *)" },
-	/* 271 */ { EMU_HL_POINTER, 0, 272, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 272 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 273 */ { EMU_HL_FUNCTION, 0, 1, 1039, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int *, char *)" },
-	/* 274 */ { EMU_HL_FUNCTION, 0, 1, 1045, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, int *)" },
-	/* 275 */ { EMU_HL_FUNCTION, 0, 1, 1050, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int *, char *)" },
-	/* 276 */ { EMU_HL_FUNCTION, 0, 1, 1055, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned int *, unsigned int, int *)" },
-	/* 277 */ { EMU_HL_FUNCTION, 0, 1, 1060, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, float *)" },
-	/* 278 */ { EMU_HL_FUNCTION, 0, 1, 1063, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int *)" },
-	/* 279 */ { EMU_HL_FUNCTION, 0, 1, 1066, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int *, unsigned int *)" },
-	/* 280 */ { EMU_HL_FUNCTION, 0, 5, 1070, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (unsigned int, const char *)" },
-	/* 281 */ { EMU_HL_FUNCTION, 0, 1, 1072, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned char *)" },
-	/* 282 */ { EMU_HL_FUNCTION, 0, 1, 1075, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned char *)" },
-	/* 283 */ { EMU_HL_FUNCTION, 0, 1, 1077, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, long *)" },
-	/* 284 */ { EMU_HL_POINTER, 0, 285, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long *" },
-	/* 285 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "long" },
-	/* 286 */ { EMU_HL_FUNCTION, 0, 1, 1080, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned long *)" },
-	/* 287 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long *" },
-	/* 288 */ { EMU_HL_FUNCTION, 0, 1, 1083, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, void **)" },
-	/* 289 */ { EMU_HL_POINTER, 0, 88, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void **" },
-	/* 290 */ { EMU_HL_FUNCTION, 0, 1, 1086, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long, void *)" },
-	/* 291 */ { EMU_HL_FUNCTION, 0, 1, 1090, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int *)" },
-	/* 292 */ { EMU_HL_FUNCTION, 0, 1, 1092, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, void *)" },
-	/* 293 */ { EMU_HL_FUNCTION, 0, 1, 1096, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, float *)" },
-	/* 294 */ { EMU_HL_FUNCTION, 0, 1, 1101, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, float *)" },
-	/* 295 */ { EMU_HL_FUNCTION, 0, 1, 1105, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, void *)" },
-	/* 296 */ { EMU_HL_FUNCTION, 0, 1, 1109, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, void *)" },
-	/* 297 */ { EMU_HL_FUNCTION, 0, 1, 1112, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, void *)" },
-	/* 298 */ { EMU_HL_FUNCTION, 0, 1, 1116, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, int, void *)" },
-	/* 299 */ { EMU_HL_FUNCTION, 0, 1, 1126, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, float *)" },
-	/* 300 */ { EMU_HL_FUNCTION, 0, 2, 1128, 8, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, int, unsigned int *, unsigned int *, unsigned int *, unsigned int *, int *, char *)" },
-	/* 301 */ { EMU_HL_FUNCTION, 0, 2, 1136, 7, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, int, unsigned int *, unsigned int *, unsigned int *, int *, char *)" },
-	/* 302 */ { EMU_HL_FUNCTION, 0, 1, 1143, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, double *)" },
-	/* 303 */ { EMU_HL_FUNCTION, 0, 1, 1146, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int *)" },
-	/* 304 */ { EMU_HL_FUNCTION, 0, 1, 1147, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (float *)" },
-	/* 305 */ { EMU_HL_FUNCTION, 0, 1, 1148, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, int, float *)" },
-	/* 306 */ { EMU_HL_FUNCTION, 0, 1, 1154, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned char, unsigned int, unsigned int, void *)" },
-	/* 307 */ { EMU_HL_FUNCTION, 0, 8, 1159, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (unsigned int, int, unsigned char, int, unsigned int)" },
-	/* 308 */ { EMU_HL_FUNCTION, 0, 1, 1164, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int *, char *)" },
-	/* 309 */ { EMU_HL_FUNCTION, 0, 5, 1168, 0, { 0, 0, 0 }, { 0, 0, 0 }, "int (void)" },
-	/* 310 */ { EMU_HL_FUNCTION, 0, 1, 1168, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long *)" },
-	/* 311 */ { EMU_HL_FUNCTION, 0, 1, 1170, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long *)" },
-	/* 312 */ { EMU_HL_FUNCTION, 0, 1, 1172, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int *)" },
-	/* 313 */ { EMU_HL_FUNCTION, 0, 1, 1178, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, long *)" },
-	/* 314 */ { EMU_HL_FUNCTION, 0, 1, 1183, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int *)" },
-	/* 315 */ { EMU_HL_FUNCTION, 0, 1, 1188, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int, unsigned char, void *)" },
-	/* 316 */ { EMU_HL_FUNCTION, 0, 1, 1195, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, unsigned int *)" },
-	/* 317 */ { EMU_HL_FUNCTION, 0, 1, 1200, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, double *)" },
-	/* 318 */ { EMU_HL_FUNCTION, 0, 1, 1204, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, unsigned int, void *)" },
-	/* 319 */ { EMU_HL_FUNCTION, 0, 1, 1210, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, float *)" },
-	/* 320 */ { EMU_HL_FUNCTION, 0, 1, 1215, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int *)" },
-	/* 321 */ { EMU_HL_FUNCTION, 0, 1, 1220, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int *)" },
-	/* 322 */ { EMU_HL_FUNCTION, 0, 1, 1224, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const char *, int, int *, char *)" },
-	/* 323 */ { EMU_HL_FUNCTION, 0, 1, 1229, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const char *, unsigned int, int *)" },
-	/* 324 */ { EMU_HL_FUNCTION, 0, 1, 1233, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const void *, int, int *, char *)" },
-	/* 325 */ { EMU_HL_FUNCTION, 0, 3, 1237, 3, { 0, 0, 0 }, { 0, 0, 0 }, "float (unsigned int, int, int)" },
-	/* 326 */ { EMU_HL_FUNCTION, 0, 1, 1240, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, float *)" },
-	/* 327 */ { EMU_HL_FUNCTION, 0, 1, 1245, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, const void *, unsigned int, int, float *)" },
-	/* 328 */ { EMU_HL_FUNCTION, 0, 1, 1252, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, const void *, unsigned int, float, float, unsigned int, float *)" },
-	/* 329 */ { EMU_HL_FUNCTION, 0, 1, 1261, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, char *, unsigned int, char *, unsigned int *, unsigned int *, unsigned int *, unsigned int *, unsigned long *)" },
-	/* 330 */ { EMU_HL_FUNCTION, 0, 1, 1272, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int *, int *)" },
-	/* 331 */ { EMU_HL_FUNCTION, 0, 1, 1277, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int *, int *, int, unsigned int *)" },
-	/* 332 */ { EMU_HL_FUNCTION, 0, 1, 1282, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int *, int, unsigned int *)" },
-	/* 333 */ { EMU_HL_FUNCTION, 0, 1, 1285, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, void *, unsigned int *)" },
-	/* 334 */ { EMU_HL_FUNCTION, 0, 1, 1290, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (char *, unsigned int *)" },
-	/* 335 */ { EMU_HL_FUNCTION, 0, 1, 1292, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, char *, unsigned int *, unsigned int *, unsigned int *, unsigned int *)" },
-	/* 336 */ { EMU_HL_FUNCTION, 0, 1, 1299, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned short *)" },
-	/* 337 */ { EMU_HL_POINTER, 0, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short *" },
-	/* 338 */ { EMU_HL_FUNCTION, 0, 1, 1301, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int *)" },
-	/* 339 */ { EMU_HL_FUNCTION, 0, 1, 1304, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, void **)" },
-	/* 340 */ { EMU_HL_FUNCTION, 0, 1, 1306, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char *)" },
-	/* 341 */ { EMU_HL_FUNCTION, 0, 1, 1307, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int *, unsigned int *, void *)" },
-	/* 342 */ { EMU_HL_FUNCTION, 0, 1, 1312, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *, double *)" },
-	/* 343 */ { EMU_HL_FUNCTION, 0, 1, 1316, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *, float *)" },
-	/* 344 */ { EMU_HL_FUNCTION, 0, 2, 1320, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, unsigned int, const char *)" },
-	/* 345 */ { EMU_HL_FUNCTION, 0, 5, 1323, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (unsigned int, unsigned int, const char *)" },
-	/* 346 */ { EMU_HL_FUNCTION, 0, 1, 1326, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, int, int *, float *)" },
-	/* 347 */ { EMU_HL_FUNCTION, 0, 1, 1334, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, int, int *, int *)" },
-	/* 348 */ { EMU_HL_FUNCTION, 0, 1, 1342, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, void *)" },
-	/* 349 */ { EMU_HL_FUNCTION, 0, 1, 1345, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, void *, void *, void *)" },
-	/* 350 */ { EMU_HL_FUNCTION, 0, 1, 1351, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int *, int *)" },
-	/* 351 */ { EMU_HL_FUNCTION, 0, 114, 1355, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned short (unsigned int)" },
-	/* 352 */ { EMU_HL_FUNCTION, 0, 74, 1356, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const unsigned char *(unsigned int)" },
-	/* 353 */ { EMU_HL_FUNCTION, 0, 74, 1357, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const unsigned char *(unsigned int, unsigned int)" },
-	/* 354 */ { EMU_HL_FUNCTION, 0, 1, 1359, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct __GLsync *, unsigned int, int, int *, int *)" },
-	/* 355 */ { EMU_HL_FUNCTION, 0, 1, 1364, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned int, void *)" },
-	/* 356 */ { EMU_HL_FUNCTION, 0, 1, 1369, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, float *)" },
-	/* 357 */ { EMU_HL_FUNCTION, 0, 1, 1373, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int *)" },
-	/* 358 */ { EMU_HL_FUNCTION, 0, 8, 1377, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (unsigned int)" },
-	/* 359 */ { EMU_HL_FUNCTION, 0, 1, 1378, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned int, int, void *)" },
-	/* 360 */ { EMU_HL_FUNCTION, 0, 8, 1384, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (unsigned int, unsigned int)" },
-	/* 361 */ { EMU_HL_FUNCTION, 0, 1, 1386, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, int, void *)" },
-	/* 362 */ { EMU_HL_FUNCTION, 0, 1, 1398, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, long *)" },
-	/* 363 */ { EMU_HL_FUNCTION, 0, 5, 1402, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (unsigned int, int)" },
-	/* 364 */ { EMU_HL_FUNCTION, 0, 1, 1404, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const char *const *, unsigned int *)" },
-	/* 365 */ { EMU_HL_FUNCTION, 0, 27, 1408, 2, { 0, 0, 0 }, { 0, 0, 0 }, "long (unsigned int, int)" },
-	/* 366 */ { EMU_HL_FUNCTION, 0, 1, 1410, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, double *)" },
-	/* 367 */ { EMU_HL_FUNCTION, 0, 1, 1413, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, float *)" },
-	/* 368 */ { EMU_HL_FUNCTION, 0, 1, 1416, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, long *)" },
-	/* 369 */ { EMU_HL_FUNCTION, 0, 1, 1419, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned long *)" },
-	/* 370 */ { EMU_HL_FUNCTION, 0, 1, 1422, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, void **)" },
-	/* 371 */ { EMU_HL_FUNCTION, 0, 372, 1426, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (*(const char *))(void)" },
-	/* 372 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(void)" },
-	/* 373 */ { EMU_HL_FUNCTION, 0, 1, 1427, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, void *)" },
-	/* 374 */ { EMU_HL_FUNCTION, 0, 1, 1432, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned char, unsigned int, unsigned int, int, void *)" },
-	/* 375 */ { EMU_HL_FUNCTION, 0, 1, 1438, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, double *)" },
-	/* 376 */ { EMU_HL_FUNCTION, 0, 1, 1442, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, float *)" },
-	/* 377 */ { EMU_HL_FUNCTION, 0, 1, 1446, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int *)" },
-	/* 378 */ { EMU_HL_FUNCTION, 0, 1, 1450, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned short *)" },
-	/* 379 */ { EMU_HL_FUNCTION, 0, 1, 1453, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned char *)" },
-	/* 380 */ { EMU_HL_FUNCTION, 0, 1, 1455, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, void *, int, void *, void *)" },
-	/* 381 */ { EMU_HL_FUNCTION, 0, 1, 1463, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, double *)" },
-	/* 382 */ { EMU_HL_FUNCTION, 0, 1, 1467, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, float *)" },
-	/* 383 */ { EMU_HL_FUNCTION, 0, 1, 1471, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, long *)" },
-	/* 384 */ { EMU_HL_FUNCTION, 0, 1, 1475, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int *)" },
-	/* 385 */ { EMU_HL_FUNCTION, 0, 1, 1479, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, unsigned long *)" },
-	/* 386 */ { EMU_HL_FUNCTION, 0, 1, 1483, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, unsigned int *)" },
-	/* 387 */ { EMU_HL_FUNCTION, 0, 1, 1487, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (signed char)" },
-	/* 388 */ { EMU_HL_FUNCTION, 0, 1, 1488, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (short)" },
-	/* 389 */ { EMU_HL_FUNCTION, 0, 1, 1489, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned char)" },
-	/* 390 */ { EMU_HL_FUNCTION, 0, 1, 1493, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned int, int)" },
-	/* 391 */ { EMU_HL_FUNCTION, 0, 1, 1497, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned int, void *)" },
-	/* 392 */ { EMU_HL_FUNCTION, 0, 1, 1501, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned int, const void *)" },
-	/* 393 */ { EMU_HL_FUNCTION, 0, 106, 1505, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct __GLsync *(unsigned int, long, unsigned int)" },
-	/* 394 */ { EMU_HL_FUNCTION, 0, 1, 1508, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, const void *)" },
-	/* 395 */ { EMU_HL_FUNCTION, 0, 1, 1512, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, float)" },
-	/* 396 */ { EMU_HL_FUNCTION, 0, 1, 1516, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned int *, int, int, int, int)" },
-	/* 397 */ { EMU_HL_FUNCTION, 0, 7, 1523, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned int)" },
-	/* 398 */ { EMU_HL_FUNCTION, 0, 7, 1524, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned int, unsigned int)" },
-	/* 399 */ { EMU_HL_FUNCTION, 0, 7, 1526, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned long)" },
-	/* 400 */ { EMU_HL_FUNCTION, 0, 7, 1527, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (int, const char *)" },
-	/* 401 */ { EMU_HL_FUNCTION, 0, 7, 1529, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned int, unsigned int, float, float)" },
-	/* 402 */ { EMU_HL_FUNCTION, 0, 7, 1533, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned int, float, float)" },
-	/* 403 */ { EMU_HL_FUNCTION, 0, 7, 1536, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct __GLsync *)" },
-	/* 404 */ { EMU_HL_FUNCTION, 0, 1, 1537, 17, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int)" },
-	/* 405 */ { EMU_HL_FUNCTION, 0, 1, 1554, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, long, long, const void *)" },
-	/* 406 */ { EMU_HL_FUNCTION, 0, 1, 1559, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const char *)" },
-	/* 407 */ { EMU_HL_FUNCTION, 0, 1, 1563, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned short)" },
-	/* 408 */ { EMU_HL_FUNCTION, 0, 1, 1565, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void **, const int *, const unsigned int *, const unsigned int *, unsigned int)" },
-	/* 409 */ { EMU_HL_FUNCTION, 0, 1, 1572, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const unsigned char *)" },
-	/* 410 */ { EMU_HL_FUNCTION, 0, 1, 1576, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned long)" },
-	/* 411 */ { EMU_HL_FUNCTION, 0, 1, 1577, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned long, unsigned int)" },
-	/* 412 */ { EMU_HL_FUNCTION, 0, 1, 1579, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double, double, int, int, const double *)" },
-	/* 413 */ { EMU_HL_FUNCTION, 0, 1, 1585, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, int, int, const float *)" },
-	/* 414 */ { EMU_HL_FUNCTION, 0, 1, 1591, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double, double, int, int, double, double, int, int, const double *)" },
-	/* 415 */ { EMU_HL_FUNCTION, 0, 1, 1601, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, int, int, float, float, int, int, const float *)" },
-	/* 416 */ { EMU_HL_FUNCTION, 0, 1, 1611, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, int, int)" },
-	/* 417 */ { EMU_HL_FUNCTION, 0, 88, 1621, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(unsigned int, unsigned int)" },
-	/* 418 */ { EMU_HL_FUNCTION, 0, 88, 1623, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void *(unsigned int, long, long, unsigned int)" },
-	/* 419 */ { EMU_HL_FUNCTION, 0, 1, 1627, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned char, const void *)" },
-	/* 420 */ { EMU_HL_FUNCTION, 0, 1, 1636, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, double, double)" },
-	/* 421 */ { EMU_HL_FUNCTION, 0, 1, 1639, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, float, float)" },
-	/* 422 */ { EMU_HL_FUNCTION, 0, 1, 1642, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, double, double, int, double, double)" },
-	/* 423 */ { EMU_HL_FUNCTION, 0, 1, 1648, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, float, float, int, float, float)" },
-	/* 424 */ { EMU_HL_FUNCTION, 0, 1, 1654, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int, int)" },
-	/* 425 */ { EMU_HL_FUNCTION, 0, 88, 1659, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(unsigned int)" },
-	/* 426 */ { EMU_HL_FUNCTION, 0, 88, 1660, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void *(unsigned int, int, unsigned int, int *, unsigned int *)" },
-	/* 427 */ { EMU_HL_FUNCTION, 0, 1, 1665, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, double, double, int, int, const double *)" },
-	/* 428 */ { EMU_HL_FUNCTION, 0, 1, 1672, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, float, float, int, int, const float *)" },
-	/* 429 */ { EMU_HL_FUNCTION, 0, 1, 1679, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, double, double, int, int, double, double, int, int, const double *)" },
-	/* 430 */ { EMU_HL_FUNCTION, 0, 1, 1690, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, float, float, int, int, float, float, int, int, const float *)" },
-	/* 431 */ { EMU_HL_FUNCTION, 0, 1, 1701, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double, double, double, double, double, double)" },
-	/* 432 */ { EMU_HL_FUNCTION, 0, 1, 1708, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned char *)" },
-	/* 433 */ { EMU_HL_FUNCTION, 0, 1, 1710, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned short *)" },
-	/* 434 */ { EMU_HL_FUNCTION, 0, 1, 1712, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double, double, double, double)" },
-	/* 435 */ { EMU_HL_FUNCTION, 0, 1, 1717, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, float, float)" },
-	/* 436 */ { EMU_HL_FUNCTION, 0, 1, 1722, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double, double, double)" },
-	/* 437 */ { EMU_HL_FUNCTION, 0, 1, 1726, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, float)" },
-	/* 438 */ { EMU_HL_FUNCTION, 0, 1, 1730, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned char)" },
-	/* 439 */ { EMU_HL_FUNCTION, 0, 1, 1733, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const int *, const int *, int)" },
-	/* 440 */ { EMU_HL_FUNCTION, 0, 1, 1737, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const void *, int, int)" },
-	/* 441 */ { EMU_HL_FUNCTION, 0, 1, 1741, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const void *, int, int, int, int)" },
-	/* 442 */ { EMU_HL_FUNCTION, 0, 1, 1747, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const void *, int, int, int)" },
-	/* 443 */ { EMU_HL_FUNCTION, 0, 1, 1752, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const void *, long, int, int)" },
-	/* 444 */ { EMU_HL_FUNCTION, 0, 1, 1757, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const int *, unsigned int, const void *const *, int)" },
-	/* 445 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 446, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void *const *" },
-	/* 446 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 72, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void *const" },
-	/* 447 */ { EMU_HL_FUNCTION, 0, 1, 1762, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const int *, unsigned int, const void *const *, int, const int *)" },
-	/* 448 */ { EMU_HL_FUNCTION, 0, 1, 1768, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *, int, int)" },
-	/* 449 */ { EMU_HL_FUNCTION, 0, 1, 1773, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *, int, int, int, int)" },
-	/* 450 */ { EMU_HL_FUNCTION, 0, 1, 1780, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *, int, int, int)" },
-	/* 451 */ { EMU_HL_FUNCTION, 0, 1, 1786, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *, long, int, int)" },
-	/* 452 */ { EMU_HL_FUNCTION, 0, 1, 1792, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (long, long, int, int)" },
-	/* 453 */ { EMU_HL_FUNCTION, 0, 1, 1796, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (long, int, int)" },
-	/* 454 */ { EMU_HL_FUNCTION, 0, 1, 1799, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, const int *, const int *, int)" },
-	/* 455 */ { EMU_HL_FUNCTION, 0, 1, 1805, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *, const int *, const int *, int, int)" },
-	/* 456 */ { EMU_HL_FUNCTION, 0, 1, 1810, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *, const int *, unsigned int, const void *const *, int, int)" },
-	/* 457 */ { EMU_HL_FUNCTION, 0, 1, 1816, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, signed char)" },
-	/* 458 */ { EMU_HL_FUNCTION, 0, 1, 1818, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const signed char *)" },
-	/* 459 */ { EMU_HL_FUNCTION, 0, 1, 1820, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, double)" },
-	/* 460 */ { EMU_HL_FUNCTION, 0, 1, 1822, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned short)" },
-	/* 461 */ { EMU_HL_FUNCTION, 0, 1, 1824, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const unsigned short *)" },
-	/* 462 */ { EMU_HL_FUNCTION, 0, 1, 1826, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, short)" },
-	/* 463 */ { EMU_HL_FUNCTION, 0, 1, 1828, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const short *)" },
-	/* 464 */ { EMU_HL_FUNCTION, 0, 1, 1830, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, signed char, signed char)" },
-	/* 465 */ { EMU_HL_FUNCTION, 0, 1, 1833, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float)" },
-	/* 466 */ { EMU_HL_FUNCTION, 0, 1, 1836, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned short, unsigned short)" },
-	/* 467 */ { EMU_HL_FUNCTION, 0, 1, 1839, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, short, short)" },
-	/* 468 */ { EMU_HL_FUNCTION, 0, 1, 1842, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, signed char, signed char, signed char)" },
-	/* 469 */ { EMU_HL_FUNCTION, 0, 1, 1846, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned short, unsigned short, unsigned short)" },
-	/* 470 */ { EMU_HL_FUNCTION, 0, 1, 1850, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, short, short, short)" },
-	/* 471 */ { EMU_HL_FUNCTION, 0, 1, 1854, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, signed char, signed char, signed char, signed char)" },
-	/* 472 */ { EMU_HL_FUNCTION, 0, 1, 1859, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned short, unsigned short, unsigned short, unsigned short)" },
-	/* 473 */ { EMU_HL_FUNCTION, 0, 1, 1864, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, short, short, short, short)" },
-	/* 474 */ { EMU_HL_FUNCTION, 0, 1, 1869, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, const void *)" },
-	/* 475 */ { EMU_HL_FUNCTION, 0, 1, 1874, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, const int *)" },
-	/* 476 */ { EMU_HL_FUNCTION, 0, 1, 1878, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, double)" },
-	/* 477 */ { EMU_HL_FUNCTION, 0, 1, 1882, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, const double *)" },
-	/* 478 */ { EMU_HL_FUNCTION, 0, 1, 1886, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 479 */ { EMU_HL_FUNCTION, 0, 1, 1895, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 480 */ { EMU_HL_FUNCTION, 0, 1, 1905, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 481 */ { EMU_HL_FUNCTION, 0, 1, 1916, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, const unsigned int *)" },
-	/* 482 */ { EMU_HL_FUNCTION, 0, 1, 1920, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 483 */ { EMU_HL_FUNCTION, 0, 1, 1928, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 484 */ { EMU_HL_FUNCTION, 0, 1, 1940, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, long, long, long)" },
-	/* 485 */ { EMU_HL_FUNCTION, 0, 1, 1947, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const float *)" },
-	/* 486 */ { EMU_HL_FUNCTION, 0, 1, 1952, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned long *)" },
-	/* 487 */ { EMU_HL_FUNCTION, 0, 1, 1956, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, float, float)" },
-	/* 488 */ { EMU_HL_FUNCTION, 0, 1, 1960, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, double, double, double, double)" },
-	/* 489 */ { EMU_HL_FUNCTION, 0, 1, 1967, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, float, float, float, float)" },
-	/* 490 */ { EMU_HL_FUNCTION, 0, 1, 1974, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int, int, int)" },
-	/* 491 */ { EMU_HL_FUNCTION, 0, 1, 1981, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const int *)" },
-	/* 492 */ { EMU_HL_FUNCTION, 0, 1, 1986, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const unsigned int *)" },
-	/* 493 */ { EMU_HL_FUNCTION, 0, 1, 1991, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, const void *)" },
-	/* 494 */ { EMU_HL_FUNCTION, 0, 1, 1996, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int)" },
-	/* 495 */ { EMU_HL_FUNCTION, 0, 1, 2000, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int)" },
-	/* 496 */ { EMU_HL_FUNCTION, 0, 1, 2005, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, unsigned int, int, int)" },
-	/* 497 */ { EMU_HL_FUNCTION, 0, 1, 2011, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const char *, int, const char *)" },
-	/* 498 */ { EMU_HL_FUNCTION, 0, 2, 2016, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int, const void *, unsigned int)" },
-	/* 499 */ { EMU_HL_FUNCTION, 0, 1, 2019, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const void **)" },
-	/* 500 */ { EMU_HL_FUNCTION, 0, 1, 2021, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const void *, int, const char *)" },
-	/* 501 */ { EMU_HL_FUNCTION, 0, 1, 2024, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *, int, unsigned int, const void *)" },
-	/* 502 */ { EMU_HL_FUNCTION, 0, 2, 2030, 8, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, unsigned int, const void *, unsigned int, unsigned int, int, unsigned int, float)" },
-	/* 503 */ { EMU_HL_FUNCTION, 0, 2, 2038, 6, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, const void *, unsigned int, unsigned int, float, unsigned int *)" },
-	/* 504 */ { EMU_HL_FUNCTION, 0, 1, 2044, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *, unsigned int, unsigned int, int, unsigned int, unsigned int, float)" },
-	/* 505 */ { EMU_HL_FUNCTION, 0, 1, 2053, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *, unsigned int, int, unsigned int, const void *, unsigned int, unsigned int, float)" },
-	/* 506 */ { EMU_HL_FUNCTION, 0, 2, 2063, 9, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, unsigned int, long, const void *, int, unsigned int, int, unsigned int, float)" },
-	/* 507 */ { EMU_HL_FUNCTION, 0, 1, 2072, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int)" },
-	/* 508 */ { EMU_HL_FUNCTION, 0, 1, 2075, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const void *)" },
-	/* 509 */ { EMU_HL_FUNCTION, 0, 1, 2079, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, const unsigned char *, int, unsigned int, const void *)" },
-	/* 510 */ { EMU_HL_FUNCTION, 0, 1, 2087, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, unsigned int, const void *)" },
-	/* 511 */ { EMU_HL_FUNCTION, 0, 1, 2092, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned short *)" },
-	/* 512 */ { EMU_HL_FUNCTION, 0, 7, 2095, 8, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned int, int, int, float, float *, float *, float *, float *)" },
-	/* 513 */ { EMU_HL_FUNCTION, 0, 5, 2103, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (int *)" },
-	/* 514 */ { EMU_HL_FUNCTION, 0, 1, 2104, 13, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 515 */ { EMU_HL_FUNCTION, 0, 1, 2117, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 516 */ { EMU_HL_FUNCTION, 0, 1, 2128, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float, float, float, float, float, float)" },
-	/* 517 */ { EMU_HL_FUNCTION, 0, 1, 2136, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned int *, const float *)" },
-	/* 518 */ { EMU_HL_FUNCTION, 0, 1, 2139, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned int *, const int *)" },
-	/* 519 */ { EMU_HL_FUNCTION, 0, 1, 2142, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const void *, int)" },
-	/* 520 */ { EMU_HL_FUNCTION, 0, 1, 2146, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, double, double, double, double)" },
-	/* 521 */ { EMU_HL_FUNCTION, 0, 1, 2152, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const double *)" },
-	/* 522 */ { EMU_HL_FUNCTION, 0, 1, 2155, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, float, float, float, float)" },
-	/* 523 */ { EMU_HL_FUNCTION, 0, 1, 2161, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *, double, double, double, double)" },
-	/* 524 */ { EMU_HL_FUNCTION, 0, 1, 2168, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *, const double *)" },
-	/* 525 */ { EMU_HL_FUNCTION, 0, 1, 2172, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *, float, float, float, float)" },
-	/* 526 */ { EMU_HL_FUNCTION, 0, 1, 2179, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *, const float *)" },
-	/* 527 */ { EMU_HL_FUNCTION, 0, 1, 2183, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const double *)" },
-	/* 528 */ { EMU_HL_FUNCTION, 0, 1, 2187, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, const float *)" },
-	/* 529 */ { EMU_HL_FUNCTION, 0, 1, 2192, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, double)" },
-	/* 530 */ { EMU_HL_FUNCTION, 0, 1, 2195, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, const double *)" },
-	/* 531 */ { EMU_HL_FUNCTION, 0, 1, 2199, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, float)" },
-	/* 532 */ { EMU_HL_FUNCTION, 0, 1, 2202, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, const float *)" },
-	/* 533 */ { EMU_HL_FUNCTION, 0, 1, 2206, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, long)" },
-	/* 534 */ { EMU_HL_FUNCTION, 0, 1, 2209, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, const long *)" },
-	/* 535 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 536, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const long *" },
-	/* 536 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "const long" },
-	/* 537 */ { EMU_HL_FUNCTION, 0, 1, 2213, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, const int *)" },
-	/* 538 */ { EMU_HL_FUNCTION, 0, 1, 2217, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned long)" },
-	/* 539 */ { EMU_HL_FUNCTION, 0, 1, 2220, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, const unsigned long *)" },
-	/* 540 */ { EMU_HL_FUNCTION, 0, 1, 2224, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, const unsigned int *)" },
-	/* 541 */ { EMU_HL_FUNCTION, 0, 1, 2228, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, double, double)" },
-	/* 542 */ { EMU_HL_FUNCTION, 0, 1, 2232, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, float, float)" },
-	/* 543 */ { EMU_HL_FUNCTION, 0, 1, 2236, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, long, long)" },
-	/* 544 */ { EMU_HL_FUNCTION, 0, 1, 2240, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned int)" },
-	/* 545 */ { EMU_HL_FUNCTION, 0, 1, 2244, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned long, unsigned long)" },
-	/* 546 */ { EMU_HL_FUNCTION, 0, 1, 2248, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, double, double, double)" },
-	/* 547 */ { EMU_HL_FUNCTION, 0, 1, 2253, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, float, float, float)" },
-	/* 548 */ { EMU_HL_FUNCTION, 0, 1, 2258, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, long, long, long)" },
-	/* 549 */ { EMU_HL_FUNCTION, 0, 1, 2263, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned int, unsigned int)" },
-	/* 550 */ { EMU_HL_FUNCTION, 0, 1, 2268, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned long, unsigned long, unsigned long)" },
-	/* 551 */ { EMU_HL_FUNCTION, 0, 1, 2273, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, double, double, double, double)" },
-	/* 552 */ { EMU_HL_FUNCTION, 0, 1, 2279, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, float, float, float, float)" },
-	/* 553 */ { EMU_HL_FUNCTION, 0, 1, 2285, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, long, long, long, long)" },
-	/* 554 */ { EMU_HL_FUNCTION, 0, 1, 2291, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 555 */ { EMU_HL_FUNCTION, 0, 1, 2297, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned long, unsigned long, unsigned long, unsigned long)" },
-	/* 556 */ { EMU_HL_FUNCTION, 0, 1, 2303, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, unsigned char, const double *)" },
-	/* 557 */ { EMU_HL_FUNCTION, 0, 1, 2308, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, unsigned char, const float *)" },
-	/* 558 */ { EMU_HL_FUNCTION, 0, 2, 2313, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int *, int *)" },
-	/* 559 */ { EMU_HL_FUNCTION, 0, 5, 2315, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (unsigned int, int, unsigned int, int *)" },
-	/* 560 */ { EMU_HL_FUNCTION, 0, 1, 2319, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (short, short)" },
-	/* 561 */ { EMU_HL_FUNCTION, 0, 1, 2321, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned char)" },
-	/* 562 */ { EMU_HL_FUNCTION, 0, 1, 2323, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int, unsigned int, unsigned int, void *)" },
-	/* 563 */ { EMU_HL_FUNCTION, 0, 1, 2330, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, int, int, unsigned int, unsigned int, int, void *)" },
-	/* 564 */ { EMU_HL_FUNCTION, 0, 1, 2338, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const double *, const double *)" },
-	/* 565 */ { EMU_HL_FUNCTION, 0, 1, 2340, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const int *, const int *)" },
-	/* 566 */ { EMU_HL_FUNCTION, 0, 1, 2342, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const short *, const short *)" },
-	/* 567 */ { EMU_HL_FUNCTION, 0, 7, 2344, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (unsigned int, unsigned long)" },
-	/* 568 */ { EMU_HL_FUNCTION, 0, 5, 2346, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (unsigned int)" },
-	/* 569 */ { EMU_HL_FUNCTION, 0, 1, 2347, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const void **)" },
-	/* 570 */ { EMU_HL_FUNCTION, 0, 1, 2350, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, float, float, float, float)" },
-	/* 571 */ { EMU_HL_FUNCTION, 0, 1, 2357, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *, const float *, const float *)" },
-	/* 572 */ { EMU_HL_FUNCTION, 0, 1, 2360, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, float, float, float, float, float, float, float, float)" },
-	/* 573 */ { EMU_HL_FUNCTION, 0, 1, 2371, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *, const float *, const float *, const float *)" },
-	/* 574 */ { EMU_HL_FUNCTION, 0, 1, 2375, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)" },
-	/* 575 */ { EMU_HL_FUNCTION, 0, 1, 2383, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *, const unsigned char *, const float *)" },
-	/* 576 */ { EMU_HL_FUNCTION, 0, 1, 2386, 13, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, float, float, float, float, float, float, float, float, float, float)" },
-	/* 577 */ { EMU_HL_FUNCTION, 0, 1, 2399, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *, const float *, const float *, const float *, const float *)" },
-	/* 578 */ { EMU_HL_FUNCTION, 0, 1, 2404, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, float, float, float, float, float, float)" },
-	/* 579 */ { EMU_HL_FUNCTION, 0, 1, 2413, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, float, float, float, float, float)" },
-	/* 580 */ { EMU_HL_FUNCTION, 0, 1, 2419, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const unsigned int *, const float *)" },
-	/* 581 */ { EMU_HL_FUNCTION, 0, 1, 2421, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, unsigned char)" },
-	/* 582 */ { EMU_HL_FUNCTION, 0, 1, 2423, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned char, unsigned int, int, unsigned int *)" },
-	/* 583 */ { EMU_HL_FUNCTION, 0, 1, 2428, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const unsigned long *)" },
-	/* 584 */ { EMU_HL_FUNCTION, 0, 1, 2431, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, unsigned int, unsigned int, const void *, const void *)" },
-	/* 585 */ { EMU_HL_FUNCTION, 0, 1, 2439, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const unsigned int *, unsigned int, const void *, int)" },
-	/* 586 */ { EMU_HL_FUNCTION, 0, 1, 2444, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const char **, const int *)" },
-	/* 587 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char **" },
-	/* 588 */ { EMU_HL_FUNCTION, 0, 1, 2448, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, const unsigned int *, unsigned int, const unsigned int *, const unsigned int *)" },
-	/* 589 */ { EMU_HL_FUNCTION, 0, 1, 2454, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned int *, const unsigned long *)" },
-	/* 590 */ { EMU_HL_FUNCTION, 0, 1, 2458, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const char *, unsigned int, const unsigned int *, const unsigned int *)" },
-	/* 591 */ { EMU_HL_FUNCTION, 0, 1, 2463, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int)" },
-	/* 592 */ { EMU_HL_FUNCTION, 0, 1, 2465, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, unsigned int, const float *)" },
-	/* 593 */ { EMU_HL_FUNCTION, 0, 1, 2473, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int)" },
-	/* 594 */ { EMU_HL_FUNCTION, 0, 1, 2477, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const void *, unsigned int, int, unsigned int, unsigned int, const float *)" },
-	/* 595 */ { EMU_HL_FUNCTION, 0, 1, 2485, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const float *)" },
-	/* 596 */ { EMU_HL_FUNCTION, 0, 1, 2494, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, const void *, unsigned int, int, unsigned int, unsigned int, unsigned int, const float *)" },
-	/* 597 */ { EMU_HL_FUNCTION, 0, 1, 2503, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (signed char, signed char)" },
-	/* 598 */ { EMU_HL_FUNCTION, 0, 1, 2505, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float, float, float, float, float, float, float, float, float, float)" },
-	/* 599 */ { EMU_HL_FUNCTION, 0, 1, 2517, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const float *, const float *, const float *, const float *)" },
-	/* 600 */ { EMU_HL_FUNCTION, 0, 1, 2521, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)" },
-	/* 601 */ { EMU_HL_FUNCTION, 0, 1, 2530, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const float *, const unsigned char *, const float *)" },
-	/* 602 */ { EMU_HL_FUNCTION, 0, 1, 2533, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float, float, float)" },
-	/* 603 */ { EMU_HL_FUNCTION, 0, 1, 2538, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned short, unsigned short)" },
-	/* 604 */ { EMU_HL_FUNCTION, 0, 1, 2540, 15, { 0, 0, 0 }, { 0, 0, 0 }, "void (float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)" },
-	/* 605 */ { EMU_HL_FUNCTION, 0, 1, 2555, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, double)" },
-	/* 606 */ { EMU_HL_FUNCTION, 0, 1, 2558, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 607 */ { EMU_HL_FUNCTION, 0, 1, 2566, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 608 */ { EMU_HL_FUNCTION, 0, 1, 2575, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, unsigned char)" },
-	/* 609 */ { EMU_HL_FUNCTION, 0, 1, 2581, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, unsigned char)" },
-	/* 610 */ { EMU_HL_FUNCTION, 0, 1, 2588, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 611 */ { EMU_HL_FUNCTION, 0, 1, 2598, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 612 */ { EMU_HL_FUNCTION, 0, 1, 2608, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, unsigned char)" },
-	/* 613 */ { EMU_HL_FUNCTION, 0, 1, 2615, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, unsigned char)" },
-	/* 614 */ { EMU_HL_FUNCTION, 0, 1, 2623, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 615 */ { EMU_HL_FUNCTION, 0, 1, 2634, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, unsigned char)" },
-	/* 616 */ { EMU_HL_FUNCTION, 0, 1, 2643, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int)" },
-	/* 617 */ { EMU_HL_FUNCTION, 0, 1, 2647, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int)" },
-	/* 618 */ { EMU_HL_FUNCTION, 0, 1, 2653, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, unsigned int, unsigned long)" },
-	/* 619 */ { EMU_HL_FUNCTION, 0, 1, 2659, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, unsigned int, unsigned long)" },
-	/* 620 */ { EMU_HL_FUNCTION, 0, 1, 2666, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, unsigned char, unsigned int, unsigned long)" },
-	/* 621 */ { EMU_HL_FUNCTION, 0, 1, 2674, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, unsigned int, unsigned long)" },
-	/* 622 */ { EMU_HL_FUNCTION, 0, 1, 2682, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, int, int, int, unsigned char, unsigned int, unsigned long)" },
-	/* 623 */ { EMU_HL_FUNCTION, 0, 1, 2691, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, unsigned int)" },
-	/* 624 */ { EMU_HL_FUNCTION, 0, 1, 2698, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 625 */ { EMU_HL_FUNCTION, 0, 1, 2705, 13, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)" },
-	/* 626 */ { EMU_HL_FUNCTION, 0, 1, 2718, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, long, long)" },
-	/* 627 */ { EMU_HL_FUNCTION, 0, 1, 2724, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, unsigned char)" },
-	/* 628 */ { EMU_HL_FUNCTION, 0, 1, 2732, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, unsigned char)" },
-	/* 629 */ { EMU_HL_FUNCTION, 0, 1, 2739, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, int, int, int, int, int, unsigned char)" },
-	/* 630 */ { EMU_HL_FUNCTION, 0, 1, 2748, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int)" },
-	/* 631 */ { EMU_HL_FUNCTION, 0, 1, 2753, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int)" },
-	/* 632 */ { EMU_HL_FUNCTION, 0, 1, 2759, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, unsigned char)" },
-	/* 633 */ { EMU_HL_FUNCTION, 0, 1, 2766, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, int)" },
-	/* 634 */ { EMU_HL_FUNCTION, 0, 1, 2773, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, int, int, unsigned char)" },
-	/* 635 */ { EMU_HL_FUNCTION, 0, 1, 2781, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int)" },
-	/* 636 */ { EMU_HL_FUNCTION, 0, 1, 2789, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 637 */ { EMU_HL_FUNCTION, 0, 1, 2797, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const int *, unsigned int)" },
-	/* 638 */ { EMU_HL_FUNCTION, 0, 1, 2800, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const int *, int, const int *, unsigned int)" },
-	/* 639 */ { EMU_HL_FUNCTION, 0, 1, 2805, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const char *const *, unsigned int)" },
-	/* 640 */ { EMU_HL_FUNCTION, 0, 1, 2809, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const int *, unsigned int)" },
-	/* 641 */ { EMU_HL_FUNCTION, 0, 1, 2813, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, double)" },
-	/* 642 */ { EMU_HL_FUNCTION, 0, 1, 2815, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const double *)" },
-	/* 643 */ { EMU_HL_FUNCTION, 0, 1, 2818, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, float)" },
-	/* 644 */ { EMU_HL_FUNCTION, 0, 1, 2820, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const float *)" },
-	/* 645 */ { EMU_HL_FUNCTION, 0, 1, 2823, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, long)" },
-	/* 646 */ { EMU_HL_FUNCTION, 0, 1, 2825, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const long *)" },
-	/* 647 */ { EMU_HL_FUNCTION, 0, 1, 2828, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const int *)" },
-	/* 648 */ { EMU_HL_FUNCTION, 0, 1, 2831, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned long)" },
-	/* 649 */ { EMU_HL_FUNCTION, 0, 1, 2833, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const unsigned long *)" },
-	/* 650 */ { EMU_HL_FUNCTION, 0, 1, 2836, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const unsigned int *)" },
-	/* 651 */ { EMU_HL_FUNCTION, 0, 1, 2839, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, long, long)" },
-	/* 652 */ { EMU_HL_FUNCTION, 0, 1, 2842, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, unsigned int)" },
-	/* 653 */ { EMU_HL_FUNCTION, 0, 1, 2845, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned long, unsigned long)" },
-	/* 654 */ { EMU_HL_FUNCTION, 0, 1, 2848, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, double, double, double)" },
-	/* 655 */ { EMU_HL_FUNCTION, 0, 1, 2852, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, float, float, float)" },
-	/* 656 */ { EMU_HL_FUNCTION, 0, 1, 2856, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, long, long, long)" },
-	/* 657 */ { EMU_HL_FUNCTION, 0, 1, 2860, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, unsigned int, unsigned int)" },
-	/* 658 */ { EMU_HL_FUNCTION, 0, 1, 2864, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned long, unsigned long, unsigned long)" },
-	/* 659 */ { EMU_HL_FUNCTION, 0, 1, 2868, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, double, double, double, double)" },
-	/* 660 */ { EMU_HL_FUNCTION, 0, 1, 2873, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, float, float, float, float)" },
-	/* 661 */ { EMU_HL_FUNCTION, 0, 1, 2878, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, long, long, long, long)" },
-	/* 662 */ { EMU_HL_FUNCTION, 0, 1, 2883, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 663 */ { EMU_HL_FUNCTION, 0, 1, 2888, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, unsigned long, unsigned long, unsigned long, unsigned long)" },
-	/* 664 */ { EMU_HL_FUNCTION, 0, 1, 2893, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, unsigned char, const double *)" },
-	/* 665 */ { EMU_HL_FUNCTION, 0, 1, 2897, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, unsigned char, const float *)" },
-	/* 666 */ { EMU_HL_FUNCTION, 0, 1, 2901, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const void *, unsigned int)" },
-	/* 667 */ { EMU_HL_FUNCTION, 0, 1, 2906, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (long, unsigned int, int, int *, int *)" },
-	/* 668 */ { EMU_HL_FUNCTION, 0, 1, 2911, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const void *, const void *)" },
-	/* 669 */ { EMU_HL_FUNCTION, 0, 7, 2913, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (long)" },
-	/* 670 */ { EMU_HL_FUNCTION, 0, 1, 2914, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const long *)" },
-	/* 671 */ { EMU_HL_FUNCTION, 0, 27, 2916, 4, { 0, 0, 0 }, { 0, 0, 0 }, "long (const void *, unsigned int, int, const unsigned int *)" },
-	/* 672 */ { EMU_HL_FUNCTION, 0, 27, 2920, 5, { 0, 0, 0 }, { 0, 0, 0 }, "long (const void *, unsigned int, int, const unsigned int *, unsigned char)" },
-	/* 673 */ { EMU_HL_FUNCTION, 0, 1, 2925, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (long, unsigned int)" },
-	/* 674 */ { EMU_HL_FUNCTION, 0, 1, 2927, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, unsigned int)" },
-	/* 675 */ { EMU_HL_FUNCTION, 0, 1, 2932, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, const void *)" },
-	/* 676 */ { EMU_HL_FUNCTION, 0, 1, 2936, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const unsigned char *)" },
-	/* 677 */ { EMU_HL_FUNCTION, 0, 1, 2938, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, unsigned char, unsigned int)" },
-	/* 678 */ { EMU_HL_FUNCTION, 0, 1, 2944, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, long, int)" },
-	/* 679 */ { EMU_HL_FUNCTION, 0, 1, 2949, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, unsigned int, int, long)" },
-	/* 680 */ { EMU_HL_FUNCTION, 0, 1, 2955, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, long)" },
-	/* 681 */ { EMU_HL_FUNCTION, 0, 1, 2959, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, long)" },
-	/* 682 */ { EMU_HL_FUNCTION, 0, 1, 2964, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, unsigned int, int, long)" },
-	/* 683 */ { EMU_HL_FUNCTION, 0, 1, 2971, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned int, int, unsigned int, unsigned char, int, long)" },
-	/* 684 */ { EMU_HL_FUNCTION, 0, 1, 2979, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, int, const unsigned int *, const long *, const int *)" },
-	/* 685 */ { EMU_HL_FUNCTION, 0, 1, 2985, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned char, int, unsigned int, unsigned int)" },
-	/* 686 */ { EMU_HL_FUNCTION, 0, 1, 2992, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned char, unsigned int)" },
-	/* 687 */ { EMU_HL_FUNCTION, 0, 1, 2997, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned char, int)" },
-	/* 688 */ { EMU_HL_FUNCTION, 0, 1, 3002, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long)" },
-	/* 689 */ { EMU_HL_FUNCTION, 0, 1, 3004, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const long *)" },
-	/* 690 */ { EMU_HL_FUNCTION, 0, 1, 3006, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long)" },
-	/* 691 */ { EMU_HL_FUNCTION, 0, 1, 3008, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, const unsigned long *)" },
-	/* 692 */ { EMU_HL_FUNCTION, 0, 1, 3010, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long)" },
-	/* 693 */ { EMU_HL_FUNCTION, 0, 1, 3013, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned long)" },
-	/* 694 */ { EMU_HL_FUNCTION, 0, 1, 3016, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long, long)" },
-	/* 695 */ { EMU_HL_FUNCTION, 0, 1, 3020, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned long, unsigned long)" },
-	/* 696 */ { EMU_HL_FUNCTION, 0, 1, 3024, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, long, long, long, long)" },
-	/* 697 */ { EMU_HL_FUNCTION, 0, 1, 3029, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned long, unsigned long, unsigned long, unsigned long)" },
-	/* 698 */ { EMU_HL_FUNCTION, 0, 1, 3034, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned char, unsigned int)" },
-	/* 699 */ { EMU_HL_FUNCTION, 0, 1, 3038, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, unsigned int, unsigned char, const unsigned int *)" },
-	/* 700 */ { EMU_HL_FUNCTION, 0, 1, 3042, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, unsigned int, unsigned char, int, const void *)" },
-	/* 701 */ { EMU_HL_FUNCTION, 0, 1, 3048, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const short *)" },
-	/* 702 */ { EMU_HL_FUNCTION, 0, 1, 3051, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned char *)" },
-	/* 703 */ { EMU_HL_FUNCTION, 0, 2, 3054, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int, unsigned int *, unsigned long *)" },
-	/* 704 */ { EMU_HL_FUNCTION, 0, 1, 3057, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct __GLsync *, unsigned int, unsigned long)" },
-	/* 705 */ { EMU_HL_FUNCTION, 0, 1, 3060, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int, int, const unsigned int *, const float *)" },
-	/* 706 */ { EMU_HL_FUNCTION, 0, 1, 3064, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const signed char *)" },
-	/* 707 */ { EMU_HL_FUNCTION, 0, 1, 3066, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const double *)" },
-	/* 708 */ { EMU_HL_FUNCTION, 0, 1, 3068, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, const short *)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1 }, // void (unsigned int, float)
+	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 28 }, // void
+	/* 2 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 33 }, // unsigned int
+	/* 3 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 46 }, // float
+	/* 4 */ { EMU_HL_FUNCTION, 0, 1, 2, 2, { 0, 0, 0 }, { 0, 0, 0 }, 52 }, // void (unsigned int, int)
+	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 77 }, // int
+	/* 6 */ { EMU_HL_FUNCTION, 0, 7, 4, 3, { 0, 0, 0 }, { 0, 0, 0 }, 81 }, // unsigned char (unsigned int, unsigned long, unsigned int)
+	/* 7 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 139 }, // unsigned char
+	/* 8 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 153 }, // unsigned long
+	/* 9 */ { EMU_HL_FUNCTION, 0, 1, 7, 1, { 0, 0, 0 }, { 0, 0, 0 }, 167 }, // void (unsigned int)
+	/* 10 */ { EMU_HL_FUNCTION, 0, 1, 8, 2, { 0, 0, 0 }, { 0, 0, 0 }, 187 }, // void (unsigned int, unsigned int)
+	/* 11 */ { EMU_HL_FUNCTION, 0, 1, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, 221 }, // void (unsigned int, const char *)
+	/* 12 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 255 }, // const char *
+	/* 13 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 268 }, // const char
+	/* 14 */ { EMU_HL_FUNCTION, 0, 1, 12, 6, { 0, 0, 0 }, { 0, 0, 0 }, 279 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 15 */ { EMU_HL_FUNCTION, 0, 1, 18, 9, { 0, 0, 0 }, { 0, 0, 0 }, 369 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 16 */ { EMU_HL_FUNCTION, 0, 1, 27, 12, { 0, 0, 0 }, { 0, 0, 0 }, 501 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 17 */ { EMU_HL_FUNCTION, 0, 1, 39, 0, { 0, 0, 0 }, { 0, 0, 0 }, 675 }, // void (void)
+	/* 18 */ { EMU_HL_FUNCTION, 0, 7, 39, 3, { 0, 0, 0 }, { 0, 0, 0 }, 687 }, // unsigned char (int, const unsigned int *, unsigned char *)
+	/* 19 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 746 }, // const unsigned int *
+	/* 20 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 767 }, // const unsigned int
+	/* 21 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 786 }, // unsigned char *
+	/* 22 */ { EMU_HL_FUNCTION, 0, 1, 42, 1, { 0, 0, 0 }, { 0, 0, 0 }, 802 }, // void (int)
+	/* 23 */ { EMU_HL_FUNCTION, 0, 1, 43, 6, { 0, 0, 0 }, { 0, 0, 0 }, 813 }, // void (unsigned int, int, unsigned int, int, unsigned int, unsigned int)
+	/* 24 */ { EMU_HL_FUNCTION, 0, 2, 49, 13, { 0, 0, 0 }, { 0, 0, 0 }, 885 }, // unsigned int (int, const unsigned int *, const unsigned long *, unsigned int, unsigned int, unsigned int, unsigned int, long, long, long, int, const unsigned int *, const unsigned long *)
+	/* 25 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1073 }, // const unsigned long *
+	/* 26 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 1095 }, // const unsigned long
+	/* 27 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1115 }, // long
+	/* 28 */ { EMU_HL_FUNCTION, 0, 2, 62, 23, { 0, 0, 0 }, { 0, 0, 0 }, 1120 }, // unsigned int (int, const unsigned int *, const unsigned long *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int, int, const unsigned int *, const unsigned long *)
+	/* 29 */ { EMU_HL_FUNCTION, 0, 1, 85, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1373 }, // void (unsigned int, unsigned int, unsigned int)
+	/* 30 */ { EMU_HL_FUNCTION, 0, 1, 88, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1421 }, // void (unsigned int, unsigned int, const char *)
+	/* 31 */ { EMU_HL_FUNCTION, 0, 1, 91, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1469 }, // void (unsigned int, unsigned int, unsigned int, long)
+	/* 32 */ { EMU_HL_FUNCTION, 0, 1, 95, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1523 }, // void (unsigned int, unsigned int, unsigned int, long, long)
+	/* 33 */ { EMU_HL_FUNCTION, 0, 1, 100, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1583 }, // void (unsigned int, unsigned int, int, const unsigned int *)
+	/* 34 */ { EMU_HL_FUNCTION, 0, 1, 104, 6, { 0, 0, 0 }, { 0, 0, 0 }, 1644 }, // void (unsigned int, unsigned int, int, const unsigned int *, const long *, const long *)
+	/* 35 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1733 }, // const long *
+	/* 36 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1746 }, // const long
+	/* 37 */ { EMU_HL_FUNCTION, 0, 1, 110, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1757 }, // void (unsigned int, unsigned int, unsigned int, const char *)
+	/* 38 */ { EMU_HL_FUNCTION, 0, 1, 114, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1819 }, // void (unsigned int, unsigned int, int, unsigned char, int, unsigned int, unsigned int)
+	/* 39 */ { EMU_HL_FUNCTION, 0, 1, 121, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1906 }, // void (unsigned int, unsigned int, int, unsigned char, int, unsigned int, int)
+	/* 40 */ { EMU_HL_FUNCTION, 0, 1, 128, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1984 }, // void (unsigned int, int, const unsigned int *)
+	/* 41 */ { EMU_HL_FUNCTION, 0, 2, 131, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2031 }, // unsigned int (unsigned int, unsigned int)
+	/* 42 */ { EMU_HL_FUNCTION, 0, 2, 133, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2073 }, // unsigned int (unsigned int)
+	/* 43 */ { EMU_HL_FUNCTION, 0, 2, 134, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2101 }, // unsigned int (unsigned int, unsigned int, unsigned int)
+	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 137, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2157 }, // void (unsigned int, unsigned int, long, int)
+	/* 45 */ { EMU_HL_FUNCTION, 0, 1, 141, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2202 }, // void (unsigned int, int, const unsigned int *, const long *, const int *)
+	/* 46 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2276 }, // const int *
+	/* 47 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2288 }, // const int
+	/* 48 */ { EMU_HL_FUNCTION, 0, 1, 146, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2298 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 151, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2374 }, // void (signed char, signed char, signed char)
+	/* 50 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2419 }, // signed char
+	/* 51 */ { EMU_HL_FUNCTION, 0, 1, 154, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2431 }, // void (const signed char *)
+	/* 52 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 53, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2458 }, // const signed char *
+	/* 53 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2478 }, // const signed char
+	/* 54 */ { EMU_HL_FUNCTION, 0, 1, 155, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2496 }, // void (double, double, double)
+	/* 55 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 2526 }, // double
+	/* 56 */ { EMU_HL_FUNCTION, 0, 1, 158, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2533 }, // void (const double *)
+	/* 57 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 58, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2555 }, // const double *
+	/* 58 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 2570 }, // const double
+	/* 59 */ { EMU_HL_FUNCTION, 0, 1, 159, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2583 }, // void (float, float, float)
+	/* 60 */ { EMU_HL_FUNCTION, 0, 1, 162, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2610 }, // void (const float *)
+	/* 61 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 62, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2631 }, // const float *
+	/* 62 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2645 }, // const float
+	/* 63 */ { EMU_HL_FUNCTION, 0, 1, 163, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2657 }, // void (int, int, int)
+	/* 64 */ { EMU_HL_FUNCTION, 0, 1, 166, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2678 }, // void (const int *)
+	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 167, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2697 }, // void (short, short, short)
+	/* 66 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 2724 }, // short
+	/* 67 */ { EMU_HL_FUNCTION, 0, 1, 170, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2730 }, // void (const short *)
+	/* 68 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 69, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2751 }, // const short *
+	/* 69 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 2765 }, // const short
+	/* 70 */ { EMU_HL_FUNCTION, 0, 1, 171, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2777 }, // void (unsigned int, int, const void *)
+	/* 71 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 72, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2816 }, // const void *
+	/* 72 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2829 }, // const void
+	/* 73 */ { EMU_HL_FUNCTION, 0, 1, 174, 7, { 0, 0, 0 }, { 0, 0, 0 }, 2840 }, // void (int, int, float, float, float, float, const unsigned char *)
+	/* 74 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2907 }, // const unsigned char *
+	/* 75 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2929 }, // const unsigned char
+	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 181, 7, { 0, 0, 0 }, { 0, 0, 0 }, 2949 }, // void (int, int, int, int, int, int, const unsigned char *)
+	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 188, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3008 }, // void (float, float, float, float)
+	/* 78 */ { EMU_HL_FUNCTION, 0, 1, 192, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3042 }, // void (int, int, int, int)
+	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 196, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3068 }, // void (unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 200, 10, { 0, 0, 0 }, { 0, 0, 0 }, 3130 }, // void (int, int, int, int, int, int, int, int, unsigned int, unsigned int)
+	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 210, 12, { 0, 0, 0 }, { 0, 0, 0 }, 3204 }, // void (unsigned int, unsigned int, int, int, int, int, int, int, int, int, unsigned int, unsigned int)
+	/* 82 */ { EMU_HL_FUNCTION, 0, 1, 222, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3306 }, // void (unsigned int, unsigned int, unsigned long, long)
+	/* 83 */ { EMU_HL_FUNCTION, 0, 1, 226, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3361 }, // void (unsigned int, unsigned int, unsigned long)
+	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 229, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3410 }, // void (unsigned int, long, const void *, unsigned int)
+	/* 85 */ { EMU_HL_FUNCTION, 0, 1, 233, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3464 }, // void (unsigned int, long, long, unsigned char)
+	/* 86 */ { EMU_HL_FUNCTION, 0, 1, 237, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3511 }, // void (unsigned int, unsigned int, int)
+	/* 87 */ { EMU_HL_FUNCTION, 0, 1, 240, 5, { 0, 0, 0 }, { 0, 0, 0 }, 3550 }, // void (unsigned int, long, long, void *, unsigned int)
+	/* 88 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3604 }, // void *
+	/* 89 */ { EMU_HL_FUNCTION, 0, 1, 245, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3611 }, // void (unsigned int, long, unsigned int, unsigned long)
+	/* 90 */ { EMU_HL_FUNCTION, 0, 1, 249, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3666 }, // void (unsigned int, long, long, const void *)
+	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 253, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3712 }, // void (int, unsigned int, const void *)
+	/* 92 */ { EMU_HL_FUNCTION, 0, 1, 256, 5, { 0, 0, 0 }, { 0, 0, 0 }, 3751 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, const void *)
+	/* 93 */ { EMU_HL_FUNCTION, 0, 1, 261, 7, { 0, 0, 0 }, { 0, 0, 0 }, 3827 }, // void (unsigned int, unsigned int, long, long, unsigned int, unsigned int, const void *)
+	/* 94 */ { EMU_HL_FUNCTION, 0, 1, 268, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3915 }, // void (unsigned int, int, float, int)
+	/* 95 */ { EMU_HL_FUNCTION, 0, 1, 272, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3952 }, // void (unsigned int, int, const float *)
+	/* 96 */ { EMU_HL_FUNCTION, 0, 1, 275, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3992 }, // void (unsigned int, int, const int *)
+	/* 97 */ { EMU_HL_FUNCTION, 0, 1, 278, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4030 }, // void (double)
+	/* 98 */ { EMU_HL_FUNCTION, 0, 1, 279, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4044 }, // void (float)
+	/* 99 */ { EMU_HL_FUNCTION, 0, 1, 280, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4057 }, // void (unsigned int, unsigned int, int, float, int)
+	/* 100 */ { EMU_HL_FUNCTION, 0, 1, 285, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4108 }, // void (unsigned int, unsigned int, int, const float *)
+	/* 101 */ { EMU_HL_FUNCTION, 0, 1, 289, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4162 }, // void (unsigned int, unsigned int, int, const int *)
+	/* 102 */ { EMU_HL_FUNCTION, 0, 1, 293, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4214 }, // void (unsigned int, int, unsigned int, unsigned int, const void *)
+	/* 103 */ { EMU_HL_FUNCTION, 0, 1, 298, 11, { 0, 0, 0 }, { 0, 0, 0 }, 4281 }, // void (unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 104 */ { EMU_HL_FUNCTION, 0, 1, 309, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4378 }, // void (int, const unsigned int *, const unsigned long *)
+	/* 105 */ { EMU_HL_FUNCTION, 0, 2, 312, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4434 }, // unsigned int (struct __GLsync *, unsigned int, unsigned long)
+	/* 106 */ { EMU_HL_POINTER, 0, 107, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4496 }, // struct __GLsync *
+	/* 107 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4514 }, // struct __GLsync
+	/* 108 */ { EMU_HL_FUNCTION, 0, 1, 315, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4530 }, // void (unsigned int, const double *)
+	/* 109 */ { EMU_HL_FUNCTION, 0, 1, 317, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4566 }, // void (unsigned int, const float *)
+	/* 110 */ { EMU_HL_FUNCTION, 0, 1, 319, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4601 }, // void (unsigned int, const int *)
+	/* 111 */ { EMU_HL_FUNCTION, 0, 1, 321, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4634 }, // void (float, float, float, float, float, float)
+	/* 112 */ { EMU_HL_FUNCTION, 0, 1, 327, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4682 }, // void (const float *, const float *)
+	/* 113 */ { EMU_HL_FUNCTION, 0, 1, 329, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4718 }, // void (unsigned short, unsigned short, unsigned short)
+	/* 114 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 4772 }, // unsigned short
+	/* 115 */ { EMU_HL_FUNCTION, 0, 1, 332, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4787 }, // void (const unsigned short *)
+	/* 116 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 117, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4817 }, // const unsigned short *
+	/* 117 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 4840 }, // const unsigned short
+	/* 118 */ { EMU_HL_FUNCTION, 0, 1, 333, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4861 }, // void (unsigned char, unsigned char, unsigned char)
+	/* 119 */ { EMU_HL_FUNCTION, 0, 1, 336, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4912 }, // void (const unsigned char *)
+	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 337, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4941 }, // void (const unsigned int *)
+	/* 121 */ { EMU_HL_FUNCTION, 0, 1, 338, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4969 }, // void (signed char, signed char, signed char, signed char)
+	/* 122 */ { EMU_HL_FUNCTION, 0, 1, 342, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5027 }, // void (double, double, double, double)
+	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 346, 10, { 0, 0, 0 }, { 0, 0, 0 }, 5065 }, // void (float, float, float, float, float, float, float, float, float, float)
+	/* 124 */ { EMU_HL_FUNCTION, 0, 1, 356, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5141 }, // void (const float *, const float *, const float *)
+	/* 125 */ { EMU_HL_FUNCTION, 0, 1, 359, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5192 }, // void (unsigned short, unsigned short, unsigned short, unsigned short)
+	/* 126 */ { EMU_HL_FUNCTION, 0, 1, 363, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5262 }, // void (short, short, short, short)
+	/* 127 */ { EMU_HL_FUNCTION, 0, 1, 367, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5296 }, // void (unsigned char, unsigned char, unsigned char, unsigned char)
+	/* 128 */ { EMU_HL_FUNCTION, 0, 1, 371, 6, { 0, 0, 0 }, { 0, 0, 0 }, 5362 }, // void (unsigned char, unsigned char, unsigned char, unsigned char, float, float)
+	/* 129 */ { EMU_HL_FUNCTION, 0, 1, 377, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5442 }, // void (const unsigned char *, const float *)
+	/* 130 */ { EMU_HL_FUNCTION, 0, 1, 379, 7, { 0, 0, 0 }, { 0, 0, 0 }, 5486 }, // void (unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)
+	/* 131 */ { EMU_HL_FUNCTION, 0, 1, 386, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5573 }, // void (int, unsigned int, int)
+	/* 132 */ { EMU_HL_FUNCTION, 0, 1, 389, 7, { 0, 0, 0 }, { 0, 0, 0 }, 5603 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 133 */ { EMU_HL_FUNCTION, 0, 1, 396, 10, { 0, 0, 0 }, { 0, 0, 0 }, 5707 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 134 */ { EMU_HL_FUNCTION, 0, 1, 406, 13, { 0, 0, 0 }, { 0, 0, 0 }, 5853 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 135 */ { EMU_HL_FUNCTION, 0, 1, 419, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6041 }, // void (unsigned int, unsigned char, unsigned char, unsigned char, unsigned char)
+	/* 136 */ { EMU_HL_FUNCTION, 0, 1, 424, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6121 }, // void (unsigned int, const unsigned int *)
+	/* 137 */ { EMU_HL_FUNCTION, 0, 1, 426, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6163 }, // void (int, unsigned int, int, const void *)
+	/* 138 */ { EMU_HL_FUNCTION, 0, 1, 430, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6207 }, // void (int, unsigned int, int, int, const void *)
+	/* 139 */ { EMU_HL_FUNCTION, 0, 1, 435, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6256 }, // void (int, unsigned int, int, const void **, int)
+	/* 140 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6306 }, // const void **
+	/* 141 */ { EMU_HL_FUNCTION, 0, 1, 440, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6320 }, // void (int, unsigned int, const void **)
+	/* 142 */ { EMU_HL_FUNCTION, 0, 1, 443, 6, { 0, 0, 0 }, { 0, 0, 0 }, 6360 }, // void (unsigned int, int, int, unsigned int, unsigned int, const void *)
+	/* 143 */ { EMU_HL_FUNCTION, 0, 1, 449, 6, { 0, 0, 0 }, { 0, 0, 0 }, 6432 }, // void (unsigned int, unsigned int, int, unsigned int, unsigned int, const void *)
+	/* 144 */ { EMU_HL_FUNCTION, 0, 1, 455, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6513 }, // void (unsigned int, unsigned int, const float *)
+	/* 145 */ { EMU_HL_FUNCTION, 0, 1, 458, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6562 }, // void (unsigned int, unsigned int, const int *)
+	/* 146 */ { EMU_HL_FUNCTION, 0, 1, 461, 10, { 0, 0, 0 }, { 0, 0, 0 }, 6609 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char)
+	/* 147 */ { EMU_HL_FUNCTION, 0, 1, 471, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6758 }, // void (unsigned int, int, const char *const *, const int *)
+	/* 148 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 149, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6817 }, // const char *const *
+	/* 149 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6837 }, // const char *const
+	/* 150 */ { EMU_HL_FUNCTION, 0, 1, 475, 8, { 0, 0, 0 }, { 0, 0, 0 }, 6855 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, int, const void *)
+	/* 151 */ { EMU_HL_FUNCTION, 0, 1, 483, 9, { 0, 0, 0 }, { 0, 0, 0 }, 6937 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, const void *)
+	/* 152 */ { EMU_HL_FUNCTION, 0, 1, 492, 10, { 0, 0, 0 }, { 0, 0, 0 }, 7024 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, int, const void *)
+	/* 153 */ { EMU_HL_FUNCTION, 0, 1, 502, 8, { 0, 0, 0 }, { 0, 0, 0 }, 7116 }, // void (unsigned int, unsigned int, int, int, int, unsigned int, int, const void *)
+	/* 154 */ { EMU_HL_FUNCTION, 0, 1, 510, 10, { 0, 0, 0 }, { 0, 0, 0 }, 7198 }, // void (unsigned int, unsigned int, int, int, int, int, int, unsigned int, int, const void *)
+	/* 155 */ { EMU_HL_FUNCTION, 0, 1, 520, 12, { 0, 0, 0 }, { 0, 0, 0 }, 7290 }, // void (unsigned int, unsigned int, int, int, int, int, int, int, int, unsigned int, int, const void *)
+	/* 156 */ { EMU_HL_FUNCTION, 0, 1, 532, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7392 }, // void (unsigned int, int, unsigned int, int, int, int, const void *)
+	/* 157 */ { EMU_HL_FUNCTION, 0, 1, 539, 8, { 0, 0, 0 }, { 0, 0, 0 }, 7460 }, // void (unsigned int, int, unsigned int, int, int, int, int, const void *)
+	/* 158 */ { EMU_HL_FUNCTION, 0, 1, 547, 9, { 0, 0, 0 }, { 0, 0, 0 }, 7533 }, // void (unsigned int, int, unsigned int, int, int, int, int, int, const void *)
+	/* 159 */ { EMU_HL_FUNCTION, 0, 1, 556, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7611 }, // void (unsigned int, int, int, int, unsigned int, int, const void *)
+	/* 160 */ { EMU_HL_FUNCTION, 0, 1, 563, 9, { 0, 0, 0 }, { 0, 0, 0 }, 7679 }, // void (unsigned int, int, int, int, int, int, unsigned int, int, const void *)
+	/* 161 */ { EMU_HL_FUNCTION, 0, 1, 572, 11, { 0, 0, 0 }, { 0, 0, 0 }, 7757 }, // void (unsigned int, int, int, int, int, int, int, int, unsigned int, int, const void *)
+	/* 162 */ { EMU_HL_FUNCTION, 0, 1, 583, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7845 }, // void (unsigned int, unsigned int, int, int, unsigned int, unsigned int, const void *)
+	/* 163 */ { EMU_HL_FUNCTION, 0, 1, 590, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7931 }, // void (unsigned int, unsigned int, float)
+	/* 164 */ { EMU_HL_FUNCTION, 0, 1, 593, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7972 }, // void (unsigned int, unsigned int, long, long, long)
+	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 598, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8024 }, // void (unsigned int, int, int, int, int)
+	/* 166 */ { EMU_HL_FUNCTION, 0, 1, 603, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8064 }, // void (unsigned int, unsigned int, int, int, int)
+	/* 167 */ { EMU_HL_FUNCTION, 0, 1, 608, 6, { 0, 0, 0 }, { 0, 0, 0 }, 8113 }, // void (unsigned int, unsigned int, int, int, int, int)
+	/* 168 */ { EMU_HL_FUNCTION, 0, 1, 614, 15, { 0, 0, 0 }, { 0, 0, 0 }, 8167 }, // void (unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int)
+	/* 169 */ { EMU_HL_FUNCTION, 0, 1, 629, 8, { 0, 0, 0 }, { 0, 0, 0 }, 8284 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, int, int)
+	/* 170 */ { EMU_HL_FUNCTION, 0, 1, 637, 9, { 0, 0, 0 }, { 0, 0, 0 }, 8357 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, int)
+	/* 171 */ { EMU_HL_FUNCTION, 0, 1, 646, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8435 }, // void (unsigned int, unsigned int, int, int, int, int, int)
+	/* 172 */ { EMU_HL_FUNCTION, 0, 1, 653, 9, { 0, 0, 0 }, { 0, 0, 0 }, 8494 }, // void (unsigned int, unsigned int, int, int, int, int, int, int, int)
+	/* 173 */ { EMU_HL_FUNCTION, 0, 1, 662, 10, { 0, 0, 0 }, { 0, 0, 0 }, 8563 }, // void (unsigned int, unsigned int, int, int, int, int, int, int, int, int)
+	/* 174 */ { EMU_HL_FUNCTION, 0, 1, 672, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8637 }, // void (int, int, int, int, unsigned int)
+	/* 175 */ { EMU_HL_FUNCTION, 0, 1, 677, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8677 }, // void (unsigned int, int, unsigned int, int, int, int, int)
+	/* 176 */ { EMU_HL_FUNCTION, 0, 1, 684, 8, { 0, 0, 0 }, { 0, 0, 0 }, 8736 }, // void (unsigned int, int, unsigned int, int, int, int, int, int)
+	/* 177 */ { EMU_HL_FUNCTION, 0, 1, 692, 6, { 0, 0, 0 }, { 0, 0, 0 }, 8800 }, // void (unsigned int, int, int, int, int, int)
+	/* 178 */ { EMU_HL_FUNCTION, 0, 1, 698, 8, { 0, 0, 0 }, { 0, 0, 0 }, 8845 }, // void (unsigned int, int, int, int, int, int, int, int)
+	/* 179 */ { EMU_HL_FUNCTION, 0, 1, 706, 9, { 0, 0, 0 }, { 0, 0, 0 }, 8900 }, // void (unsigned int, int, int, int, int, int, int, int, int)
+	/* 180 */ { EMU_HL_FUNCTION, 0, 1, 715, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8960 }, // void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, const float *)
+	/* 181 */ { EMU_HL_FUNCTION, 0, 1, 722, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9056 }, // void (int, const float *)
+	/* 182 */ { EMU_HL_FUNCTION, 0, 1, 724, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9082 }, // void (int, unsigned int *)
+	/* 183 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9109 }, // unsigned int *
+	/* 184 */ { EMU_HL_FUNCTION, 0, 1, 726, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9124 }, // void (unsigned int, unsigned int *)
+	/* 185 */ { EMU_HL_FUNCTION, 0, 2, 728, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9160 }, // unsigned int (void)
+	/* 186 */ { EMU_HL_FUNCTION, 0, 1, 728, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9180 }, // void (unsigned int, int, unsigned int *)
+	/* 187 */ { EMU_HL_FUNCTION, 0, 2, 731, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9221 }, // unsigned int (unsigned int, const char *)
+	/* 188 */ { EMU_HL_FUNCTION, 0, 2, 733, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9263 }, // unsigned int (unsigned int, int, const char *const *)
+	/* 189 */ { EMU_HL_FUNCTION, 0, 106, 736, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9317 }, // struct __GLsync *(struct _cl_context *, struct _cl_event *, unsigned int)
+	/* 190 */ { EMU_HL_POINTER, 0, 191, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9391 }, // struct _cl_context *
+	/* 191 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9412 }, // struct _cl_context
+	/* 192 */ { EMU_HL_POINTER, 0, 193, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9431 }, // struct _cl_event *
+	/* 193 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9450 }, // struct _cl_event
+	/* 194 */ { EMU_HL_FUNCTION, 0, 1, 739, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9467 }, // void (unsigned int, double *)
+	/* 195 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9497 }, // double *
+	/* 196 */ { EMU_HL_FUNCTION, 0, 1, 741, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9506 }, // void (unsigned int, float *)
+	/* 197 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9535 }, // float *
+	/* 198 */ { EMU_HL_FUNCTION, 0, 1, 750, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9543 }, // void (void (*)(unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *), const void *)
+	/* 199 */ { EMU_HL_POINTER, 0, 200, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9662 }, // void (*)(unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *)
+	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 743, 7, { 0, 0, 0 }, { 0, 0, 0 }, 9760 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *)
+	/* 201 */ { EMU_HL_FUNCTION, 0, 1, 758, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9855 }, // void (void (*)(unsigned int, unsigned int, unsigned int, int, const char *, void *), void *)
+	/* 202 */ { EMU_HL_POINTER, 0, 203, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9948 }, // void (*)(unsigned int, unsigned int, unsigned int, int, const char *, void *)
+	/* 203 */ { EMU_HL_FUNCTION, 0, 1, 752, 6, { 0, 0, 0 }, { 0, 0, 0 }, 10026 }, // void (unsigned int, unsigned int, unsigned int, int, const char *, void *)
+	/* 204 */ { EMU_HL_FUNCTION, 0, 1, 760, 6, { 0, 0, 0 }, { 0, 0, 0 }, 10101 }, // void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, unsigned char)
+	/* 205 */ { EMU_HL_FUNCTION, 0, 1, 766, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10191 }, // void (unsigned int, unsigned int, int, const unsigned int *, unsigned char)
+	/* 206 */ { EMU_HL_FUNCTION, 0, 1, 771, 6, { 0, 0, 0 }, { 0, 0, 0 }, 10267 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, int, const char *)
+	/* 207 */ { EMU_HL_FUNCTION, 0, 1, 777, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10348 }, // void (unsigned int, unsigned int, unsigned int, int, const char *)
+	/* 208 */ { EMU_HL_FUNCTION, 0, 1, 782, 14, { 0, 0, 0 }, { 0, 0, 0 }, 10415 }, // void (unsigned int, double, double, int, int, double, double, int, int, double, double, int, int, const double *)
+	/* 209 */ { EMU_HL_FUNCTION, 0, 1, 796, 14, { 0, 0, 0 }, { 0, 0, 0 }, 10529 }, // void (unsigned int, float, float, int, int, float, float, int, int, float, float, int, int, const float *)
+	/* 210 */ { EMU_HL_FUNCTION, 0, 1, 810, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10636 }, // void (int, const unsigned int *)
+	/* 211 */ { EMU_HL_FUNCTION, 0, 1, 812, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10669 }, // void (int, const char *)
+	/* 212 */ { EMU_HL_FUNCTION, 0, 1, 814, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10694 }, // void (unsigned int, unsigned int, const unsigned int *)
+	/* 213 */ { EMU_HL_FUNCTION, 0, 1, 817, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10750 }, // void (int, const int *)
+	/* 214 */ { EMU_HL_FUNCTION, 0, 1, 819, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10774 }, // void (struct __GLsync *)
+	/* 215 */ { EMU_HL_FUNCTION, 0, 1, 820, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10799 }, // void (double, double)
+	/* 216 */ { EMU_HL_FUNCTION, 0, 1, 822, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10821 }, // void (unsigned char)
+	/* 217 */ { EMU_HL_FUNCTION, 0, 1, 823, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10842 }, // void (unsigned int, int, const double *)
+	/* 218 */ { EMU_HL_FUNCTION, 0, 1, 826, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10883 }, // void (unsigned int, double, double)
+	/* 219 */ { EMU_HL_FUNCTION, 0, 1, 829, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10919 }, // void (float, float)
+	/* 220 */ { EMU_HL_FUNCTION, 0, 1, 831, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10939 }, // void (int, int)
+	/* 221 */ { EMU_HL_FUNCTION, 0, 1, 833, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10955 }, // void (long)
+	/* 222 */ { EMU_HL_FUNCTION, 0, 1, 834, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10967 }, // void (unsigned int, int, int)
+	/* 223 */ { EMU_HL_FUNCTION, 0, 1, 837, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10997 }, // void (unsigned int, const void *)
+	/* 224 */ { EMU_HL_FUNCTION, 0, 1, 839, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11031 }, // void (unsigned int, int, int, int)
+	/* 225 */ { EMU_HL_FUNCTION, 0, 1, 843, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11066 }, // void (unsigned int, int, int, int, unsigned int)
+	/* 226 */ { EMU_HL_FUNCTION, 0, 1, 848, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11115 }, // void (unsigned int, const unsigned long *, const int *, unsigned int)
+	/* 227 */ { EMU_HL_FUNCTION, 0, 1, 852, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11185 }, // void (unsigned int, unsigned int, const long *, const int *, unsigned int)
+	/* 228 */ { EMU_HL_FUNCTION, 0, 1, 857, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11260 }, // void (const unsigned long *, const int *, const unsigned int *, const unsigned int *, unsigned int)
+	/* 229 */ { EMU_HL_FUNCTION, 0, 1, 862, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11360 }, // void (unsigned int, const long *, const int *, const unsigned int *, const unsigned int *, unsigned int)
+	/* 230 */ { EMU_HL_FUNCTION, 0, 1, 868, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11465 }, // void (unsigned int, int, unsigned int, const void *)
+	/* 231 */ { EMU_HL_FUNCTION, 0, 1, 872, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11518 }, // void (unsigned int, int, unsigned int, const void *, int)
+	/* 232 */ { EMU_HL_FUNCTION, 0, 1, 877, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11576 }, // void (unsigned int, unsigned int, const void *)
+	/* 233 */ { EMU_HL_FUNCTION, 0, 1, 880, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11624 }, // void (unsigned int, int, unsigned int, const void *, int, unsigned int)
+	/* 234 */ { EMU_HL_FUNCTION, 0, 1, 886, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11696 }, // void (unsigned int, int, unsigned int, const void *, int, int)
+	/* 235 */ { EMU_HL_FUNCTION, 0, 1, 892, 7, { 0, 0, 0 }, { 0, 0, 0 }, 11759 }, // void (unsigned int, int, unsigned int, const void *, int, int, unsigned int)
+	/* 236 */ { EMU_HL_FUNCTION, 0, 1, 899, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11836 }, // void (int, int, unsigned int, unsigned int, const void *)
+	/* 237 */ { EMU_HL_FUNCTION, 0, 1, 904, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11894 }, // void (unsigned int, unsigned int, unsigned int, int, int)
+	/* 238 */ { EMU_HL_FUNCTION, 0, 1, 909, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11952 }, // void (unsigned int, unsigned int, unsigned int, int)
+	/* 239 */ { EMU_HL_FUNCTION, 0, 1, 913, 6, { 0, 0, 0 }, { 0, 0, 0 }, 12005 }, // void (unsigned int, unsigned int, unsigned int, int, unsigned int, const void *)
+	/* 240 */ { EMU_HL_FUNCTION, 0, 1, 919, 7, { 0, 0, 0 }, { 0, 0, 0 }, 12086 }, // void (unsigned int, unsigned int, unsigned int, int, unsigned int, const void *, int)
+	/* 241 */ { EMU_HL_FUNCTION, 0, 1, 926, 11, { 0, 0, 0 }, { 0, 0, 0 }, 12172 }, // void (unsigned int, unsigned int, float, float, float, float, float, float, float, float, float)
+	/* 242 */ { EMU_HL_FUNCTION, 0, 1, 937, 11, { 0, 0, 0 }, { 0, 0, 0 }, 12269 }, // void (unsigned long, unsigned int, float, float, float, float, float, float, float, float, float)
+	/* 243 */ { EMU_HL_FUNCTION, 0, 1, 948, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12367 }, // void (unsigned int, void *)
+	/* 244 */ { EMU_HL_FUNCTION, 0, 1, 950, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12395 }, // void (unsigned int, void *, const int *)
+	/* 245 */ { EMU_HL_FUNCTION, 0, 1, 953, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12436 }, // void (int, const void *)
+	/* 246 */ { EMU_HL_FUNCTION, 0, 1, 955, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12461 }, // void (int, int, const unsigned char *)
+	/* 247 */ { EMU_HL_FUNCTION, 0, 1, 958, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12500 }, // void (int, const unsigned char **, int)
+	/* 248 */ { EMU_HL_POINTER, 0, 74, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12540 }, // const unsigned char **
+	/* 249 */ { EMU_HL_FUNCTION, 0, 1, 961, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12563 }, // void (int, unsigned int, float *)
+	/* 250 */ { EMU_HL_FUNCTION, 0, 1, 964, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12597 }, // void (int, unsigned int, const int *)
+	/* 251 */ { EMU_HL_FUNCTION, 0, 106, 967, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12635 }, // struct __GLsync *(unsigned int, unsigned int)
+	/* 252 */ { EMU_HL_FUNCTION, 0, 5, 969, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12681 }, // int (unsigned int *)
+	/* 253 */ { EMU_HL_FUNCTION, 0, 1, 970, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12702 }, // void (unsigned int, long, long)
+	/* 254 */ { EMU_HL_FUNCTION, 0, 1, 973, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12734 }, // void (int, void *)
+	/* 255 */ { EMU_HL_FUNCTION, 0, 1, 975, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12753 }, // void (unsigned int, int, const void **, int)
+	/* 256 */ { EMU_HL_FUNCTION, 0, 1, 979, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12798 }, // void (unsigned short)
+	/* 257 */ { EMU_HL_FUNCTION, 0, 1, 980, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12820 }, // void (unsigned int, unsigned int, unsigned int, const float *)
+	/* 258 */ { EMU_HL_FUNCTION, 0, 1, 984, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12883 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, int)
+	/* 259 */ { EMU_HL_FUNCTION, 0, 1, 989, 6, { 0, 0, 0 }, { 0, 0, 0 }, 12950 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, int, int)
+	/* 260 */ { EMU_HL_FUNCTION, 0, 1, 995, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13022 }, // void (unsigned int, unsigned int, unsigned int, int, unsigned int)
+	/* 261 */ { EMU_HL_FUNCTION, 0, 1, 1000, 6, { 0, 0, 0 }, { 0, 0, 0 }, 13089 }, // void (unsigned int, unsigned int, unsigned int, int, int, int)
+	/* 262 */ { EMU_HL_FUNCTION, 0, 1, 1006, 6, { 0, 0, 0 }, { 0, 0, 0 }, 13152 }, // void (double, double, double, double, double, double)
+	/* 263 */ { EMU_HL_FUNCTION, 0, 1, 1012, 6, { 0, 0, 0 }, { 0, 0, 0 }, 13206 }, // void (int, int, int, int, int, int)
+	/* 264 */ { EMU_HL_FUNCTION, 0, 2, 1018, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13242 }, // unsigned int (int)
+	/* 265 */ { EMU_HL_FUNCTION, 0, 1, 1019, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13261 }, // void (unsigned int, unsigned int, unsigned int *)
+	/* 266 */ { EMU_HL_FUNCTION, 0, 1, 1022, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13311 }, // void (int, int *)
+	/* 267 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13329 }, // int *
+	/* 268 */ { EMU_HL_FUNCTION, 0, 2, 1024, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13335 }, // unsigned int (unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 269 */ { EMU_HL_FUNCTION, 0, 1, 1028, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13405 }, // void (unsigned int, unsigned int, unsigned int, int *)
+	/* 270 */ { EMU_HL_FUNCTION, 0, 1, 1032, 7, { 0, 0, 0 }, { 0, 0, 0 }, 13460 }, // void (unsigned int, unsigned int, int, int *, int *, unsigned int *, char *)
+	/* 271 */ { EMU_HL_POINTER, 0, 272, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13537 }, // char *
+	/* 272 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 13544 }, // char
+	/* 273 */ { EMU_HL_FUNCTION, 0, 1, 1039, 6, { 0, 0, 0 }, { 0, 0, 0 }, 13549 }, // void (unsigned int, unsigned int, unsigned int, int, int *, char *)
+	/* 274 */ { EMU_HL_FUNCTION, 0, 1, 1045, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13617 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, int *)
+	/* 275 */ { EMU_HL_FUNCTION, 0, 1, 1050, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13686 }, // void (unsigned int, unsigned int, int, int *, char *)
+	/* 276 */ { EMU_HL_FUNCTION, 0, 1, 1055, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13740 }, // void (unsigned int, int, const unsigned int *, unsigned int, int *)
+	/* 277 */ { EMU_HL_FUNCTION, 0, 1, 1060, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13808 }, // void (unsigned int, unsigned int, float *)
+	/* 278 */ { EMU_HL_FUNCTION, 0, 1, 1063, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13851 }, // void (unsigned int, unsigned int, int *)
+	/* 279 */ { EMU_HL_FUNCTION, 0, 1, 1066, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13892 }, // void (unsigned int, int, int *, unsigned int *)
+	/* 280 */ { EMU_HL_FUNCTION, 0, 5, 1070, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13940 }, // int (unsigned int, const char *)
+	/* 281 */ { EMU_HL_FUNCTION, 0, 1, 1072, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13973 }, // void (unsigned int, unsigned int, unsigned char *)
+	/* 282 */ { EMU_HL_FUNCTION, 0, 1, 1075, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14024 }, // void (unsigned int, unsigned char *)
+	/* 283 */ { EMU_HL_FUNCTION, 0, 1, 1077, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14061 }, // void (unsigned int, unsigned int, long *)
+	/* 284 */ { EMU_HL_POINTER, 0, 285, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14103 }, // long *
+	/* 285 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 1115 }, // long
+	/* 286 */ { EMU_HL_FUNCTION, 0, 1, 1080, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14110 }, // void (unsigned int, unsigned int, unsigned long *)
+	/* 287 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14161 }, // unsigned long *
+	/* 288 */ { EMU_HL_FUNCTION, 0, 1, 1083, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14177 }, // void (unsigned int, unsigned int, void **)
+	/* 289 */ { EMU_HL_POINTER, 0, 88, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14220 }, // void **
+	/* 290 */ { EMU_HL_FUNCTION, 0, 1, 1086, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14228 }, // void (unsigned int, long, long, void *)
+	/* 291 */ { EMU_HL_FUNCTION, 0, 1, 1090, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14268 }, // void (unsigned int, int *)
+	/* 292 */ { EMU_HL_FUNCTION, 0, 1, 1092, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14295 }, // void (unsigned int, unsigned int, unsigned int, void *)
+	/* 293 */ { EMU_HL_FUNCTION, 0, 1, 1096, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14351 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, float *)
+	/* 294 */ { EMU_HL_FUNCTION, 0, 1, 1101, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14422 }, // void (unsigned int, unsigned int, unsigned int, float *)
+	/* 295 */ { EMU_HL_FUNCTION, 0, 1, 1105, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14479 }, // void (unsigned int, unsigned int, int, void *)
+	/* 296 */ { EMU_HL_FUNCTION, 0, 1, 1109, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14526 }, // void (unsigned int, int, void *)
+	/* 297 */ { EMU_HL_FUNCTION, 0, 1, 1112, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14559 }, // void (unsigned int, int, int, void *)
+	/* 298 */ { EMU_HL_FUNCTION, 0, 1, 1116, 10, { 0, 0, 0 }, { 0, 0, 0 }, 14597 }, // void (unsigned int, int, int, int, int, int, int, int, int, void *)
+	/* 299 */ { EMU_HL_FUNCTION, 0, 1, 1126, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14665 }, // void (int, float *)
+	/* 300 */ { EMU_HL_FUNCTION, 0, 2, 1128, 8, { 0, 0, 0 }, { 0, 0, 0 }, 14685 }, // unsigned int (unsigned int, int, unsigned int *, unsigned int *, unsigned int *, unsigned int *, int *, char *)
+	/* 301 */ { EMU_HL_FUNCTION, 0, 2, 1136, 7, { 0, 0, 0 }, { 0, 0, 0 }, 14797 }, // unsigned int (unsigned int, int, unsigned int *, unsigned int *, unsigned int *, int *, char *)
+	/* 302 */ { EMU_HL_FUNCTION, 0, 1, 1143, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14893 }, // void (unsigned int, unsigned int, double *)
+	/* 303 */ { EMU_HL_FUNCTION, 0, 1, 1146, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14937 }, // void (unsigned int *)
+	/* 304 */ { EMU_HL_FUNCTION, 0, 1, 1147, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14959 }, // void (float *)
+	/* 305 */ { EMU_HL_FUNCTION, 0, 1, 1148, 6, { 0, 0, 0 }, { 0, 0, 0 }, 14974 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, int, float *)
+	/* 306 */ { EMU_HL_FUNCTION, 0, 1, 1154, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15050 }, // void (unsigned int, unsigned char, unsigned int, unsigned int, void *)
+	/* 307 */ { EMU_HL_FUNCTION, 0, 8, 1159, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15121 }, // unsigned long (unsigned int, int, unsigned char, int, unsigned int)
+	/* 308 */ { EMU_HL_FUNCTION, 0, 1, 1164, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15189 }, // void (unsigned int, int, int *, char *)
+	/* 309 */ { EMU_HL_FUNCTION, 0, 5, 1168, 0, { 0, 0, 0 }, { 0, 0, 0 }, 15229 }, // int (void)
+	/* 310 */ { EMU_HL_FUNCTION, 0, 1, 1168, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15240 }, // void (unsigned int, long *)
+	/* 311 */ { EMU_HL_FUNCTION, 0, 1, 1170, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15268 }, // void (unsigned int, unsigned long *)
+	/* 312 */ { EMU_HL_FUNCTION, 0, 1, 1172, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15305 }, // void (unsigned int, unsigned int, int, unsigned int, int, int *)
+	/* 313 */ { EMU_HL_FUNCTION, 0, 1, 1178, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15370 }, // void (unsigned int, unsigned int, unsigned int, int, long *)
+	/* 314 */ { EMU_HL_FUNCTION, 0, 1, 1183, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15431 }, // void (unsigned int, unsigned int, unsigned int, int, int *)
+	/* 315 */ { EMU_HL_FUNCTION, 0, 1, 1188, 7, { 0, 0, 0 }, { 0, 0, 0 }, 15491 }, // void (unsigned int, unsigned int, unsigned int, int, int, unsigned char, void *)
+	/* 316 */ { EMU_HL_FUNCTION, 0, 1, 1195, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15572 }, // void (unsigned int, unsigned int, int, int, unsigned int *)
+	/* 317 */ { EMU_HL_FUNCTION, 0, 1, 1200, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15632 }, // void (unsigned int, unsigned int, unsigned int, double *)
+	/* 318 */ { EMU_HL_FUNCTION, 0, 1, 1204, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15690 }, // void (unsigned int, unsigned int, int, unsigned int, unsigned int, void *)
+	/* 319 */ { EMU_HL_FUNCTION, 0, 1, 1210, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15765 }, // void (unsigned int, unsigned int, int, unsigned int, float *)
+	/* 320 */ { EMU_HL_FUNCTION, 0, 1, 1215, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15827 }, // void (unsigned int, unsigned int, int, unsigned int, int *)
+	/* 321 */ { EMU_HL_FUNCTION, 0, 1, 1220, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15887 }, // void (unsigned int, unsigned int, unsigned int, unsigned int *)
+	/* 322 */ { EMU_HL_FUNCTION, 0, 1, 1224, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15951 }, // void (int, const char *, int, int *, char *)
+	/* 323 */ { EMU_HL_FUNCTION, 0, 1, 1229, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15996 }, // void (int, const char *, unsigned int, int *)
+	/* 324 */ { EMU_HL_FUNCTION, 0, 1, 1233, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16042 }, // void (const void *, int, int *, char *)
+	/* 325 */ { EMU_HL_FUNCTION, 0, 3, 1237, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16082 }, // float (unsigned int, int, int)
+	/* 326 */ { EMU_HL_FUNCTION, 0, 1, 1240, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16113 }, // void (unsigned int, unsigned int, int, int, float *)
+	/* 327 */ { EMU_HL_FUNCTION, 0, 1, 1245, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16166 }, // void (unsigned int, int, unsigned int, const void *, unsigned int, int, float *)
+	/* 328 */ { EMU_HL_FUNCTION, 0, 1, 1252, 9, { 0, 0, 0 }, { 0, 0, 0 }, 16247 }, // void (unsigned int, int, unsigned int, const void *, unsigned int, float, float, unsigned int, float *)
+	/* 329 */ { EMU_HL_FUNCTION, 0, 1, 1261, 11, { 0, 0, 0 }, { 0, 0, 0 }, 16351 }, // void (unsigned int, unsigned int, unsigned int, char *, unsigned int, char *, unsigned int *, unsigned int *, unsigned int *, unsigned int *, unsigned long *)
+	/* 330 */ { EMU_HL_FUNCTION, 0, 1, 1272, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16510 }, // void (unsigned int, unsigned int, int, unsigned int *, int *)
+	/* 331 */ { EMU_HL_FUNCTION, 0, 1, 1277, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16572 }, // void (unsigned int, int *, int *, int, unsigned int *)
+	/* 332 */ { EMU_HL_FUNCTION, 0, 1, 1282, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16627 }, // void (int *, int, unsigned int *)
+	/* 333 */ { EMU_HL_FUNCTION, 0, 1, 1285, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16661 }, // void (unsigned int, unsigned int, int, void *, unsigned int *)
+	/* 334 */ { EMU_HL_FUNCTION, 0, 1, 1290, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16724 }, // void (char *, unsigned int *)
+	/* 335 */ { EMU_HL_FUNCTION, 0, 1, 1292, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16754 }, // void (unsigned int, unsigned int, char *, unsigned int *, unsigned int *, unsigned int *, unsigned int *)
+	/* 336 */ { EMU_HL_FUNCTION, 0, 1, 1299, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16860 }, // void (unsigned int, unsigned short *)
+	/* 337 */ { EMU_HL_POINTER, 0, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16898 }, // unsigned short *
+	/* 338 */ { EMU_HL_FUNCTION, 0, 1, 1301, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16915 }, // void (unsigned int, int, int *)
+	/* 339 */ { EMU_HL_FUNCTION, 0, 1, 1304, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16947 }, // void (unsigned int, void **)
+	/* 340 */ { EMU_HL_FUNCTION, 0, 1, 1306, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16976 }, // void (unsigned char *)
+	/* 341 */ { EMU_HL_FUNCTION, 0, 1, 1307, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16999 }, // void (unsigned int, int, int *, unsigned int *, void *)
+	/* 342 */ { EMU_HL_FUNCTION, 0, 1, 1312, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17055 }, // void (unsigned int, int, const unsigned char *, double *)
+	/* 343 */ { EMU_HL_FUNCTION, 0, 1, 1316, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17113 }, // void (unsigned int, int, const unsigned char *, float *)
+	/* 344 */ { EMU_HL_FUNCTION, 0, 2, 1320, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17170 }, // unsigned int (unsigned int, unsigned int, const char *)
+	/* 345 */ { EMU_HL_FUNCTION, 0, 5, 1323, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17226 }, // int (unsigned int, unsigned int, const char *)
+	/* 346 */ { EMU_HL_FUNCTION, 0, 1, 1326, 8, { 0, 0, 0 }, { 0, 0, 0 }, 17273 }, // void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, int, int *, float *)
+	/* 347 */ { EMU_HL_FUNCTION, 0, 1, 1334, 8, { 0, 0, 0 }, { 0, 0, 0 }, 17369 }, // void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, int, int *, int *)
+	/* 348 */ { EMU_HL_FUNCTION, 0, 1, 1342, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17463 }, // void (unsigned int, unsigned int, void *)
+	/* 349 */ { EMU_HL_FUNCTION, 0, 1, 1345, 6, { 0, 0, 0 }, { 0, 0, 0 }, 17505 }, // void (unsigned int, unsigned int, unsigned int, void *, void *, void *)
+	/* 350 */ { EMU_HL_FUNCTION, 0, 1, 1351, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17577 }, // void (unsigned int, unsigned int, int *, int *)
+	/* 351 */ { EMU_HL_FUNCTION, 0, 114, 1355, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17625 }, // unsigned short (unsigned int)
+	/* 352 */ { EMU_HL_FUNCTION, 0, 74, 1356, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17655 }, // const unsigned char *(unsigned int)
+	/* 353 */ { EMU_HL_FUNCTION, 0, 74, 1357, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17691 }, // const unsigned char *(unsigned int, unsigned int)
+	/* 354 */ { EMU_HL_FUNCTION, 0, 1, 1359, 5, { 0, 0, 0 }, { 0, 0, 0 }, 17741 }, // void (struct __GLsync *, unsigned int, int, int *, int *)
+	/* 355 */ { EMU_HL_FUNCTION, 0, 1, 1364, 5, { 0, 0, 0 }, { 0, 0, 0 }, 17799 }, // void (unsigned int, int, unsigned int, unsigned int, void *)
+	/* 356 */ { EMU_HL_FUNCTION, 0, 1, 1369, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17860 }, // void (unsigned int, int, unsigned int, float *)
+	/* 357 */ { EMU_HL_FUNCTION, 0, 1, 1373, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17908 }, // void (unsigned int, int, unsigned int, int *)
+	/* 358 */ { EMU_HL_FUNCTION, 0, 8, 1377, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17954 }, // unsigned long (unsigned int)
+	/* 359 */ { EMU_HL_FUNCTION, 0, 1, 1378, 6, { 0, 0, 0 }, { 0, 0, 0 }, 17983 }, // void (unsigned int, int, unsigned int, unsigned int, int, void *)
+	/* 360 */ { EMU_HL_FUNCTION, 0, 8, 1384, 2, { 0, 0, 0 }, { 0, 0, 0 }, 18049 }, // unsigned long (unsigned int, unsigned int)
+	/* 361 */ { EMU_HL_FUNCTION, 0, 1, 1386, 12, { 0, 0, 0 }, { 0, 0, 0 }, 18092 }, // void (unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, int, void *)
+	/* 362 */ { EMU_HL_FUNCTION, 0, 1, 1398, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18188 }, // void (unsigned int, unsigned int, unsigned int, long *)
+	/* 363 */ { EMU_HL_FUNCTION, 0, 5, 1402, 2, { 0, 0, 0 }, { 0, 0, 0 }, 18244 }, // int (unsigned int, int)
+	/* 364 */ { EMU_HL_FUNCTION, 0, 1, 1404, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18268 }, // void (unsigned int, int, const char *const *, unsigned int *)
+	/* 365 */ { EMU_HL_FUNCTION, 0, 27, 1408, 2, { 0, 0, 0 }, { 0, 0, 0 }, 18330 }, // long (unsigned int, int)
+	/* 366 */ { EMU_HL_FUNCTION, 0, 1, 1410, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18355 }, // void (unsigned int, int, double *)
+	/* 367 */ { EMU_HL_FUNCTION, 0, 1, 1413, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18390 }, // void (unsigned int, int, float *)
+	/* 368 */ { EMU_HL_FUNCTION, 0, 1, 1416, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18424 }, // void (unsigned int, int, long *)
+	/* 369 */ { EMU_HL_FUNCTION, 0, 1, 1419, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18457 }, // void (unsigned int, int, unsigned long *)
+	/* 370 */ { EMU_HL_FUNCTION, 0, 1, 1422, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18499 }, // void (unsigned int, unsigned int, unsigned int, void **)
+	/* 371 */ { EMU_HL_FUNCTION, 0, 372, 1426, 1, { 0, 0, 0 }, { 0, 0, 0 }, 18556 }, // void (*(const char *))(void)
+	/* 372 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 18585 }, // void (*)(void)
+	/* 373 */ { EMU_HL_FUNCTION, 0, 1, 1427, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18600 }, // void (unsigned int, unsigned int, unsigned int, int, void *)
+	/* 374 */ { EMU_HL_FUNCTION, 0, 1, 1432, 6, { 0, 0, 0 }, { 0, 0, 0 }, 18661 }, // void (unsigned int, unsigned char, unsigned int, unsigned int, int, void *)
+	/* 375 */ { EMU_HL_FUNCTION, 0, 1, 1438, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18737 }, // void (unsigned int, unsigned int, int, double *)
+	/* 376 */ { EMU_HL_FUNCTION, 0, 1, 1442, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18786 }, // void (unsigned int, unsigned int, int, float *)
+	/* 377 */ { EMU_HL_FUNCTION, 0, 1, 1446, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18834 }, // void (unsigned int, unsigned int, int, int *)
+	/* 378 */ { EMU_HL_FUNCTION, 0, 1, 1450, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18880 }, // void (unsigned int, int, unsigned short *)
+	/* 379 */ { EMU_HL_FUNCTION, 0, 1, 1453, 2, { 0, 0, 0 }, { 0, 0, 0 }, 18923 }, // void (int, unsigned char *)
+	/* 380 */ { EMU_HL_FUNCTION, 0, 1, 1455, 8, { 0, 0, 0 }, { 0, 0, 0 }, 18951 }, // void (unsigned int, unsigned int, unsigned int, int, void *, int, void *, void *)
+	/* 381 */ { EMU_HL_FUNCTION, 0, 1, 1463, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19033 }, // void (unsigned int, int, int, double *)
+	/* 382 */ { EMU_HL_FUNCTION, 0, 1, 1467, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19073 }, // void (unsigned int, int, int, float *)
+	/* 383 */ { EMU_HL_FUNCTION, 0, 1, 1471, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19112 }, // void (unsigned int, int, int, long *)
+	/* 384 */ { EMU_HL_FUNCTION, 0, 1, 1475, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19150 }, // void (unsigned int, int, int, int *)
+	/* 385 */ { EMU_HL_FUNCTION, 0, 1, 1479, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19187 }, // void (unsigned int, int, int, unsigned long *)
+	/* 386 */ { EMU_HL_FUNCTION, 0, 1, 1483, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19234 }, // void (unsigned int, int, int, unsigned int *)
+	/* 387 */ { EMU_HL_FUNCTION, 0, 1, 1487, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19280 }, // void (signed char)
+	/* 388 */ { EMU_HL_FUNCTION, 0, 1, 1488, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19299 }, // void (short)
+	/* 389 */ { EMU_HL_FUNCTION, 0, 1, 1489, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19312 }, // void (unsigned int, int, unsigned int, unsigned char)
+	/* 390 */ { EMU_HL_FUNCTION, 0, 1, 1493, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19366 }, // void (unsigned int, unsigned long, unsigned int, int)
+	/* 391 */ { EMU_HL_FUNCTION, 0, 1, 1497, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19420 }, // void (unsigned int, unsigned long, unsigned int, void *)
+	/* 392 */ { EMU_HL_FUNCTION, 0, 1, 1501, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19477 }, // void (unsigned int, unsigned long, unsigned int, const void *)
+	/* 393 */ { EMU_HL_FUNCTION, 0, 106, 1505, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19540 }, // struct __GLsync *(unsigned int, long, unsigned int)
+	/* 394 */ { EMU_HL_FUNCTION, 0, 1, 1508, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19592 }, // void (unsigned int, int, int, const void *)
+	/* 395 */ { EMU_HL_FUNCTION, 0, 1, 1512, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19636 }, // void (unsigned int, unsigned int, unsigned int, float)
+	/* 396 */ { EMU_HL_FUNCTION, 0, 1, 1516, 7, { 0, 0, 0 }, { 0, 0, 0 }, 19691 }, // void (unsigned int, int, const unsigned int *, int, int, int, int)
+	/* 397 */ { EMU_HL_FUNCTION, 0, 7, 1523, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19758 }, // unsigned char (unsigned int)
+	/* 398 */ { EMU_HL_FUNCTION, 0, 7, 1524, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19787 }, // unsigned char (unsigned int, unsigned int)
+	/* 399 */ { EMU_HL_FUNCTION, 0, 7, 1526, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19830 }, // unsigned char (unsigned long)
+	/* 400 */ { EMU_HL_FUNCTION, 0, 7, 1527, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19860 }, // unsigned char (int, const char *)
+	/* 401 */ { EMU_HL_FUNCTION, 0, 7, 1529, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19894 }, // unsigned char (unsigned int, unsigned int, float, float)
+	/* 402 */ { EMU_HL_FUNCTION, 0, 7, 1533, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19951 }, // unsigned char (unsigned int, float, float)
+	/* 403 */ { EMU_HL_FUNCTION, 0, 7, 1536, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19994 }, // unsigned char (struct __GLsync *)
+	/* 404 */ { EMU_HL_FUNCTION, 0, 1, 1537, 17, { 0, 0, 0 }, { 0, 0, 0 }, 20028 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int)
+	/* 405 */ { EMU_HL_FUNCTION, 0, 1, 1554, 5, { 0, 0, 0 }, { 0, 0, 0 }, 20173 }, // void (unsigned int, unsigned int, long, long, const void *)
+	/* 406 */ { EMU_HL_FUNCTION, 0, 1, 1559, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20233 }, // void (unsigned int, unsigned int, int, const char *)
+	/* 407 */ { EMU_HL_FUNCTION, 0, 1, 1563, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20286 }, // void (int, unsigned short)
+	/* 408 */ { EMU_HL_FUNCTION, 0, 1, 1565, 7, { 0, 0, 0 }, { 0, 0, 0 }, 20313 }, // void (unsigned int, unsigned int, const void **, const int *, const unsigned int *, const unsigned int *, unsigned int)
+	/* 409 */ { EMU_HL_FUNCTION, 0, 1, 1572, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20433 }, // void (unsigned int, unsigned int, int, const unsigned char *)
+	/* 410 */ { EMU_HL_FUNCTION, 0, 1, 1576, 1, { 0, 0, 0 }, { 0, 0, 0 }, 20495 }, // void (unsigned long)
+	/* 411 */ { EMU_HL_FUNCTION, 0, 1, 1577, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20516 }, // void (unsigned long, unsigned int)
+	/* 412 */ { EMU_HL_FUNCTION, 0, 1, 1579, 6, { 0, 0, 0 }, { 0, 0, 0 }, 20551 }, // void (unsigned int, double, double, int, int, const double *)
+	/* 413 */ { EMU_HL_FUNCTION, 0, 1, 1585, 6, { 0, 0, 0 }, { 0, 0, 0 }, 20613 }, // void (unsigned int, float, float, int, int, const float *)
+	/* 414 */ { EMU_HL_FUNCTION, 0, 1, 1591, 10, { 0, 0, 0 }, { 0, 0, 0 }, 20672 }, // void (unsigned int, double, double, int, int, double, double, int, int, const double *)
+	/* 415 */ { EMU_HL_FUNCTION, 0, 1, 1601, 10, { 0, 0, 0 }, { 0, 0, 0 }, 20760 }, // void (unsigned int, float, float, int, int, float, float, int, int, const float *)
+	/* 416 */ { EMU_HL_FUNCTION, 0, 1, 1611, 10, { 0, 0, 0 }, { 0, 0, 0 }, 20843 }, // void (unsigned int, int, int, int, int, int, int, int, int, int)
+	/* 417 */ { EMU_HL_FUNCTION, 0, 88, 1621, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20908 }, // void *(unsigned int, unsigned int)
+	/* 418 */ { EMU_HL_FUNCTION, 0, 88, 1623, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20943 }, // void *(unsigned int, long, long, unsigned int)
+	/* 419 */ { EMU_HL_FUNCTION, 0, 1, 1627, 9, { 0, 0, 0 }, { 0, 0, 0 }, 20990 }, // void (unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned char, const void *)
+	/* 420 */ { EMU_HL_FUNCTION, 0, 1, 1636, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21087 }, // void (int, double, double)
+	/* 421 */ { EMU_HL_FUNCTION, 0, 1, 1639, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21114 }, // void (int, float, float)
+	/* 422 */ { EMU_HL_FUNCTION, 0, 1, 1642, 6, { 0, 0, 0 }, { 0, 0, 0 }, 21139 }, // void (int, double, double, int, double, double)
+	/* 423 */ { EMU_HL_FUNCTION, 0, 1, 1648, 6, { 0, 0, 0 }, { 0, 0, 0 }, 21187 }, // void (int, float, float, int, float, float)
+	/* 424 */ { EMU_HL_FUNCTION, 0, 1, 1654, 5, { 0, 0, 0 }, { 0, 0, 0 }, 21231 }, // void (int, int, int, int, int)
+	/* 425 */ { EMU_HL_FUNCTION, 0, 88, 1659, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21262 }, // void *(unsigned int)
+	/* 426 */ { EMU_HL_FUNCTION, 0, 88, 1660, 5, { 0, 0, 0 }, { 0, 0, 0 }, 21283 }, // void *(unsigned int, int, unsigned int, int *, unsigned int *)
+	/* 427 */ { EMU_HL_FUNCTION, 0, 1, 1665, 7, { 0, 0, 0 }, { 0, 0, 0 }, 21346 }, // void (unsigned int, unsigned int, double, double, int, int, const double *)
+	/* 428 */ { EMU_HL_FUNCTION, 0, 1, 1672, 7, { 0, 0, 0 }, { 0, 0, 0 }, 21422 }, // void (unsigned int, unsigned int, float, float, int, int, const float *)
+	/* 429 */ { EMU_HL_FUNCTION, 0, 1, 1679, 11, { 0, 0, 0 }, { 0, 0, 0 }, 21495 }, // void (unsigned int, unsigned int, double, double, int, int, double, double, int, int, const double *)
+	/* 430 */ { EMU_HL_FUNCTION, 0, 1, 1690, 11, { 0, 0, 0 }, { 0, 0, 0 }, 21597 }, // void (unsigned int, unsigned int, float, float, int, int, float, float, int, int, const float *)
+	/* 431 */ { EMU_HL_FUNCTION, 0, 1, 1701, 7, { 0, 0, 0 }, { 0, 0, 0 }, 21694 }, // void (unsigned int, double, double, double, double, double, double)
+	/* 432 */ { EMU_HL_FUNCTION, 0, 1, 1708, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21762 }, // void (int, const unsigned char *)
+	/* 433 */ { EMU_HL_FUNCTION, 0, 1, 1710, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21796 }, // void (int, const unsigned short *)
+	/* 434 */ { EMU_HL_FUNCTION, 0, 1, 1712, 5, { 0, 0, 0 }, { 0, 0, 0 }, 21831 }, // void (unsigned int, double, double, double, double)
+	/* 435 */ { EMU_HL_FUNCTION, 0, 1, 1717, 5, { 0, 0, 0 }, { 0, 0, 0 }, 21883 }, // void (unsigned int, float, float, float, float)
+	/* 436 */ { EMU_HL_FUNCTION, 0, 1, 1722, 4, { 0, 0, 0 }, { 0, 0, 0 }, 21931 }, // void (unsigned int, double, double, double)
+	/* 437 */ { EMU_HL_FUNCTION, 0, 1, 1726, 4, { 0, 0, 0 }, { 0, 0, 0 }, 21975 }, // void (unsigned int, float, float, float)
+	/* 438 */ { EMU_HL_FUNCTION, 0, 1, 1730, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22016 }, // void (unsigned int, unsigned int, unsigned char)
+	/* 439 */ { EMU_HL_FUNCTION, 0, 1, 1733, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22065 }, // void (unsigned int, const int *, const int *, int)
+	/* 440 */ { EMU_HL_FUNCTION, 0, 1, 1737, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22116 }, // void (unsigned int, const void *, int, int)
+	/* 441 */ { EMU_HL_FUNCTION, 0, 1, 1741, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22160 }, // void (unsigned int, const void *, int, int, int, int)
+	/* 442 */ { EMU_HL_FUNCTION, 0, 1, 1747, 5, { 0, 0, 0 }, { 0, 0, 0 }, 22214 }, // void (unsigned int, const void *, int, int, int)
+	/* 443 */ { EMU_HL_FUNCTION, 0, 1, 1752, 5, { 0, 0, 0 }, { 0, 0, 0 }, 22263 }, // void (unsigned int, const void *, long, int, int)
+	/* 444 */ { EMU_HL_FUNCTION, 0, 1, 1757, 5, { 0, 0, 0 }, { 0, 0, 0 }, 22313 }, // void (unsigned int, const int *, unsigned int, const void *const *, int)
+	/* 445 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 446, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22386 }, // const void *const *
+	/* 446 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 72, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22406 }, // const void *const
+	/* 447 */ { EMU_HL_FUNCTION, 0, 1, 1762, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22424 }, // void (unsigned int, const int *, unsigned int, const void *const *, int, const int *)
+	/* 448 */ { EMU_HL_FUNCTION, 0, 1, 1768, 5, { 0, 0, 0 }, { 0, 0, 0 }, 22510 }, // void (unsigned int, unsigned int, const void *, int, int)
+	/* 449 */ { EMU_HL_FUNCTION, 0, 1, 1773, 7, { 0, 0, 0 }, { 0, 0, 0 }, 22568 }, // void (unsigned int, unsigned int, const void *, int, int, int, int)
+	/* 450 */ { EMU_HL_FUNCTION, 0, 1, 1780, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22636 }, // void (unsigned int, unsigned int, const void *, int, int, int)
+	/* 451 */ { EMU_HL_FUNCTION, 0, 1, 1786, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22699 }, // void (unsigned int, unsigned int, const void *, long, int, int)
+	/* 452 */ { EMU_HL_FUNCTION, 0, 1, 1792, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22763 }, // void (long, long, int, int)
+	/* 453 */ { EMU_HL_FUNCTION, 0, 1, 1796, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22791 }, // void (long, int, int)
+	/* 454 */ { EMU_HL_FUNCTION, 0, 1, 1799, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22813 }, // void (unsigned int, unsigned int, unsigned int, const int *, const int *, int)
+	/* 455 */ { EMU_HL_FUNCTION, 0, 1, 1805, 5, { 0, 0, 0 }, { 0, 0, 0 }, 22892 }, // void (const unsigned int *, const int *, const int *, int, int)
+	/* 456 */ { EMU_HL_FUNCTION, 0, 1, 1810, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22956 }, // void (const unsigned int *, const int *, unsigned int, const void *const *, int, int)
+	/* 457 */ { EMU_HL_FUNCTION, 0, 1, 1816, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23042 }, // void (unsigned int, signed char)
+	/* 458 */ { EMU_HL_FUNCTION, 0, 1, 1818, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23075 }, // void (unsigned int, const signed char *)
+	/* 459 */ { EMU_HL_FUNCTION, 0, 1, 1820, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23116 }, // void (unsigned int, double)
+	/* 460 */ { EMU_HL_FUNCTION, 0, 1, 1822, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23144 }, // void (unsigned int, unsigned short)
+	/* 461 */ { EMU_HL_FUNCTION, 0, 1, 1824, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23180 }, // void (unsigned int, const unsigned short *)
+	/* 462 */ { EMU_HL_FUNCTION, 0, 1, 1826, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23224 }, // void (unsigned int, short)
+	/* 463 */ { EMU_HL_FUNCTION, 0, 1, 1828, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23251 }, // void (unsigned int, const short *)
+	/* 464 */ { EMU_HL_FUNCTION, 0, 1, 1830, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23286 }, // void (unsigned int, signed char, signed char)
+	/* 465 */ { EMU_HL_FUNCTION, 0, 1, 1833, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23332 }, // void (unsigned int, float, float)
+	/* 466 */ { EMU_HL_FUNCTION, 0, 1, 1836, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23366 }, // void (unsigned int, unsigned short, unsigned short)
+	/* 467 */ { EMU_HL_FUNCTION, 0, 1, 1839, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23418 }, // void (unsigned int, short, short)
+	/* 468 */ { EMU_HL_FUNCTION, 0, 1, 1842, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23452 }, // void (unsigned int, signed char, signed char, signed char)
+	/* 469 */ { EMU_HL_FUNCTION, 0, 1, 1846, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23511 }, // void (unsigned int, unsigned short, unsigned short, unsigned short)
+	/* 470 */ { EMU_HL_FUNCTION, 0, 1, 1850, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23579 }, // void (unsigned int, short, short, short)
+	/* 471 */ { EMU_HL_FUNCTION, 0, 1, 1854, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23620 }, // void (unsigned int, signed char, signed char, signed char, signed char)
+	/* 472 */ { EMU_HL_FUNCTION, 0, 1, 1859, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23692 }, // void (unsigned int, unsigned short, unsigned short, unsigned short, unsigned short)
+	/* 473 */ { EMU_HL_FUNCTION, 0, 1, 1864, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23776 }, // void (unsigned int, short, short, short, short)
+	/* 474 */ { EMU_HL_FUNCTION, 0, 1, 1869, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23824 }, // void (unsigned int, int, unsigned int, int, const void *)
+	/* 475 */ { EMU_HL_FUNCTION, 0, 1, 1874, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23882 }, // void (unsigned int, unsigned int, unsigned int, const int *)
+	/* 476 */ { EMU_HL_FUNCTION, 0, 1, 1878, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23943 }, // void (unsigned int, unsigned int, unsigned int, double)
+	/* 477 */ { EMU_HL_FUNCTION, 0, 1, 1882, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23999 }, // void (unsigned int, unsigned int, unsigned int, const double *)
+	/* 478 */ { EMU_HL_FUNCTION, 0, 1, 1886, 9, { 0, 0, 0 }, { 0, 0, 0 }, 24063 }, // void (unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 479 */ { EMU_HL_FUNCTION, 0, 1, 1895, 10, { 0, 0, 0 }, { 0, 0, 0 }, 24159 }, // void (unsigned int, unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 480 */ { EMU_HL_FUNCTION, 0, 1, 1905, 11, { 0, 0, 0 }, { 0, 0, 0 }, 24260 }, // void (unsigned int, unsigned int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 481 */ { EMU_HL_FUNCTION, 0, 1, 1916, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24366 }, // void (unsigned int, unsigned int, unsigned int, const unsigned int *)
+	/* 482 */ { EMU_HL_FUNCTION, 0, 1, 1920, 8, { 0, 0, 0 }, { 0, 0, 0 }, 24436 }, // void (unsigned int, unsigned int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 483 */ { EMU_HL_FUNCTION, 0, 1, 1928, 12, { 0, 0, 0 }, { 0, 0, 0 }, 24527 }, // void (unsigned int, unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 484 */ { EMU_HL_FUNCTION, 0, 1, 1940, 7, { 0, 0, 0 }, { 0, 0, 0 }, 24638 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, long, long, long)
+	/* 485 */ { EMU_HL_FUNCTION, 0, 1, 1947, 5, { 0, 0, 0 }, { 0, 0, 0 }, 24718 }, // void (unsigned int, unsigned int, unsigned int, int, const float *)
+	/* 486 */ { EMU_HL_FUNCTION, 0, 1, 1952, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24786 }, // void (unsigned int, unsigned int, unsigned int, unsigned long *)
+	/* 487 */ { EMU_HL_FUNCTION, 0, 1, 1956, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24851 }, // void (unsigned int, unsigned int, float, float)
+	/* 488 */ { EMU_HL_FUNCTION, 0, 1, 1960, 7, { 0, 0, 0 }, { 0, 0, 0 }, 24899 }, // void (unsigned int, unsigned int, unsigned int, double, double, double, double)
+	/* 489 */ { EMU_HL_FUNCTION, 0, 1, 1967, 7, { 0, 0, 0 }, { 0, 0, 0 }, 24979 }, // void (unsigned int, unsigned int, unsigned int, float, float, float, float)
+	/* 490 */ { EMU_HL_FUNCTION, 0, 1, 1974, 7, { 0, 0, 0 }, { 0, 0, 0 }, 25055 }, // void (unsigned int, unsigned int, unsigned int, int, int, int, int)
+	/* 491 */ { EMU_HL_FUNCTION, 0, 1, 1981, 5, { 0, 0, 0 }, { 0, 0, 0 }, 25123 }, // void (unsigned int, unsigned int, unsigned int, int, const int *)
+	/* 492 */ { EMU_HL_FUNCTION, 0, 1, 1986, 5, { 0, 0, 0 }, { 0, 0, 0 }, 25189 }, // void (unsigned int, unsigned int, unsigned int, int, const unsigned int *)
+	/* 493 */ { EMU_HL_FUNCTION, 0, 1, 1991, 5, { 0, 0, 0 }, { 0, 0, 0 }, 25264 }, // void (unsigned int, unsigned int, unsigned int, int, const void *)
+	/* 494 */ { EMU_HL_FUNCTION, 0, 1, 1996, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25331 }, // void (unsigned int, unsigned int, int, int)
+	/* 495 */ { EMU_HL_FUNCTION, 0, 1, 2000, 5, { 0, 0, 0 }, { 0, 0, 0 }, 25375 }, // void (unsigned int, int, unsigned int, int, int)
+	/* 496 */ { EMU_HL_FUNCTION, 0, 1, 2005, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25424 }, // void (unsigned int, int, int, unsigned int, int, int)
+	/* 497 */ { EMU_HL_FUNCTION, 0, 1, 2011, 5, { 0, 0, 0 }, { 0, 0, 0 }, 25478 }, // void (unsigned int, int, const char *, int, const char *)
+	/* 498 */ { EMU_HL_FUNCTION, 0, 2, 2016, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25536 }, // unsigned int (int, const void *, unsigned int)
+	/* 499 */ { EMU_HL_FUNCTION, 0, 1, 2019, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25583 }, // void (unsigned int, const void **)
+	/* 500 */ { EMU_HL_FUNCTION, 0, 1, 2021, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25618 }, // void (const void *, int, const char *)
+	/* 501 */ { EMU_HL_FUNCTION, 0, 1, 2024, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25657 }, // void (unsigned int, int, const unsigned char *, int, unsigned int, const void *)
+	/* 502 */ { EMU_HL_FUNCTION, 0, 2, 2030, 8, { 0, 0, 0 }, { 0, 0, 0 }, 25738 }, // unsigned int (unsigned int, unsigned int, const void *, unsigned int, unsigned int, int, unsigned int, float)
+	/* 503 */ { EMU_HL_FUNCTION, 0, 2, 2038, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25848 }, // unsigned int (unsigned int, const void *, unsigned int, unsigned int, float, unsigned int *)
+	/* 504 */ { EMU_HL_FUNCTION, 0, 1, 2044, 9, { 0, 0, 0 }, { 0, 0, 0 }, 25941 }, // void (unsigned int, unsigned int, const void *, unsigned int, unsigned int, int, unsigned int, unsigned int, float)
+	/* 505 */ { EMU_HL_FUNCTION, 0, 1, 2053, 10, { 0, 0, 0 }, { 0, 0, 0 }, 26057 }, // void (unsigned int, unsigned int, const void *, unsigned int, int, unsigned int, const void *, unsigned int, unsigned int, float)
+	/* 506 */ { EMU_HL_FUNCTION, 0, 2, 2063, 9, { 0, 0, 0 }, { 0, 0, 0 }, 26187 }, // unsigned int (unsigned int, unsigned int, long, const void *, int, unsigned int, int, unsigned int, float)
+	/* 507 */ { EMU_HL_FUNCTION, 0, 1, 2072, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26294 }, // void (unsigned int, int, unsigned int)
+	/* 508 */ { EMU_HL_FUNCTION, 0, 1, 2075, 4, { 0, 0, 0 }, { 0, 0, 0 }, 26333 }, // void (unsigned int, unsigned int, int, const void *)
+	/* 509 */ { EMU_HL_FUNCTION, 0, 1, 2079, 8, { 0, 0, 0 }, { 0, 0, 0 }, 26386 }, // void (unsigned int, int, int, int, const unsigned char *, int, unsigned int, const void *)
+	/* 510 */ { EMU_HL_FUNCTION, 0, 1, 2087, 5, { 0, 0, 0 }, { 0, 0, 0 }, 26477 }, // void (unsigned int, int, int, unsigned int, const void *)
+	/* 511 */ { EMU_HL_FUNCTION, 0, 1, 2092, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26535 }, // void (unsigned int, int, const unsigned short *)
+	/* 512 */ { EMU_HL_FUNCTION, 0, 7, 2095, 8, { 0, 0, 0 }, { 0, 0, 0 }, 26584 }, // unsigned char (unsigned int, int, int, float, float *, float *, float *, float *)
+	/* 513 */ { EMU_HL_FUNCTION, 0, 5, 2103, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26666 }, // int (int *)
+	/* 514 */ { EMU_HL_FUNCTION, 0, 1, 2104, 13, { 0, 0, 0 }, { 0, 0, 0 }, 26678 }, // void (unsigned int, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 515 */ { EMU_HL_FUNCTION, 0, 1, 2117, 11, { 0, 0, 0 }, { 0, 0, 0 }, 26867 }, // void (unsigned int, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 516 */ { EMU_HL_FUNCTION, 0, 1, 2128, 8, { 0, 0, 0 }, { 0, 0, 0 }, 27028 }, // void (float, float, float, float, float, float, float, float)
+	/* 517 */ { EMU_HL_FUNCTION, 0, 1, 2136, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27090 }, // void (int, const unsigned int *, const float *)
+	/* 518 */ { EMU_HL_FUNCTION, 0, 1, 2139, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27138 }, // void (int, const unsigned int *, const int *)
+	/* 519 */ { EMU_HL_FUNCTION, 0, 1, 2142, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27184 }, // void (unsigned int, unsigned int, const void *, int)
+	/* 520 */ { EMU_HL_FUNCTION, 0, 1, 2146, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27237 }, // void (unsigned int, unsigned int, double, double, double, double)
+	/* 521 */ { EMU_HL_FUNCTION, 0, 1, 2152, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27303 }, // void (unsigned int, unsigned int, const double *)
+	/* 522 */ { EMU_HL_FUNCTION, 0, 1, 2155, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27353 }, // void (unsigned int, unsigned int, float, float, float, float)
+	/* 523 */ { EMU_HL_FUNCTION, 0, 1, 2161, 7, { 0, 0, 0 }, { 0, 0, 0 }, 27415 }, // void (unsigned int, int, const unsigned char *, double, double, double, double)
+	/* 524 */ { EMU_HL_FUNCTION, 0, 1, 2168, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27495 }, // void (unsigned int, int, const unsigned char *, const double *)
+	/* 525 */ { EMU_HL_FUNCTION, 0, 1, 2172, 7, { 0, 0, 0 }, { 0, 0, 0 }, 27559 }, // void (unsigned int, int, const unsigned char *, float, float, float, float)
+	/* 526 */ { EMU_HL_FUNCTION, 0, 1, 2179, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27635 }, // void (unsigned int, int, const unsigned char *, const float *)
+	/* 527 */ { EMU_HL_FUNCTION, 0, 1, 2183, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27698 }, // void (unsigned int, unsigned int, int, const double *)
+	/* 528 */ { EMU_HL_FUNCTION, 0, 1, 2187, 5, { 0, 0, 0 }, { 0, 0, 0 }, 27753 }, // void (unsigned int, int, unsigned int, int, const float *)
+	/* 529 */ { EMU_HL_FUNCTION, 0, 1, 2192, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27812 }, // void (unsigned int, int, double)
+	/* 530 */ { EMU_HL_FUNCTION, 0, 1, 2195, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27845 }, // void (unsigned int, int, int, const double *)
+	/* 531 */ { EMU_HL_FUNCTION, 0, 1, 2199, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27891 }, // void (unsigned int, int, float)
+	/* 532 */ { EMU_HL_FUNCTION, 0, 1, 2202, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27923 }, // void (unsigned int, int, int, const float *)
+	/* 533 */ { EMU_HL_FUNCTION, 0, 1, 2206, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27968 }, // void (unsigned int, int, long)
+	/* 534 */ { EMU_HL_FUNCTION, 0, 1, 2209, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27999 }, // void (unsigned int, int, int, const long *)
+	/* 535 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 536, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1733 }, // const long *
+	/* 536 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 1746 }, // const long
+	/* 537 */ { EMU_HL_FUNCTION, 0, 1, 2213, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28043 }, // void (unsigned int, int, int, const int *)
+	/* 538 */ { EMU_HL_FUNCTION, 0, 1, 2217, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28086 }, // void (unsigned int, int, unsigned long)
+	/* 539 */ { EMU_HL_FUNCTION, 0, 1, 2220, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28126 }, // void (unsigned int, int, int, const unsigned long *)
+	/* 540 */ { EMU_HL_FUNCTION, 0, 1, 2224, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28179 }, // void (unsigned int, int, int, const unsigned int *)
+	/* 541 */ { EMU_HL_FUNCTION, 0, 1, 2228, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28231 }, // void (unsigned int, int, double, double)
+	/* 542 */ { EMU_HL_FUNCTION, 0, 1, 2232, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28272 }, // void (unsigned int, int, float, float)
+	/* 543 */ { EMU_HL_FUNCTION, 0, 1, 2236, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28311 }, // void (unsigned int, int, long, long)
+	/* 544 */ { EMU_HL_FUNCTION, 0, 1, 2240, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28348 }, // void (unsigned int, int, unsigned int, unsigned int)
+	/* 545 */ { EMU_HL_FUNCTION, 0, 1, 2244, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28401 }, // void (unsigned int, int, unsigned long, unsigned long)
+	/* 546 */ { EMU_HL_FUNCTION, 0, 1, 2248, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28456 }, // void (unsigned int, int, double, double, double)
+	/* 547 */ { EMU_HL_FUNCTION, 0, 1, 2253, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28505 }, // void (unsigned int, int, float, float, float)
+	/* 548 */ { EMU_HL_FUNCTION, 0, 1, 2258, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28551 }, // void (unsigned int, int, long, long, long)
+	/* 549 */ { EMU_HL_FUNCTION, 0, 1, 2263, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28594 }, // void (unsigned int, int, unsigned int, unsigned int, unsigned int)
+	/* 550 */ { EMU_HL_FUNCTION, 0, 1, 2268, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28661 }, // void (unsigned int, int, unsigned long, unsigned long, unsigned long)
+	/* 551 */ { EMU_HL_FUNCTION, 0, 1, 2273, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28731 }, // void (unsigned int, int, double, double, double, double)
+	/* 552 */ { EMU_HL_FUNCTION, 0, 1, 2279, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28788 }, // void (unsigned int, int, float, float, float, float)
+	/* 553 */ { EMU_HL_FUNCTION, 0, 1, 2285, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28841 }, // void (unsigned int, int, long, long, long, long)
+	/* 554 */ { EMU_HL_FUNCTION, 0, 1, 2291, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28890 }, // void (unsigned int, int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 555 */ { EMU_HL_FUNCTION, 0, 1, 2297, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28971 }, // void (unsigned int, int, unsigned long, unsigned long, unsigned long, unsigned long)
+	/* 556 */ { EMU_HL_FUNCTION, 0, 1, 2303, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29056 }, // void (unsigned int, int, int, unsigned char, const double *)
+	/* 557 */ { EMU_HL_FUNCTION, 0, 1, 2308, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29117 }, // void (unsigned int, int, int, unsigned char, const float *)
+	/* 558 */ { EMU_HL_FUNCTION, 0, 2, 2313, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29177 }, // unsigned int (int *, int *)
+	/* 559 */ { EMU_HL_FUNCTION, 0, 5, 2315, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29205 }, // int (unsigned int, int, unsigned int, int *)
+	/* 560 */ { EMU_HL_FUNCTION, 0, 1, 2319, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29250 }, // void (short, short)
+	/* 561 */ { EMU_HL_FUNCTION, 0, 1, 2321, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29270 }, // void (unsigned int, unsigned char)
+	/* 562 */ { EMU_HL_FUNCTION, 0, 1, 2323, 7, { 0, 0, 0 }, { 0, 0, 0 }, 29305 }, // void (int, int, int, int, unsigned int, unsigned int, void *)
+	/* 563 */ { EMU_HL_FUNCTION, 0, 1, 2330, 8, { 0, 0, 0 }, { 0, 0, 0 }, 29367 }, // void (int, int, int, int, unsigned int, unsigned int, int, void *)
+	/* 564 */ { EMU_HL_FUNCTION, 0, 1, 2338, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29434 }, // void (const double *, const double *)
+	/* 565 */ { EMU_HL_FUNCTION, 0, 1, 2340, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29472 }, // void (const int *, const int *)
+	/* 566 */ { EMU_HL_FUNCTION, 0, 1, 2342, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29504 }, // void (const short *, const short *)
+	/* 567 */ { EMU_HL_FUNCTION, 0, 7, 2344, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29540 }, // unsigned char (unsigned int, unsigned long)
+	/* 568 */ { EMU_HL_FUNCTION, 0, 5, 2346, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29584 }, // int (unsigned int)
+	/* 569 */ { EMU_HL_FUNCTION, 0, 1, 2347, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29603 }, // void (unsigned int, int, const void **)
+	/* 570 */ { EMU_HL_FUNCTION, 0, 1, 2350, 7, { 0, 0, 0 }, { 0, 0, 0 }, 29643 }, // void (unsigned int, float, float, float, float, float, float)
+	/* 571 */ { EMU_HL_FUNCTION, 0, 1, 2357, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29705 }, // void (const unsigned int *, const float *, const float *)
+	/* 572 */ { EMU_HL_FUNCTION, 0, 1, 2360, 11, { 0, 0, 0 }, { 0, 0, 0 }, 29763 }, // void (unsigned int, float, float, float, float, float, float, float, float, float, float)
+	/* 573 */ { EMU_HL_FUNCTION, 0, 1, 2371, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29853 }, // void (const unsigned int *, const float *, const float *, const float *)
+	/* 574 */ { EMU_HL_FUNCTION, 0, 1, 2375, 8, { 0, 0, 0 }, { 0, 0, 0 }, 29926 }, // void (unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)
+	/* 575 */ { EMU_HL_FUNCTION, 0, 1, 2383, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30027 }, // void (const unsigned int *, const unsigned char *, const float *)
+	/* 576 */ { EMU_HL_FUNCTION, 0, 1, 2386, 13, { 0, 0, 0 }, { 0, 0, 0 }, 30093 }, // void (unsigned int, float, float, float, float, float, float, float, float, float, float, float, float)
+	/* 577 */ { EMU_HL_FUNCTION, 0, 1, 2399, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30197 }, // void (const unsigned int *, const float *, const float *, const float *, const float *)
+	/* 578 */ { EMU_HL_FUNCTION, 0, 1, 2404, 9, { 0, 0, 0 }, { 0, 0, 0 }, 30285 }, // void (unsigned int, float, float, float, float, float, float, float, float)
+	/* 579 */ { EMU_HL_FUNCTION, 0, 1, 2413, 6, { 0, 0, 0 }, { 0, 0, 0 }, 30361 }, // void (unsigned int, float, float, float, float, float)
+	/* 580 */ { EMU_HL_FUNCTION, 0, 1, 2419, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30416 }, // void (const unsigned int *, const float *)
+	/* 581 */ { EMU_HL_FUNCTION, 0, 1, 2421, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30459 }, // void (float, unsigned char)
+	/* 582 */ { EMU_HL_FUNCTION, 0, 1, 2423, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30487 }, // void (unsigned int, unsigned char, unsigned int, int, unsigned int *)
+	/* 583 */ { EMU_HL_FUNCTION, 0, 1, 2428, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30557 }, // void (unsigned int, unsigned int, const unsigned long *)
+	/* 584 */ { EMU_HL_FUNCTION, 0, 1, 2431, 8, { 0, 0, 0 }, { 0, 0, 0 }, 30614 }, // void (unsigned int, unsigned int, int, int, unsigned int, unsigned int, const void *, const void *)
+	/* 585 */ { EMU_HL_FUNCTION, 0, 1, 2439, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30714 }, // void (int, const unsigned int *, unsigned int, const void *, int)
+	/* 586 */ { EMU_HL_FUNCTION, 0, 1, 2444, 4, { 0, 0, 0 }, { 0, 0, 0 }, 30780 }, // void (unsigned int, int, const char **, const int *)
+	/* 587 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30833 }, // const char **
+	/* 588 */ { EMU_HL_FUNCTION, 0, 1, 2448, 6, { 0, 0, 0 }, { 0, 0, 0 }, 30847 }, // void (unsigned int, unsigned int, const unsigned int *, unsigned int, const unsigned int *, const unsigned int *)
+	/* 589 */ { EMU_HL_FUNCTION, 0, 1, 2454, 4, { 0, 0, 0 }, { 0, 0, 0 }, 30961 }, // void (unsigned int, int, const unsigned int *, const unsigned long *)
+	/* 590 */ { EMU_HL_FUNCTION, 0, 1, 2458, 5, { 0, 0, 0 }, { 0, 0, 0 }, 31031 }, // void (unsigned int, const char *, unsigned int, const unsigned int *, const unsigned int *)
+	/* 591 */ { EMU_HL_FUNCTION, 0, 1, 2463, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31123 }, // void (int, unsigned int)
+	/* 592 */ { EMU_HL_FUNCTION, 0, 1, 2465, 8, { 0, 0, 0 }, { 0, 0, 0 }, 31148 }, // void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, unsigned int, const float *)
+	/* 593 */ { EMU_HL_FUNCTION, 0, 1, 2473, 4, { 0, 0, 0 }, { 0, 0, 0 }, 31258 }, // void (unsigned int, unsigned int, int, unsigned int)
+	/* 594 */ { EMU_HL_FUNCTION, 0, 1, 2477, 8, { 0, 0, 0 }, { 0, 0, 0 }, 31311 }, // void (int, unsigned int, const void *, unsigned int, int, unsigned int, unsigned int, const float *)
+	/* 595 */ { EMU_HL_FUNCTION, 0, 1, 2485, 9, { 0, 0, 0 }, { 0, 0, 0 }, 31412 }, // void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const float *)
+	/* 596 */ { EMU_HL_FUNCTION, 0, 1, 2494, 9, { 0, 0, 0 }, { 0, 0, 0 }, 31536 }, // void (int, unsigned int, const void *, unsigned int, int, unsigned int, unsigned int, unsigned int, const float *)
+	/* 597 */ { EMU_HL_FUNCTION, 0, 1, 2503, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31651 }, // void (signed char, signed char)
+	/* 598 */ { EMU_HL_FUNCTION, 0, 1, 2505, 12, { 0, 0, 0 }, { 0, 0, 0 }, 31683 }, // void (float, float, float, float, float, float, float, float, float, float, float, float)
+	/* 599 */ { EMU_HL_FUNCTION, 0, 1, 2517, 4, { 0, 0, 0 }, { 0, 0, 0 }, 31773 }, // void (const float *, const float *, const float *, const float *)
+	/* 600 */ { EMU_HL_FUNCTION, 0, 1, 2521, 9, { 0, 0, 0 }, { 0, 0, 0 }, 31839 }, // void (float, float, unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)
+	/* 601 */ { EMU_HL_FUNCTION, 0, 1, 2530, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31940 }, // void (const float *, const unsigned char *, const float *)
+	/* 602 */ { EMU_HL_FUNCTION, 0, 1, 2533, 5, { 0, 0, 0 }, { 0, 0, 0 }, 31999 }, // void (float, float, float, float, float)
+	/* 603 */ { EMU_HL_FUNCTION, 0, 1, 2538, 2, { 0, 0, 0 }, { 0, 0, 0 }, 32040 }, // void (unsigned short, unsigned short)
+	/* 604 */ { EMU_HL_FUNCTION, 0, 1, 2540, 15, { 0, 0, 0 }, { 0, 0, 0 }, 32078 }, // void (float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)
+	/* 605 */ { EMU_HL_FUNCTION, 0, 1, 2555, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32189 }, // void (unsigned int, unsigned int, double)
+	/* 606 */ { EMU_HL_FUNCTION, 0, 1, 2558, 8, { 0, 0, 0 }, { 0, 0, 0 }, 32231 }, // void (unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 607 */ { EMU_HL_FUNCTION, 0, 1, 2566, 9, { 0, 0, 0 }, { 0, 0, 0 }, 32313 }, // void (unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 608 */ { EMU_HL_FUNCTION, 0, 1, 2575, 6, { 0, 0, 0 }, { 0, 0, 0 }, 32400 }, // void (unsigned int, int, unsigned int, int, int, unsigned char)
+	/* 609 */ { EMU_HL_FUNCTION, 0, 1, 2581, 7, { 0, 0, 0 }, { 0, 0, 0 }, 32464 }, // void (unsigned int, int, int, int, int, int, unsigned char)
+	/* 610 */ { EMU_HL_FUNCTION, 0, 1, 2588, 10, { 0, 0, 0 }, { 0, 0, 0 }, 32524 }, // void (unsigned int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 611 */ { EMU_HL_FUNCTION, 0, 1, 2598, 10, { 0, 0, 0 }, { 0, 0, 0 }, 32616 }, // void (unsigned int, int, unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 612 */ { EMU_HL_FUNCTION, 0, 1, 2608, 7, { 0, 0, 0 }, { 0, 0, 0 }, 32717 }, // void (unsigned int, int, unsigned int, int, int, int, unsigned char)
+	/* 613 */ { EMU_HL_FUNCTION, 0, 1, 2615, 8, { 0, 0, 0 }, { 0, 0, 0 }, 32786 }, // void (unsigned int, int, int, int, int, int, int, unsigned char)
+	/* 614 */ { EMU_HL_FUNCTION, 0, 1, 2623, 11, { 0, 0, 0 }, { 0, 0, 0 }, 32851 }, // void (unsigned int, int, unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 615 */ { EMU_HL_FUNCTION, 0, 1, 2634, 9, { 0, 0, 0 }, { 0, 0, 0 }, 32957 }, // void (unsigned int, int, int, int, int, int, int, int, unsigned char)
+	/* 616 */ { EMU_HL_FUNCTION, 0, 1, 2643, 4, { 0, 0, 0 }, { 0, 0, 0 }, 33027 }, // void (unsigned int, int, unsigned int, int)
+	/* 617 */ { EMU_HL_FUNCTION, 0, 1, 2647, 6, { 0, 0, 0 }, { 0, 0, 0 }, 33071 }, // void (unsigned int, int, unsigned int, int, int, int)
+	/* 618 */ { EMU_HL_FUNCTION, 0, 1, 2653, 6, { 0, 0, 0 }, { 0, 0, 0 }, 33125 }, // void (unsigned int, int, unsigned int, int, unsigned int, unsigned long)
+	/* 619 */ { EMU_HL_FUNCTION, 0, 1, 2659, 7, { 0, 0, 0 }, { 0, 0, 0 }, 33198 }, // void (unsigned int, int, unsigned int, int, int, unsigned int, unsigned long)
+	/* 620 */ { EMU_HL_FUNCTION, 0, 1, 2666, 8, { 0, 0, 0 }, { 0, 0, 0 }, 33276 }, // void (unsigned int, int, unsigned int, int, int, unsigned char, unsigned int, unsigned long)
+	/* 621 */ { EMU_HL_FUNCTION, 0, 1, 2674, 8, { 0, 0, 0 }, { 0, 0, 0 }, 33369 }, // void (unsigned int, int, unsigned int, int, int, int, unsigned int, unsigned long)
+	/* 622 */ { EMU_HL_FUNCTION, 0, 1, 2682, 9, { 0, 0, 0 }, { 0, 0, 0 }, 33452 }, // void (unsigned int, int, unsigned int, int, int, int, unsigned char, unsigned int, unsigned long)
+	/* 623 */ { EMU_HL_FUNCTION, 0, 1, 2691, 7, { 0, 0, 0 }, { 0, 0, 0 }, 33550 }, // void (unsigned int, unsigned int, int, int, int, int, unsigned int)
+	/* 624 */ { EMU_HL_FUNCTION, 0, 1, 2698, 7, { 0, 0, 0 }, { 0, 0, 0 }, 33618 }, // void (unsigned int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 625 */ { EMU_HL_FUNCTION, 0, 1, 2705, 13, { 0, 0, 0 }, { 0, 0, 0 }, 33695 }, // void (unsigned int, int, int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)
+	/* 626 */ { EMU_HL_FUNCTION, 0, 1, 2718, 6, { 0, 0, 0 }, { 0, 0, 0 }, 33802 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, long, long)
+	/* 627 */ { EMU_HL_FUNCTION, 0, 1, 2724, 8, { 0, 0, 0 }, { 0, 0, 0 }, 33876 }, // void (unsigned int, unsigned int, int, int, int, int, int, unsigned char)
+	/* 628 */ { EMU_HL_FUNCTION, 0, 1, 2732, 7, { 0, 0, 0 }, { 0, 0, 0 }, 33950 }, // void (unsigned int, unsigned int, int, int, int, int, unsigned char)
+	/* 629 */ { EMU_HL_FUNCTION, 0, 1, 2739, 9, { 0, 0, 0 }, { 0, 0, 0 }, 34019 }, // void (unsigned int, unsigned int, int, int, int, int, int, int, unsigned char)
+	/* 630 */ { EMU_HL_FUNCTION, 0, 1, 2748, 5, { 0, 0, 0 }, { 0, 0, 0 }, 34098 }, // void (unsigned int, unsigned int, int, unsigned int, int)
+	/* 631 */ { EMU_HL_FUNCTION, 0, 1, 2753, 6, { 0, 0, 0 }, { 0, 0, 0 }, 34156 }, // void (unsigned int, unsigned int, int, unsigned int, int, int)
+	/* 632 */ { EMU_HL_FUNCTION, 0, 1, 2759, 7, { 0, 0, 0 }, { 0, 0, 0 }, 34219 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, unsigned char)
+	/* 633 */ { EMU_HL_FUNCTION, 0, 1, 2766, 7, { 0, 0, 0 }, { 0, 0, 0 }, 34297 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, int)
+	/* 634 */ { EMU_HL_FUNCTION, 0, 1, 2773, 8, { 0, 0, 0 }, { 0, 0, 0 }, 34365 }, // void (unsigned int, unsigned int, int, unsigned int, int, int, int, unsigned char)
+	/* 635 */ { EMU_HL_FUNCTION, 0, 1, 2781, 8, { 0, 0, 0 }, { 0, 0, 0 }, 34448 }, // void (unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int)
+	/* 636 */ { EMU_HL_FUNCTION, 0, 1, 2789, 8, { 0, 0, 0 }, { 0, 0, 0 }, 34530 }, // void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 637 */ { EMU_HL_FUNCTION, 0, 1, 2797, 3, { 0, 0, 0 }, { 0, 0, 0 }, 34648 }, // void (int, const int *, unsigned int)
+	/* 638 */ { EMU_HL_FUNCTION, 0, 1, 2800, 5, { 0, 0, 0 }, { 0, 0, 0 }, 34686 }, // void (int, const int *, int, const int *, unsigned int)
+	/* 639 */ { EMU_HL_FUNCTION, 0, 1, 2805, 4, { 0, 0, 0 }, { 0, 0, 0 }, 34742 }, // void (unsigned int, int, const char *const *, unsigned int)
+	/* 640 */ { EMU_HL_FUNCTION, 0, 1, 2809, 4, { 0, 0, 0 }, { 0, 0, 0 }, 34802 }, // void (unsigned int, int, const int *, unsigned int)
+	/* 641 */ { EMU_HL_FUNCTION, 0, 1, 2813, 2, { 0, 0, 0 }, { 0, 0, 0 }, 34854 }, // void (int, double)
+	/* 642 */ { EMU_HL_FUNCTION, 0, 1, 2815, 3, { 0, 0, 0 }, { 0, 0, 0 }, 34873 }, // void (int, int, const double *)
+	/* 643 */ { EMU_HL_FUNCTION, 0, 1, 2818, 2, { 0, 0, 0 }, { 0, 0, 0 }, 34905 }, // void (int, float)
+	/* 644 */ { EMU_HL_FUNCTION, 0, 1, 2820, 3, { 0, 0, 0 }, { 0, 0, 0 }, 34923 }, // void (int, int, const float *)
+	/* 645 */ { EMU_HL_FUNCTION, 0, 1, 2823, 2, { 0, 0, 0 }, { 0, 0, 0 }, 34954 }, // void (int, long)
+	/* 646 */ { EMU_HL_FUNCTION, 0, 1, 2825, 3, { 0, 0, 0 }, { 0, 0, 0 }, 34971 }, // void (int, int, const long *)
+	/* 647 */ { EMU_HL_FUNCTION, 0, 1, 2828, 3, { 0, 0, 0 }, { 0, 0, 0 }, 35001 }, // void (int, int, const int *)
+	/* 648 */ { EMU_HL_FUNCTION, 0, 1, 2831, 2, { 0, 0, 0 }, { 0, 0, 0 }, 35030 }, // void (int, unsigned long)
+	/* 649 */ { EMU_HL_FUNCTION, 0, 1, 2833, 3, { 0, 0, 0 }, { 0, 0, 0 }, 35056 }, // void (int, int, const unsigned long *)
+	/* 650 */ { EMU_HL_FUNCTION, 0, 1, 2836, 3, { 0, 0, 0 }, { 0, 0, 0 }, 35095 }, // void (int, int, const unsigned int *)
+	/* 651 */ { EMU_HL_FUNCTION, 0, 1, 2839, 3, { 0, 0, 0 }, { 0, 0, 0 }, 35133 }, // void (int, long, long)
+	/* 652 */ { EMU_HL_FUNCTION, 0, 1, 2842, 3, { 0, 0, 0 }, { 0, 0, 0 }, 35156 }, // void (int, unsigned int, unsigned int)
+	/* 653 */ { EMU_HL_FUNCTION, 0, 1, 2845, 3, { 0, 0, 0 }, { 0, 0, 0 }, 35195 }, // void (int, unsigned long, unsigned long)
+	/* 654 */ { EMU_HL_FUNCTION, 0, 1, 2848, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35236 }, // void (int, double, double, double)
+	/* 655 */ { EMU_HL_FUNCTION, 0, 1, 2852, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35271 }, // void (int, float, float, float)
+	/* 656 */ { EMU_HL_FUNCTION, 0, 1, 2856, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35303 }, // void (int, long, long, long)
+	/* 657 */ { EMU_HL_FUNCTION, 0, 1, 2860, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35332 }, // void (int, unsigned int, unsigned int, unsigned int)
+	/* 658 */ { EMU_HL_FUNCTION, 0, 1, 2864, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35385 }, // void (int, unsigned long, unsigned long, unsigned long)
+	/* 659 */ { EMU_HL_FUNCTION, 0, 1, 2868, 5, { 0, 0, 0 }, { 0, 0, 0 }, 35441 }, // void (int, double, double, double, double)
+	/* 660 */ { EMU_HL_FUNCTION, 0, 1, 2873, 5, { 0, 0, 0 }, { 0, 0, 0 }, 35484 }, // void (int, float, float, float, float)
+	/* 661 */ { EMU_HL_FUNCTION, 0, 1, 2878, 5, { 0, 0, 0 }, { 0, 0, 0 }, 35523 }, // void (int, long, long, long, long)
+	/* 662 */ { EMU_HL_FUNCTION, 0, 1, 2883, 5, { 0, 0, 0 }, { 0, 0, 0 }, 35558 }, // void (int, unsigned int, unsigned int, unsigned int, unsigned int)
+	/* 663 */ { EMU_HL_FUNCTION, 0, 1, 2888, 5, { 0, 0, 0 }, { 0, 0, 0 }, 35625 }, // void (int, unsigned long, unsigned long, unsigned long, unsigned long)
+	/* 664 */ { EMU_HL_FUNCTION, 0, 1, 2893, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35696 }, // void (int, int, unsigned char, const double *)
+	/* 665 */ { EMU_HL_FUNCTION, 0, 1, 2897, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35743 }, // void (int, int, unsigned char, const float *)
+	/* 666 */ { EMU_HL_FUNCTION, 0, 1, 2901, 5, { 0, 0, 0 }, { 0, 0, 0 }, 35789 }, // void (unsigned int, unsigned int, int, const void *, unsigned int)
+	/* 667 */ { EMU_HL_FUNCTION, 0, 1, 2906, 5, { 0, 0, 0 }, { 0, 0, 0 }, 35856 }, // void (long, unsigned int, int, int *, int *)
+	/* 668 */ { EMU_HL_FUNCTION, 0, 1, 2911, 2, { 0, 0, 0 }, { 0, 0, 0 }, 35901 }, // void (const void *, const void *)
+	/* 669 */ { EMU_HL_FUNCTION, 0, 7, 2913, 1, { 0, 0, 0 }, { 0, 0, 0 }, 35935 }, // unsigned char (long)
+	/* 670 */ { EMU_HL_FUNCTION, 0, 1, 2914, 2, { 0, 0, 0 }, { 0, 0, 0 }, 35956 }, // void (int, const long *)
+	/* 671 */ { EMU_HL_FUNCTION, 0, 27, 2916, 4, { 0, 0, 0 }, { 0, 0, 0 }, 35981 }, // long (const void *, unsigned int, int, const unsigned int *)
+	/* 672 */ { EMU_HL_FUNCTION, 0, 27, 2920, 5, { 0, 0, 0 }, { 0, 0, 0 }, 36042 }, // long (const void *, unsigned int, int, const unsigned int *, unsigned char)
+	/* 673 */ { EMU_HL_FUNCTION, 0, 1, 2925, 2, { 0, 0, 0 }, { 0, 0, 0 }, 36118 }, // void (long, unsigned int)
+	/* 674 */ { EMU_HL_FUNCTION, 0, 1, 2927, 5, { 0, 0, 0 }, { 0, 0, 0 }, 36144 }, // void (unsigned int, unsigned int, int, unsigned int, unsigned int)
+	/* 675 */ { EMU_HL_FUNCTION, 0, 1, 2932, 4, { 0, 0, 0 }, { 0, 0, 0 }, 36211 }, // void (unsigned int, unsigned int, unsigned int, const void *)
+	/* 676 */ { EMU_HL_FUNCTION, 0, 1, 2936, 2, { 0, 0, 0 }, { 0, 0, 0 }, 36273 }, // void (unsigned int, const unsigned char *)
+	/* 677 */ { EMU_HL_FUNCTION, 0, 1, 2938, 6, { 0, 0, 0 }, { 0, 0, 0 }, 36316 }, // void (unsigned int, unsigned int, int, unsigned int, unsigned char, unsigned int)
+	/* 678 */ { EMU_HL_FUNCTION, 0, 1, 2944, 5, { 0, 0, 0 }, { 0, 0, 0 }, 36398 }, // void (unsigned int, unsigned int, unsigned int, long, int)
+	/* 679 */ { EMU_HL_FUNCTION, 0, 1, 2949, 6, { 0, 0, 0 }, { 0, 0, 0 }, 36457 }, // void (unsigned int, unsigned int, int, unsigned int, int, long)
+	/* 680 */ { EMU_HL_FUNCTION, 0, 1, 2955, 4, { 0, 0, 0 }, { 0, 0, 0 }, 36521 }, // void (unsigned int, unsigned int, int, long)
+	/* 681 */ { EMU_HL_FUNCTION, 0, 1, 2959, 5, { 0, 0, 0 }, { 0, 0, 0 }, 36566 }, // void (unsigned int, unsigned int, unsigned int, int, long)
+	/* 682 */ { EMU_HL_FUNCTION, 0, 1, 2964, 7, { 0, 0, 0 }, { 0, 0, 0 }, 36625 }, // void (unsigned int, unsigned int, unsigned int, int, unsigned int, int, long)
+	/* 683 */ { EMU_HL_FUNCTION, 0, 1, 2971, 8, { 0, 0, 0 }, { 0, 0, 0 }, 36703 }, // void (unsigned int, unsigned int, unsigned int, int, unsigned int, unsigned char, int, long)
+	/* 684 */ { EMU_HL_FUNCTION, 0, 1, 2979, 6, { 0, 0, 0 }, { 0, 0, 0 }, 36796 }, // void (unsigned int, unsigned int, int, const unsigned int *, const long *, const int *)
+	/* 685 */ { EMU_HL_FUNCTION, 0, 1, 2985, 7, { 0, 0, 0 }, { 0, 0, 0 }, 36884 }, // void (unsigned int, int, unsigned int, unsigned char, int, unsigned int, unsigned int)
+	/* 686 */ { EMU_HL_FUNCTION, 0, 1, 2992, 5, { 0, 0, 0 }, { 0, 0, 0 }, 36971 }, // void (unsigned int, int, unsigned int, unsigned char, unsigned int)
+	/* 687 */ { EMU_HL_FUNCTION, 0, 1, 2997, 5, { 0, 0, 0 }, { 0, 0, 0 }, 37039 }, // void (unsigned int, int, unsigned int, unsigned char, int)
+	/* 688 */ { EMU_HL_FUNCTION, 0, 1, 3002, 2, { 0, 0, 0 }, { 0, 0, 0 }, 37098 }, // void (unsigned int, long)
+	/* 689 */ { EMU_HL_FUNCTION, 0, 1, 3004, 2, { 0, 0, 0 }, { 0, 0, 0 }, 37124 }, // void (unsigned int, const long *)
+	/* 690 */ { EMU_HL_FUNCTION, 0, 1, 3006, 2, { 0, 0, 0 }, { 0, 0, 0 }, 37158 }, // void (unsigned int, unsigned long)
+	/* 691 */ { EMU_HL_FUNCTION, 0, 1, 3008, 2, { 0, 0, 0 }, { 0, 0, 0 }, 37193 }, // void (unsigned int, const unsigned long *)
+	/* 692 */ { EMU_HL_FUNCTION, 0, 1, 3010, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12702 }, // void (unsigned int, long, long)
+	/* 693 */ { EMU_HL_FUNCTION, 0, 1, 3013, 3, { 0, 0, 0 }, { 0, 0, 0 }, 37236 }, // void (unsigned int, unsigned long, unsigned long)
+	/* 694 */ { EMU_HL_FUNCTION, 0, 1, 3016, 4, { 0, 0, 0 }, { 0, 0, 0 }, 37286 }, // void (unsigned int, long, long, long)
+	/* 695 */ { EMU_HL_FUNCTION, 0, 1, 3020, 4, { 0, 0, 0 }, { 0, 0, 0 }, 37324 }, // void (unsigned int, unsigned long, unsigned long, unsigned long)
+	/* 696 */ { EMU_HL_FUNCTION, 0, 1, 3024, 5, { 0, 0, 0 }, { 0, 0, 0 }, 37389 }, // void (unsigned int, long, long, long, long)
+	/* 697 */ { EMU_HL_FUNCTION, 0, 1, 3029, 5, { 0, 0, 0 }, { 0, 0, 0 }, 37433 }, // void (unsigned int, unsigned long, unsigned long, unsigned long, unsigned long)
+	/* 698 */ { EMU_HL_FUNCTION, 0, 1, 3034, 4, { 0, 0, 0 }, { 0, 0, 0 }, 37513 }, // void (unsigned int, unsigned int, unsigned char, unsigned int)
+	/* 699 */ { EMU_HL_FUNCTION, 0, 1, 3038, 4, { 0, 0, 0 }, { 0, 0, 0 }, 37576 }, // void (unsigned int, unsigned int, unsigned char, const unsigned int *)
+	/* 700 */ { EMU_HL_FUNCTION, 0, 1, 3042, 6, { 0, 0, 0 }, { 0, 0, 0 }, 37647 }, // void (unsigned int, int, unsigned int, unsigned char, int, const void *)
+	/* 701 */ { EMU_HL_FUNCTION, 0, 1, 3048, 3, { 0, 0, 0 }, { 0, 0, 0 }, 37720 }, // void (unsigned int, int, const short *)
+	/* 702 */ { EMU_HL_FUNCTION, 0, 1, 3051, 3, { 0, 0, 0 }, { 0, 0, 0 }, 37760 }, // void (unsigned int, int, const unsigned char *)
+	/* 703 */ { EMU_HL_FUNCTION, 0, 2, 3054, 3, { 0, 0, 0 }, { 0, 0, 0 }, 37808 }, // unsigned int (unsigned int, unsigned int *, unsigned long *)
+	/* 704 */ { EMU_HL_FUNCTION, 0, 1, 3057, 3, { 0, 0, 0 }, { 0, 0, 0 }, 37869 }, // void (struct __GLsync *, unsigned int, unsigned long)
+	/* 705 */ { EMU_HL_FUNCTION, 0, 1, 3060, 4, { 0, 0, 0 }, { 0, 0, 0 }, 37923 }, // void (unsigned int, int, const unsigned int *, const float *)
+	/* 706 */ { EMU_HL_FUNCTION, 0, 1, 3064, 2, { 0, 0, 0 }, { 0, 0, 0 }, 37985 }, // void (int, const signed char *)
+	/* 707 */ { EMU_HL_FUNCTION, 0, 1, 3066, 2, { 0, 0, 0 }, { 0, 0, 0 }, 38017 }, // void (int, const double *)
+	/* 708 */ { EMU_HL_FUNCTION, 0, 1, 3068, 2, { 0, 0, 0 }, { 0, 0, 0 }, 38044 }, // void (int, const short *)
 };
 
 static const struct emu_hl_field fields[] = {
@@ -923,2974 +923,6649 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "glAccum", 0, 0, 0 },
-	{ "glAccumxOES", 4, 0, 0 },
-	{ "glAcquireKeyedMutexWin32EXT", 6, 0, 0 },
-	{ "glActiveProgramEXT", 9, 0, 0 },
-	{ "glActiveShaderProgram", 10, 0, 0 },
-	{ "glActiveStencilFaceEXT", 9, 0, 0 },
-	{ "glActiveTexture", 9, 0, 0 },
-	{ "glActiveTextureARB", 9, 0, 0 },
-	{ "glActiveVaryingNV", 11, 0, 0 },
-	{ "glAlphaFragmentOp1ATI", 14, 0, 0 },
-	{ "glAlphaFragmentOp2ATI", 15, 0, 0 },
-	{ "glAlphaFragmentOp3ATI", 16, 0, 0 },
-	{ "glAlphaFunc", 0, 0, 0 },
-	{ "glAlphaFuncxOES", 4, 0, 0 },
-	{ "glAlphaToCoverageDitherControlNV", 9, 0, 0 },
-	{ "glApplyFramebufferAttachmentCMAAINTEL", 17, 0, 0 },
-	{ "glApplyTextureEXT", 9, 0, 0 },
-	{ "glAreProgramsResidentNV", 18, 0, 0 },
-	{ "glAreTexturesResident", 18, 0, 0 },
-	{ "glAreTexturesResidentEXT", 18, 0, 0 },
-	{ "glArrayElement", 22, 0, 0 },
-	{ "glArrayElementEXT", 22, 0, 0 },
-	{ "glArrayObjectATI", 23, 0, 0 },
-	{ "glAsyncCopyBufferSubDataNVX", 24, 0, 0 },
-	{ "glAsyncCopyImageSubDataNVX", 28, 0, 0 },
-	{ "glAsyncMarkerSGIX", 9, 0, 0 },
-	{ "glAttachObjectARB", 10, 0, 0 },
-	{ "glAttachShader", 10, 0, 0 },
-	{ "glBegin", 9, 0, 0 },
-	{ "glBeginConditionalRender", 10, 0, 0 },
-	{ "glBeginConditionalRenderNV", 10, 0, 0 },
-	{ "glBeginConditionalRenderNVX", 9, 0, 0 },
-	{ "glBeginFragmentShaderATI", 17, 0, 0 },
-	{ "glBeginOcclusionQueryNV", 9, 0, 0 },
-	{ "glBeginPerfMonitorAMD", 9, 0, 0 },
-	{ "glBeginPerfQueryINTEL", 9, 0, 0 },
-	{ "glBeginQuery", 10, 0, 0 },
-	{ "glBeginQueryARB", 10, 0, 0 },
-	{ "glBeginQueryIndexed", 29, 0, 0 },
-	{ "glBeginTransformFeedback", 9, 0, 0 },
-	{ "glBeginTransformFeedbackEXT", 9, 0, 0 },
-	{ "glBeginTransformFeedbackNV", 9, 0, 0 },
-	{ "glBeginVertexShaderEXT", 17, 0, 0 },
-	{ "glBeginVideoCaptureNV", 9, 0, 0 },
-	{ "glBindAttribLocation", 30, 0, 0 },
-	{ "glBindAttribLocationARB", 30, 0, 0 },
-	{ "glBindBuffer", 10, 0, 0 },
-	{ "glBindBufferARB", 10, 0, 0 },
-	{ "glBindBufferBase", 29, 0, 0 },
-	{ "glBindBufferBaseEXT", 29, 0, 0 },
-	{ "glBindBufferBaseNV", 29, 0, 0 },
-	{ "glBindBufferOffsetEXT", 31, 0, 0 },
-	{ "glBindBufferOffsetNV", 31, 0, 0 },
-	{ "glBindBufferRange", 32, 0, 0 },
-	{ "glBindBufferRangeEXT", 32, 0, 0 },
-	{ "glBindBufferRangeNV", 32, 0, 0 },
-	{ "glBindBuffersBase", 33, 0, 0 },
-	{ "glBindBuffersRange", 34, 0, 0 },
-	{ "glBindFragDataLocation", 30, 0, 0 },
-	{ "glBindFragDataLocationEXT", 30, 0, 0 },
-	{ "glBindFragDataLocationIndexed", 37, 0, 0 },
-	{ "glBindFragmentShaderATI", 9, 0, 0 },
-	{ "glBindFramebuffer", 10, 0, 0 },
-	{ "glBindFramebufferEXT", 10, 0, 0 },
-	{ "glBindImageTexture", 38, 0, 0 },
-	{ "glBindImageTextureEXT", 39, 0, 0 },
-	{ "glBindImageTextures", 40, 0, 0 },
-	{ "glBindLightParameterEXT", 41, 0, 0 },
-	{ "glBindMaterialParameterEXT", 41, 0, 0 },
-	{ "glBindMultiTextureEXT", 29, 0, 0 },
-	{ "glBindParameterEXT", 42, 0, 0 },
-	{ "glBindProgramARB", 10, 0, 0 },
-	{ "glBindProgramNV", 10, 0, 0 },
-	{ "glBindProgramPipeline", 9, 0, 0 },
-	{ "glBindRenderbuffer", 10, 0, 0 },
-	{ "glBindRenderbufferEXT", 10, 0, 0 },
-	{ "glBindSampler", 10, 0, 0 },
-	{ "glBindSamplers", 40, 0, 0 },
-	{ "glBindShadingRateImageNV", 9, 0, 0 },
-	{ "glBindTexGenParameterEXT", 43, 0, 0 },
-	{ "glBindTexture", 10, 0, 0 },
-	{ "glBindTextureEXT", 10, 0, 0 },
-	{ "glBindTextureUnit", 10, 0, 0 },
-	{ "glBindTextureUnitParameterEXT", 41, 0, 0 },
-	{ "glBindTextures", 40, 0, 0 },
-	{ "glBindTransformFeedback", 10, 0, 0 },
-	{ "glBindTransformFeedbackNV", 10, 0, 0 },
-	{ "glBindVertexArray", 9, 0, 0 },
-	{ "glBindVertexArrayAPPLE", 9, 0, 0 },
-	{ "glBindVertexBuffer", 44, 0, 0 },
-	{ "glBindVertexBuffers", 45, 0, 0 },
-	{ "glBindVertexShaderEXT", 9, 0, 0 },
-	{ "glBindVideoCaptureStreamBufferNV", 31, 0, 0 },
-	{ "glBindVideoCaptureStreamTextureNV", 48, 0, 0 },
-	{ "glBinormal3bEXT", 49, 0, 0 },
-	{ "glBinormal3bvEXT", 51, 0, 0 },
-	{ "glBinormal3dEXT", 54, 0, 0 },
-	{ "glBinormal3dvEXT", 56, 0, 0 },
-	{ "glBinormal3fEXT", 59, 0, 0 },
-	{ "glBinormal3fvEXT", 60, 0, 0 },
-	{ "glBinormal3iEXT", 63, 0, 0 },
-	{ "glBinormal3ivEXT", 64, 0, 0 },
-	{ "glBinormal3sEXT", 65, 0, 0 },
-	{ "glBinormal3svEXT", 67, 0, 0 },
-	{ "glBinormalPointerEXT", 70, 0, 0 },
-	{ "glBitmap", 73, 0, 0 },
-	{ "glBitmapxOES", 76, 0, 0 },
-	{ "glBlendBarrierKHR", 17, 0, 0 },
-	{ "glBlendBarrierNV", 17, 0, 0 },
-	{ "glBlendColor", 77, 0, 0 },
-	{ "glBlendColorEXT", 77, 0, 0 },
-	{ "glBlendColorxOES", 78, 0, 0 },
-	{ "glBlendEquation", 9, 0, 0 },
-	{ "glBlendEquationEXT", 9, 0, 0 },
-	{ "glBlendEquationIndexedAMD", 10, 0, 0 },
-	{ "glBlendEquationSeparate", 10, 0, 0 },
-	{ "glBlendEquationSeparateEXT", 10, 0, 0 },
-	{ "glBlendEquationSeparateIndexedAMD", 29, 0, 0 },
-	{ "glBlendEquationSeparatei", 29, 0, 0 },
-	{ "glBlendEquationSeparateiARB", 29, 0, 0 },
-	{ "glBlendEquationi", 10, 0, 0 },
-	{ "glBlendEquationiARB", 10, 0, 0 },
-	{ "glBlendFunc", 10, 0, 0 },
-	{ "glBlendFuncIndexedAMD", 29, 0, 0 },
-	{ "glBlendFuncSeparate", 79, 0, 0 },
-	{ "glBlendFuncSeparateEXT", 79, 0, 0 },
-	{ "glBlendFuncSeparateINGR", 79, 0, 0 },
-	{ "glBlendFuncSeparateIndexedAMD", 48, 0, 0 },
-	{ "glBlendFuncSeparatei", 48, 0, 0 },
-	{ "glBlendFuncSeparateiARB", 48, 0, 0 },
-	{ "glBlendFunci", 29, 0, 0 },
-	{ "glBlendFunciARB", 29, 0, 0 },
-	{ "glBlendParameteriNV", 4, 0, 0 },
-	{ "glBlitFramebuffer", 80, 0, 0 },
-	{ "glBlitFramebufferEXT", 80, 0, 0 },
-	{ "glBlitNamedFramebuffer", 81, 0, 0 },
-	{ "glBufferAddressRangeNV", 82, 0, 0 },
-	{ "glBufferAttachMemoryNV", 83, 0, 0 },
-	{ "glBufferData", 84, 0, 0 },
-	{ "glBufferDataARB", 84, 0, 0 },
-	{ "glBufferPageCommitmentARB", 85, 0, 0 },
-	{ "glBufferParameteriAPPLE", 86, 0, 0 },
-	{ "glBufferStorage", 84, 0, 0 },
-	{ "glBufferStorageExternalEXT", 87, 0, 0 },
-	{ "glBufferStorageMemEXT", 89, 0, 0 },
-	{ "glBufferSubData", 90, 0, 0 },
-	{ "glBufferSubDataARB", 90, 0, 0 },
-	{ "glCallCommandListNV", 9, 0, 0 },
-	{ "glCallList", 9, 0, 0 },
-	{ "glCallLists", 91, 0, 0 },
-	{ "glCheckFramebufferStatus", 42, 0, 0 },
-	{ "glCheckFramebufferStatusEXT", 42, 0, 0 },
-	{ "glCheckNamedFramebufferStatus", 41, 0, 0 },
-	{ "glCheckNamedFramebufferStatusEXT", 41, 0, 0 },
-	{ "glClampColor", 10, 0, 0 },
-	{ "glClampColorARB", 10, 0, 0 },
-	{ "glClear", 9, 0, 0 },
-	{ "glClearAccum", 77, 0, 0 },
-	{ "glClearAccumxOES", 78, 0, 0 },
-	{ "glClearBufferData", 92, 0, 0 },
-	{ "glClearBufferSubData", 93, 0, 0 },
-	{ "glClearBufferfi", 94, 0, 0 },
-	{ "glClearBufferfv", 95, 0, 0 },
-	{ "glClearBufferiv", 96, 0, 0 },
-	{ "glClearBufferuiv", 40, 0, 0 },
-	{ "glClearColor", 77, 0, 0 },
-	{ "glClearColorIiEXT", 78, 0, 0 },
-	{ "glClearColorIuiEXT", 79, 0, 0 },
-	{ "glClearColorxOES", 78, 0, 0 },
-	{ "glClearDepth", 97, 0, 0 },
-	{ "glClearDepthdNV", 97, 0, 0 },
-	{ "glClearDepthf", 98, 0, 0 },
-	{ "glClearDepthfOES", 98, 0, 0 },
-	{ "glClearDepthxOES", 22, 0, 0 },
-	{ "glClearIndex", 98, 0, 0 },
-	{ "glClearNamedBufferData", 92, 0, 0 },
-	{ "glClearNamedBufferDataEXT", 92, 0, 0 },
-	{ "glClearNamedBufferSubData", 93, 0, 0 },
-	{ "glClearNamedBufferSubDataEXT", 93, 0, 0 },
-	{ "glClearNamedFramebufferfi", 99, 0, 0 },
-	{ "glClearNamedFramebufferfv", 100, 0, 0 },
-	{ "glClearNamedFramebufferiv", 101, 0, 0 },
-	{ "glClearNamedFramebufferuiv", 33, 0, 0 },
-	{ "glClearStencil", 22, 0, 0 },
-	{ "glClearTexImage", 102, 0, 0 },
-	{ "glClearTexSubImage", 103, 0, 0 },
-	{ "glClientActiveTexture", 9, 0, 0 },
-	{ "glClientActiveTextureARB", 9, 0, 0 },
-	{ "glClientActiveVertexStreamATI", 9, 0, 0 },
-	{ "glClientAttribDefaultEXT", 9, 0, 0 },
-	{ "glClientWaitSemaphoreui64NVX", 104, 0, 0 },
-	{ "glClientWaitSync", 105, 0, 0 },
-	{ "glClipControl", 10, 0, 0 },
-	{ "glClipPlane", 108, 0, 0 },
-	{ "glClipPlanefOES", 109, 0, 0 },
-	{ "glClipPlanexOES", 110, 0, 0 },
-	{ "glColor3b", 49, 0, 0 },
-	{ "glColor3bv", 51, 0, 0 },
-	{ "glColor3d", 54, 0, 0 },
-	{ "glColor3dv", 56, 0, 0 },
-	{ "glColor3f", 59, 0, 0 },
-	{ "glColor3fVertex3fSUN", 111, 0, 0 },
-	{ "glColor3fVertex3fvSUN", 112, 0, 0 },
-	{ "glColor3fv", 60, 0, 0 },
-	{ "glColor3hNV", 113, 0, 0 },
-	{ "glColor3hvNV", 115, 0, 0 },
-	{ "glColor3i", 63, 0, 0 },
-	{ "glColor3iv", 64, 0, 0 },
-	{ "glColor3s", 65, 0, 0 },
-	{ "glColor3sv", 67, 0, 0 },
-	{ "glColor3ub", 118, 0, 0 },
-	{ "glColor3ubv", 119, 0, 0 },
-	{ "glColor3ui", 29, 0, 0 },
-	{ "glColor3uiv", 120, 0, 0 },
-	{ "glColor3us", 113, 0, 0 },
-	{ "glColor3usv", 115, 0, 0 },
-	{ "glColor3xOES", 63, 0, 0 },
-	{ "glColor3xvOES", 64, 0, 0 },
-	{ "glColor4b", 121, 0, 0 },
-	{ "glColor4bv", 51, 0, 0 },
-	{ "glColor4d", 122, 0, 0 },
-	{ "glColor4dv", 56, 0, 0 },
-	{ "glColor4f", 77, 0, 0 },
-	{ "glColor4fNormal3fVertex3fSUN", 123, 0, 0 },
-	{ "glColor4fNormal3fVertex3fvSUN", 124, 0, 0 },
-	{ "glColor4fv", 60, 0, 0 },
-	{ "glColor4hNV", 125, 0, 0 },
-	{ "glColor4hvNV", 115, 0, 0 },
-	{ "glColor4i", 78, 0, 0 },
-	{ "glColor4iv", 64, 0, 0 },
-	{ "glColor4s", 126, 0, 0 },
-	{ "glColor4sv", 67, 0, 0 },
-	{ "glColor4ub", 127, 0, 0 },
-	{ "glColor4ubVertex2fSUN", 128, 0, 0 },
-	{ "glColor4ubVertex2fvSUN", 129, 0, 0 },
-	{ "glColor4ubVertex3fSUN", 130, 0, 0 },
-	{ "glColor4ubVertex3fvSUN", 129, 0, 0 },
-	{ "glColor4ubv", 119, 0, 0 },
-	{ "glColor4ui", 79, 0, 0 },
-	{ "glColor4uiv", 120, 0, 0 },
-	{ "glColor4us", 125, 0, 0 },
-	{ "glColor4usv", 115, 0, 0 },
-	{ "glColor4xOES", 78, 0, 0 },
-	{ "glColor4xvOES", 64, 0, 0 },
-	{ "glColorFormatNV", 131, 0, 0 },
-	{ "glColorFragmentOp1ATI", 132, 0, 0 },
-	{ "glColorFragmentOp2ATI", 133, 0, 0 },
-	{ "glColorFragmentOp3ATI", 134, 0, 0 },
-	{ "glColorMask", 127, 0, 0 },
-	{ "glColorMaskIndexedEXT", 135, 0, 0 },
-	{ "glColorMaski", 135, 0, 0 },
-	{ "glColorMaterial", 10, 0, 0 },
-	{ "glColorP3ui", 10, 0, 0 },
-	{ "glColorP3uiv", 136, 0, 0 },
-	{ "glColorP4ui", 10, 0, 0 },
-	{ "glColorP4uiv", 136, 0, 0 },
-	{ "glColorPointer", 137, 0, 0 },
-	{ "glColorPointerEXT", 138, 0, 0 },
-	{ "glColorPointerListIBM", 139, 0, 0 },
-	{ "glColorPointervINTEL", 141, 0, 0 },
-	{ "glColorSubTable", 142, 0, 0 },
-	{ "glColorSubTableEXT", 142, 0, 0 },
-	{ "glColorTable", 143, 0, 0 },
-	{ "glColorTableEXT", 143, 0, 0 },
-	{ "glColorTableParameterfv", 144, 0, 0 },
-	{ "glColorTableParameterfvSGI", 144, 0, 0 },
-	{ "glColorTableParameteriv", 145, 0, 0 },
-	{ "glColorTableParameterivSGI", 145, 0, 0 },
-	{ "glColorTableSGI", 143, 0, 0 },
-	{ "glCombinerInputNV", 14, 0, 0 },
-	{ "glCombinerOutputNV", 146, 0, 0 },
-	{ "glCombinerParameterfNV", 0, 0, 0 },
-	{ "glCombinerParameterfvNV", 109, 0, 0 },
-	{ "glCombinerParameteriNV", 4, 0, 0 },
-	{ "glCombinerParameterivNV", 110, 0, 0 },
-	{ "glCombinerStageParameterfvNV", 144, 0, 0 },
-	{ "glCommandListSegmentsNV", 10, 0, 0 },
-	{ "glCompileCommandListNV", 9, 0, 0 },
-	{ "glCompileShader", 9, 0, 0 },
-	{ "glCompileShaderARB", 9, 0, 0 },
-	{ "glCompileShaderIncludeARB", 147, 0, 0 },
-	{ "glCompressedMultiTexImage1DEXT", 150, 0, 0 },
-	{ "glCompressedMultiTexImage2DEXT", 151, 0, 0 },
-	{ "glCompressedMultiTexImage3DEXT", 152, 0, 0 },
-	{ "glCompressedMultiTexSubImage1DEXT", 153, 0, 0 },
-	{ "glCompressedMultiTexSubImage2DEXT", 154, 0, 0 },
-	{ "glCompressedMultiTexSubImage3DEXT", 155, 0, 0 },
-	{ "glCompressedTexImage1D", 156, 0, 0 },
-	{ "glCompressedTexImage1DARB", 156, 0, 0 },
-	{ "glCompressedTexImage2D", 157, 0, 0 },
-	{ "glCompressedTexImage2DARB", 157, 0, 0 },
-	{ "glCompressedTexImage3D", 158, 0, 0 },
-	{ "glCompressedTexImage3DARB", 158, 0, 0 },
-	{ "glCompressedTexSubImage1D", 159, 0, 0 },
-	{ "glCompressedTexSubImage1DARB", 159, 0, 0 },
-	{ "glCompressedTexSubImage2D", 160, 0, 0 },
-	{ "glCompressedTexSubImage2DARB", 160, 0, 0 },
-	{ "glCompressedTexSubImage3D", 161, 0, 0 },
-	{ "glCompressedTexSubImage3DARB", 161, 0, 0 },
-	{ "glCompressedTextureImage1DEXT", 150, 0, 0 },
-	{ "glCompressedTextureImage2DEXT", 151, 0, 0 },
-	{ "glCompressedTextureImage3DEXT", 152, 0, 0 },
-	{ "glCompressedTextureSubImage1D", 159, 0, 0 },
-	{ "glCompressedTextureSubImage1DEXT", 153, 0, 0 },
-	{ "glCompressedTextureSubImage2D", 160, 0, 0 },
-	{ "glCompressedTextureSubImage2DEXT", 154, 0, 0 },
-	{ "glCompressedTextureSubImage3D", 161, 0, 0 },
-	{ "glCompressedTextureSubImage3DEXT", 155, 0, 0 },
-	{ "glConservativeRasterParameterfNV", 0, 0, 0 },
-	{ "glConservativeRasterParameteriNV", 4, 0, 0 },
-	{ "glConvolutionFilter1D", 143, 0, 0 },
-	{ "glConvolutionFilter1DEXT", 143, 0, 0 },
-	{ "glConvolutionFilter2D", 162, 0, 0 },
-	{ "glConvolutionFilter2DEXT", 162, 0, 0 },
-	{ "glConvolutionParameterf", 163, 0, 0 },
-	{ "glConvolutionParameterfEXT", 163, 0, 0 },
-	{ "glConvolutionParameterfv", 144, 0, 0 },
-	{ "glConvolutionParameterfvEXT", 144, 0, 0 },
-	{ "glConvolutionParameteri", 86, 0, 0 },
-	{ "glConvolutionParameteriEXT", 86, 0, 0 },
-	{ "glConvolutionParameteriv", 145, 0, 0 },
-	{ "glConvolutionParameterivEXT", 145, 0, 0 },
-	{ "glConvolutionParameterxOES", 86, 0, 0 },
-	{ "glConvolutionParameterxvOES", 145, 0, 0 },
-	{ "glCopyBufferSubData", 164, 0, 0 },
-	{ "glCopyColorSubTable", 165, 0, 0 },
-	{ "glCopyColorSubTableEXT", 165, 0, 0 },
-	{ "glCopyColorTable", 166, 0, 0 },
-	{ "glCopyColorTableSGI", 166, 0, 0 },
-	{ "glCopyConvolutionFilter1D", 166, 0, 0 },
-	{ "glCopyConvolutionFilter1DEXT", 166, 0, 0 },
-	{ "glCopyConvolutionFilter2D", 167, 0, 0 },
-	{ "glCopyConvolutionFilter2DEXT", 167, 0, 0 },
-	{ "glCopyImageSubData", 168, 0, 0 },
-	{ "glCopyImageSubDataNV", 168, 0, 0 },
-	{ "glCopyMultiTexImage1DEXT", 169, 0, 0 },
-	{ "glCopyMultiTexImage2DEXT", 170, 0, 0 },
-	{ "glCopyMultiTexSubImage1DEXT", 171, 0, 0 },
-	{ "glCopyMultiTexSubImage2DEXT", 172, 0, 0 },
-	{ "glCopyMultiTexSubImage3DEXT", 173, 0, 0 },
-	{ "glCopyNamedBufferSubData", 164, 0, 0 },
-	{ "glCopyPathNV", 10, 0, 0 },
-	{ "glCopyPixels", 174, 0, 0 },
-	{ "glCopyTexImage1D", 175, 0, 0 },
-	{ "glCopyTexImage1DEXT", 175, 0, 0 },
-	{ "glCopyTexImage2D", 176, 0, 0 },
-	{ "glCopyTexImage2DEXT", 176, 0, 0 },
-	{ "glCopyTexSubImage1D", 177, 0, 0 },
-	{ "glCopyTexSubImage1DEXT", 177, 0, 0 },
-	{ "glCopyTexSubImage2D", 178, 0, 0 },
-	{ "glCopyTexSubImage2DEXT", 178, 0, 0 },
-	{ "glCopyTexSubImage3D", 179, 0, 0 },
-	{ "glCopyTexSubImage3DEXT", 179, 0, 0 },
-	{ "glCopyTextureImage1DEXT", 169, 0, 0 },
-	{ "glCopyTextureImage2DEXT", 170, 0, 0 },
-	{ "glCopyTextureSubImage1D", 177, 0, 0 },
-	{ "glCopyTextureSubImage1DEXT", 171, 0, 0 },
-	{ "glCopyTextureSubImage2D", 178, 0, 0 },
-	{ "glCopyTextureSubImage2DEXT", 172, 0, 0 },
-	{ "glCopyTextureSubImage3D", 179, 0, 0 },
-	{ "glCopyTextureSubImage3DEXT", 173, 0, 0 },
-	{ "glCoverFillPathInstancedNV", 180, 0, 0 },
-	{ "glCoverFillPathNV", 10, 0, 0 },
-	{ "glCoverStrokePathInstancedNV", 180, 0, 0 },
-	{ "glCoverStrokePathNV", 10, 0, 0 },
-	{ "glCoverageModulationNV", 9, 0, 0 },
-	{ "glCoverageModulationTableNV", 181, 0, 0 },
-	{ "glCreateBuffers", 182, 0, 0 },
-	{ "glCreateCommandListsNV", 182, 0, 0 },
-	{ "glCreateFramebuffers", 182, 0, 0 },
-	{ "glCreateMemoryObjectsEXT", 182, 0, 0 },
-	{ "glCreatePerfQueryINTEL", 184, 0, 0 },
-	{ "glCreateProgram", 185, 0, 0 },
-	{ "glCreateProgramObjectARB", 185, 0, 0 },
-	{ "glCreateProgramPipelines", 182, 0, 0 },
-	{ "glCreateProgressFenceNVX", 185, 0, 0 },
-	{ "glCreateQueries", 186, 0, 0 },
-	{ "glCreateRenderbuffers", 182, 0, 0 },
-	{ "glCreateSamplers", 182, 0, 0 },
-	{ "glCreateShader", 42, 0, 0 },
-	{ "glCreateShaderObjectARB", 42, 0, 0 },
-	{ "glCreateShaderProgramEXT", 187, 0, 0 },
-	{ "glCreateShaderProgramv", 188, 0, 0 },
-	{ "glCreateStatesNV", 182, 0, 0 },
-	{ "glCreateSyncFromCLeventARB", 189, 0, 0 },
-	{ "glCreateTextures", 186, 0, 0 },
-	{ "glCreateTransformFeedbacks", 182, 0, 0 },
-	{ "glCreateVertexArrays", 182, 0, 0 },
-	{ "glCullFace", 9, 0, 0 },
-	{ "glCullParameterdvEXT", 194, 0, 0 },
-	{ "glCullParameterfvEXT", 196, 0, 0 },
-	{ "glCurrentPaletteMatrixARB", 22, 0, 0 },
-	{ "glDebugMessageCallback", 198, 0, 0 },
-	{ "glDebugMessageCallbackAMD", 201, 0, 0 },
-	{ "glDebugMessageCallbackARB", 198, 0, 0 },
-	{ "glDebugMessageControl", 204, 0, 0 },
-	{ "glDebugMessageControlARB", 204, 0, 0 },
-	{ "glDebugMessageEnableAMD", 205, 0, 0 },
-	{ "glDebugMessageInsert", 206, 0, 0 },
-	{ "glDebugMessageInsertAMD", 207, 0, 0 },
-	{ "glDebugMessageInsertARB", 206, 0, 0 },
-	{ "glDeformSGIX", 9, 0, 0 },
-	{ "glDeformationMap3dSGIX", 208, 0, 0 },
-	{ "glDeformationMap3fSGIX", 209, 0, 0 },
-	{ "glDeleteAsyncMarkersSGIX", 4, 0, 0 },
-	{ "glDeleteBuffers", 210, 0, 0 },
-	{ "glDeleteBuffersARB", 210, 0, 0 },
-	{ "glDeleteCommandListsNV", 210, 0, 0 },
-	{ "glDeleteFencesAPPLE", 210, 0, 0 },
-	{ "glDeleteFencesNV", 210, 0, 0 },
-	{ "glDeleteFragmentShaderATI", 9, 0, 0 },
-	{ "glDeleteFramebuffers", 210, 0, 0 },
-	{ "glDeleteFramebuffersEXT", 210, 0, 0 },
-	{ "glDeleteLists", 4, 0, 0 },
-	{ "glDeleteMemoryObjectsEXT", 210, 0, 0 },
-	{ "glDeleteNamedStringARB", 211, 0, 0 },
-	{ "glDeleteNamesAMD", 212, 0, 0 },
-	{ "glDeleteObjectARB", 9, 0, 0 },
-	{ "glDeleteOcclusionQueriesNV", 210, 0, 0 },
-	{ "glDeletePathsNV", 4, 0, 0 },
-	{ "glDeletePerfMonitorsAMD", 182, 0, 0 },
-	{ "glDeletePerfQueryINTEL", 9, 0, 0 },
-	{ "glDeleteProgram", 9, 0, 0 },
-	{ "glDeleteProgramPipelines", 210, 0, 0 },
-	{ "glDeleteProgramsARB", 210, 0, 0 },
-	{ "glDeleteProgramsNV", 210, 0, 0 },
-	{ "glDeleteQueries", 210, 0, 0 },
-	{ "glDeleteQueriesARB", 210, 0, 0 },
-	{ "glDeleteQueryResourceTagNV", 213, 0, 0 },
-	{ "glDeleteRenderbuffers", 210, 0, 0 },
-	{ "glDeleteRenderbuffersEXT", 210, 0, 0 },
-	{ "glDeleteSamplers", 210, 0, 0 },
-	{ "glDeleteSemaphoresEXT", 210, 0, 0 },
-	{ "glDeleteShader", 9, 0, 0 },
-	{ "glDeleteStatesNV", 210, 0, 0 },
-	{ "glDeleteSync", 214, 0, 0 },
-	{ "glDeleteTextures", 210, 0, 0 },
-	{ "glDeleteTexturesEXT", 210, 0, 0 },
-	{ "glDeleteTransformFeedbacks", 210, 0, 0 },
-	{ "glDeleteTransformFeedbacksNV", 210, 0, 0 },
-	{ "glDeleteVertexArrays", 210, 0, 0 },
-	{ "glDeleteVertexArraysAPPLE", 210, 0, 0 },
-	{ "glDeleteVertexShaderEXT", 9, 0, 0 },
-	{ "glDepthBoundsEXT", 215, 0, 0 },
-	{ "glDepthBoundsdNV", 215, 0, 0 },
-	{ "glDepthFunc", 9, 0, 0 },
-	{ "glDepthMask", 216, 0, 0 },
-	{ "glDepthRange", 215, 0, 0 },
-	{ "glDepthRangeArraydvNV", 217, 0, 0 },
-	{ "glDepthRangeArrayv", 217, 0, 0 },
-	{ "glDepthRangeIndexed", 218, 0, 0 },
-	{ "glDepthRangeIndexeddNV", 218, 0, 0 },
-	{ "glDepthRangedNV", 215, 0, 0 },
-	{ "glDepthRangef", 219, 0, 0 },
-	{ "glDepthRangefOES", 219, 0, 0 },
-	{ "glDepthRangexOES", 220, 0, 0 },
-	{ "glDetachObjectARB", 10, 0, 0 },
-	{ "glDetachShader", 10, 0, 0 },
-	{ "glDetailTexFuncSGIS", 95, 0, 0 },
-	{ "glDisable", 9, 0, 0 },
-	{ "glDisableClientState", 9, 0, 0 },
-	{ "glDisableClientStateIndexedEXT", 10, 0, 0 },
-	{ "glDisableClientStateiEXT", 10, 0, 0 },
-	{ "glDisableIndexedEXT", 10, 0, 0 },
-	{ "glDisableVariantClientStateEXT", 9, 0, 0 },
-	{ "glDisableVertexArrayAttrib", 10, 0, 0 },
-	{ "glDisableVertexArrayAttribEXT", 10, 0, 0 },
-	{ "glDisableVertexArrayEXT", 10, 0, 0 },
-	{ "glDisableVertexAttribAPPLE", 10, 0, 0 },
-	{ "glDisableVertexAttribArray", 9, 0, 0 },
-	{ "glDisableVertexAttribArrayARB", 9, 0, 0 },
-	{ "glDisablei", 10, 0, 0 },
-	{ "glDispatchCompute", 29, 0, 0 },
-	{ "glDispatchComputeGroupSizeARB", 14, 0, 0 },
-	{ "glDispatchComputeIndirect", 221, 0, 0 },
-	{ "glDrawArrays", 222, 0, 0 },
-	{ "glDrawArraysEXT", 222, 0, 0 },
-	{ "glDrawArraysIndirect", 223, 0, 0 },
-	{ "glDrawArraysInstanced", 224, 0, 0 },
-	{ "glDrawArraysInstancedARB", 224, 0, 0 },
-	{ "glDrawArraysInstancedBaseInstance", 225, 0, 0 },
-	{ "glDrawArraysInstancedEXT", 224, 0, 0 },
-	{ "glDrawBuffer", 9, 0, 0 },
-	{ "glDrawBuffers", 210, 0, 0 },
-	{ "glDrawBuffersARB", 210, 0, 0 },
-	{ "glDrawBuffersATI", 210, 0, 0 },
-	{ "glDrawCommandsAddressNV", 226, 0, 0 },
-	{ "glDrawCommandsNV", 227, 0, 0 },
-	{ "glDrawCommandsStatesAddressNV", 228, 0, 0 },
-	{ "glDrawCommandsStatesNV", 229, 0, 0 },
-	{ "glDrawElementArrayAPPLE", 222, 0, 0 },
-	{ "glDrawElementArrayATI", 4, 0, 0 },
-	{ "glDrawElements", 230, 0, 0 },
-	{ "glDrawElementsBaseVertex", 231, 0, 0 },
-	{ "glDrawElementsIndirect", 232, 0, 0 },
-	{ "glDrawElementsInstanced", 231, 0, 0 },
-	{ "glDrawElementsInstancedARB", 231, 0, 0 },
-	{ "glDrawElementsInstancedBaseInstance", 233, 0, 0 },
-	{ "glDrawElementsInstancedBaseVertex", 234, 0, 0 },
-	{ "glDrawElementsInstancedBaseVertexBaseInstance", 235, 0, 0 },
-	{ "glDrawElementsInstancedEXT", 231, 0, 0 },
-	{ "glDrawMeshArraysSUN", 224, 0, 0 },
-	{ "glDrawMeshTasksIndirectNV", 221, 0, 0 },
-	{ "glDrawMeshTasksNV", 10, 0, 0 },
-	{ "glDrawPixels", 236, 0, 0 },
-	{ "glDrawRangeElementArrayAPPLE", 237, 0, 0 },
-	{ "glDrawRangeElementArrayATI", 238, 0, 0 },
-	{ "glDrawRangeElements", 239, 0, 0 },
-	{ "glDrawRangeElementsBaseVertex", 240, 0, 0 },
-	{ "glDrawRangeElementsEXT", 239, 0, 0 },
-	{ "glDrawTextureNV", 241, 0, 0 },
-	{ "glDrawTransformFeedback", 10, 0, 0 },
-	{ "glDrawTransformFeedbackInstanced", 86, 0, 0 },
-	{ "glDrawTransformFeedbackNV", 10, 0, 0 },
-	{ "glDrawTransformFeedbackStream", 29, 0, 0 },
-	{ "glDrawTransformFeedbackStreamInstanced", 238, 0, 0 },
-	{ "glDrawVkImageNV", 242, 0, 0 },
-	{ "glEGLImageTargetRenderbufferStorageOES", 243, 0, 0 },
-	{ "glEGLImageTargetTexStorageEXT", 244, 0, 0 },
-	{ "glEGLImageTargetTexture2DOES", 243, 0, 0 },
-	{ "glEGLImageTargetTextureStorageEXT", 244, 0, 0 },
-	{ "glEdgeFlag", 216, 0, 0 },
-	{ "glEdgeFlagFormatNV", 22, 0, 0 },
-	{ "glEdgeFlagPointer", 245, 0, 0 },
-	{ "glEdgeFlagPointerEXT", 246, 0, 0 },
-	{ "glEdgeFlagPointerListIBM", 247, 0, 0 },
-	{ "glEdgeFlagv", 119, 0, 0 },
-	{ "glElementPointerAPPLE", 223, 0, 0 },
-	{ "glElementPointerATI", 223, 0, 0 },
-	{ "glEnable", 9, 0, 0 },
-	{ "glEnableClientState", 9, 0, 0 },
-	{ "glEnableClientStateIndexedEXT", 10, 0, 0 },
-	{ "glEnableClientStateiEXT", 10, 0, 0 },
-	{ "glEnableIndexedEXT", 10, 0, 0 },
-	{ "glEnableVariantClientStateEXT", 9, 0, 0 },
-	{ "glEnableVertexArrayAttrib", 10, 0, 0 },
-	{ "glEnableVertexArrayAttribEXT", 10, 0, 0 },
-	{ "glEnableVertexArrayEXT", 10, 0, 0 },
-	{ "glEnableVertexAttribAPPLE", 10, 0, 0 },
-	{ "glEnableVertexAttribArray", 9, 0, 0 },
-	{ "glEnableVertexAttribArrayARB", 9, 0, 0 },
-	{ "glEnablei", 10, 0, 0 },
-	{ "glEnd", 17, 0, 0 },
-	{ "glEndConditionalRender", 17, 0, 0 },
-	{ "glEndConditionalRenderNV", 17, 0, 0 },
-	{ "glEndConditionalRenderNVX", 17, 0, 0 },
-	{ "glEndFragmentShaderATI", 17, 0, 0 },
-	{ "glEndList", 17, 0, 0 },
-	{ "glEndOcclusionQueryNV", 17, 0, 0 },
-	{ "glEndPerfMonitorAMD", 9, 0, 0 },
-	{ "glEndPerfQueryINTEL", 9, 0, 0 },
-	{ "glEndQuery", 9, 0, 0 },
-	{ "glEndQueryARB", 9, 0, 0 },
-	{ "glEndQueryIndexed", 10, 0, 0 },
-	{ "glEndTransformFeedback", 17, 0, 0 },
-	{ "glEndTransformFeedbackEXT", 17, 0, 0 },
-	{ "glEndTransformFeedbackNV", 17, 0, 0 },
-	{ "glEndVertexShaderEXT", 17, 0, 0 },
-	{ "glEndVideoCaptureNV", 9, 0, 0 },
-	{ "glEvalCoord1d", 97, 0, 0 },
-	{ "glEvalCoord1dv", 56, 0, 0 },
-	{ "glEvalCoord1f", 98, 0, 0 },
-	{ "glEvalCoord1fv", 60, 0, 0 },
-	{ "glEvalCoord1xOES", 22, 0, 0 },
-	{ "glEvalCoord1xvOES", 64, 0, 0 },
-	{ "glEvalCoord2d", 215, 0, 0 },
-	{ "glEvalCoord2dv", 56, 0, 0 },
-	{ "glEvalCoord2f", 219, 0, 0 },
-	{ "glEvalCoord2fv", 60, 0, 0 },
-	{ "glEvalCoord2xOES", 220, 0, 0 },
-	{ "glEvalCoord2xvOES", 64, 0, 0 },
-	{ "glEvalMapsNV", 10, 0, 0 },
-	{ "glEvalMesh1", 222, 0, 0 },
-	{ "glEvalMesh2", 165, 0, 0 },
-	{ "glEvalPoint1", 22, 0, 0 },
-	{ "glEvalPoint2", 220, 0, 0 },
-	{ "glEvaluateDepthValuesARB", 17, 0, 0 },
-	{ "glExecuteProgramNV", 144, 0, 0 },
-	{ "glExtractComponentEXT", 29, 0, 0 },
-	{ "glFeedbackBuffer", 249, 0, 0 },
-	{ "glFeedbackBufferxOES", 250, 0, 0 },
-	{ "glFenceSync", 251, 0, 0 },
-	{ "glFinalCombinerInputNV", 79, 0, 0 },
-	{ "glFinish", 17, 0, 0 },
-	{ "glFinishAsyncSGIX", 252, 0, 0 },
-	{ "glFinishFenceAPPLE", 9, 0, 0 },
-	{ "glFinishFenceNV", 9, 0, 0 },
-	{ "glFinishObjectAPPLE", 4, 0, 0 },
-	{ "glFinishTextureSUNX", 17, 0, 0 },
-	{ "glFlush", 17, 0, 0 },
-	{ "glFlushMappedBufferRange", 253, 0, 0 },
-	{ "glFlushMappedBufferRangeAPPLE", 253, 0, 0 },
-	{ "glFlushMappedNamedBufferRange", 253, 0, 0 },
-	{ "glFlushMappedNamedBufferRangeEXT", 253, 0, 0 },
-	{ "glFlushPixelDataRangeNV", 9, 0, 0 },
-	{ "glFlushRasterSGIX", 17, 0, 0 },
-	{ "glFlushStaticDataIBM", 9, 0, 0 },
-	{ "glFlushVertexArrayRangeAPPLE", 254, 0, 0 },
-	{ "glFlushVertexArrayRangeNV", 17, 0, 0 },
-	{ "glFogCoordFormatNV", 4, 0, 0 },
-	{ "glFogCoordPointer", 70, 0, 0 },
-	{ "glFogCoordPointerEXT", 70, 0, 0 },
-	{ "glFogCoordPointerListIBM", 255, 0, 0 },
-	{ "glFogCoordd", 97, 0, 0 },
-	{ "glFogCoorddEXT", 97, 0, 0 },
-	{ "glFogCoorddv", 56, 0, 0 },
-	{ "glFogCoorddvEXT", 56, 0, 0 },
-	{ "glFogCoordf", 98, 0, 0 },
-	{ "glFogCoordfEXT", 98, 0, 0 },
-	{ "glFogCoordfv", 60, 0, 0 },
-	{ "glFogCoordfvEXT", 60, 0, 0 },
-	{ "glFogCoordhNV", 256, 0, 0 },
-	{ "glFogCoordhvNV", 115, 0, 0 },
-	{ "glFogFuncSGIS", 181, 0, 0 },
-	{ "glFogf", 0, 0, 0 },
-	{ "glFogfv", 109, 0, 0 },
-	{ "glFogi", 4, 0, 0 },
-	{ "glFogiv", 110, 0, 0 },
-	{ "glFogxOES", 4, 0, 0 },
-	{ "glFogxvOES", 110, 0, 0 },
-	{ "glFragmentColorMaterialSGIX", 10, 0, 0 },
-	{ "glFragmentCoverageColorNV", 9, 0, 0 },
-	{ "glFragmentLightModelfSGIX", 0, 0, 0 },
-	{ "glFragmentLightModelfvSGIX", 109, 0, 0 },
-	{ "glFragmentLightModeliSGIX", 4, 0, 0 },
-	{ "glFragmentLightModelivSGIX", 110, 0, 0 },
-	{ "glFragmentLightfSGIX", 163, 0, 0 },
-	{ "glFragmentLightfvSGIX", 144, 0, 0 },
-	{ "glFragmentLightiSGIX", 86, 0, 0 },
-	{ "glFragmentLightivSGIX", 145, 0, 0 },
-	{ "glFragmentMaterialfSGIX", 163, 0, 0 },
-	{ "glFragmentMaterialfvSGIX", 144, 0, 0 },
-	{ "glFragmentMaterialiSGIX", 86, 0, 0 },
-	{ "glFragmentMaterialivSGIX", 145, 0, 0 },
-	{ "glFrameTerminatorGREMEDY", 17, 0, 0 },
-	{ "glFrameZoomSGIX", 22, 0, 0 },
-	{ "glFramebufferDrawBufferEXT", 10, 0, 0 },
-	{ "glFramebufferDrawBuffersEXT", 40, 0, 0 },
-	{ "glFramebufferFetchBarrierEXT", 17, 0, 0 },
-	{ "glFramebufferParameteri", 86, 0, 0 },
-	{ "glFramebufferParameteriMESA", 86, 0, 0 },
-	{ "glFramebufferReadBufferEXT", 10, 0, 0 },
-	{ "glFramebufferRenderbuffer", 79, 0, 0 },
-	{ "glFramebufferRenderbufferEXT", 79, 0, 0 },
-	{ "glFramebufferSampleLocationsfvARB", 100, 0, 0 },
-	{ "glFramebufferSampleLocationsfvNV", 100, 0, 0 },
-	{ "glFramebufferSamplePositionsfvAMD", 257, 0, 0 },
-	{ "glFramebufferTexture", 238, 0, 0 },
-	{ "glFramebufferTexture1D", 258, 0, 0 },
-	{ "glFramebufferTexture1DEXT", 258, 0, 0 },
-	{ "glFramebufferTexture2D", 258, 0, 0 },
-	{ "glFramebufferTexture2DEXT", 258, 0, 0 },
-	{ "glFramebufferTexture3D", 259, 0, 0 },
-	{ "glFramebufferTexture3DEXT", 259, 0, 0 },
-	{ "glFramebufferTextureARB", 238, 0, 0 },
-	{ "glFramebufferTextureEXT", 238, 0, 0 },
-	{ "glFramebufferTextureFaceARB", 260, 0, 0 },
-	{ "glFramebufferTextureFaceEXT", 260, 0, 0 },
-	{ "glFramebufferTextureLayer", 237, 0, 0 },
-	{ "glFramebufferTextureLayerARB", 237, 0, 0 },
-	{ "glFramebufferTextureLayerEXT", 237, 0, 0 },
-	{ "glFramebufferTextureMultiviewOVR", 261, 0, 0 },
-	{ "glFreeObjectBufferATI", 9, 0, 0 },
-	{ "glFrontFace", 9, 0, 0 },
-	{ "glFrustum", 262, 0, 0 },
-	{ "glFrustumfOES", 111, 0, 0 },
-	{ "glFrustumxOES", 263, 0, 0 },
-	{ "glGenAsyncMarkersSGIX", 264, 0, 0 },
-	{ "glGenBuffers", 182, 0, 0 },
-	{ "glGenBuffersARB", 182, 0, 0 },
-	{ "glGenFencesAPPLE", 182, 0, 0 },
-	{ "glGenFencesNV", 182, 0, 0 },
-	{ "glGenFragmentShadersATI", 42, 0, 0 },
-	{ "glGenFramebuffers", 182, 0, 0 },
-	{ "glGenFramebuffersEXT", 182, 0, 0 },
-	{ "glGenLists", 264, 0, 0 },
-	{ "glGenNamesAMD", 265, 0, 0 },
-	{ "glGenOcclusionQueriesNV", 182, 0, 0 },
-	{ "glGenPathsNV", 264, 0, 0 },
-	{ "glGenPerfMonitorsAMD", 182, 0, 0 },
-	{ "glGenProgramPipelines", 182, 0, 0 },
-	{ "glGenProgramsARB", 182, 0, 0 },
-	{ "glGenProgramsNV", 182, 0, 0 },
-	{ "glGenQueries", 182, 0, 0 },
-	{ "glGenQueriesARB", 182, 0, 0 },
-	{ "glGenQueryResourceTagNV", 266, 0, 0 },
-	{ "glGenRenderbuffers", 182, 0, 0 },
-	{ "glGenRenderbuffersEXT", 182, 0, 0 },
-	{ "glGenSamplers", 182, 0, 0 },
-	{ "glGenSemaphoresEXT", 182, 0, 0 },
-	{ "glGenSymbolsEXT", 268, 0, 0 },
-	{ "glGenTextures", 182, 0, 0 },
-	{ "glGenTexturesEXT", 182, 0, 0 },
-	{ "glGenTransformFeedbacks", 182, 0, 0 },
-	{ "glGenTransformFeedbacksNV", 182, 0, 0 },
-	{ "glGenVertexArrays", 182, 0, 0 },
-	{ "glGenVertexArraysAPPLE", 182, 0, 0 },
-	{ "glGenVertexShadersEXT", 42, 0, 0 },
-	{ "glGenerateMipmap", 9, 0, 0 },
-	{ "glGenerateMipmapEXT", 9, 0, 0 },
-	{ "glGenerateMultiTexMipmapEXT", 10, 0, 0 },
-	{ "glGenerateTextureMipmap", 9, 0, 0 },
-	{ "glGenerateTextureMipmapEXT", 10, 0, 0 },
-	{ "glGetActiveAtomicCounterBufferiv", 269, 0, 0 },
-	{ "glGetActiveAttrib", 270, 0, 0 },
-	{ "glGetActiveAttribARB", 270, 0, 0 },
-	{ "glGetActiveSubroutineName", 273, 0, 0 },
-	{ "glGetActiveSubroutineUniformName", 273, 0, 0 },
-	{ "glGetActiveSubroutineUniformiv", 274, 0, 0 },
-	{ "glGetActiveUniform", 270, 0, 0 },
-	{ "glGetActiveUniformARB", 270, 0, 0 },
-	{ "glGetActiveUniformBlockName", 275, 0, 0 },
-	{ "glGetActiveUniformBlockiv", 269, 0, 0 },
-	{ "glGetActiveUniformName", 275, 0, 0 },
-	{ "glGetActiveUniformsiv", 276, 0, 0 },
-	{ "glGetActiveVaryingNV", 270, 0, 0 },
-	{ "glGetArrayObjectfvATI", 277, 0, 0 },
-	{ "glGetArrayObjectivATI", 278, 0, 0 },
-	{ "glGetAttachedObjectsARB", 279, 0, 0 },
-	{ "glGetAttachedShaders", 279, 0, 0 },
-	{ "glGetAttribLocation", 280, 0, 0 },
-	{ "glGetAttribLocationARB", 280, 0, 0 },
-	{ "glGetBooleanIndexedvEXT", 281, 0, 0 },
-	{ "glGetBooleani_v", 281, 0, 0 },
-	{ "glGetBooleanv", 282, 0, 0 },
-	{ "glGetBufferParameteri64v", 283, 0, 0 },
-	{ "glGetBufferParameteriv", 278, 0, 0 },
-	{ "glGetBufferParameterivARB", 278, 0, 0 },
-	{ "glGetBufferParameterui64vNV", 286, 0, 0 },
-	{ "glGetBufferPointerv", 288, 0, 0 },
-	{ "glGetBufferPointervARB", 288, 0, 0 },
-	{ "glGetBufferSubData", 290, 0, 0 },
-	{ "glGetBufferSubDataARB", 290, 0, 0 },
-	{ "glGetClipPlane", 194, 0, 0 },
-	{ "glGetClipPlanefOES", 196, 0, 0 },
-	{ "glGetClipPlanexOES", 291, 0, 0 },
-	{ "glGetColorTable", 292, 0, 0 },
-	{ "glGetColorTableEXT", 292, 0, 0 },
-	{ "glGetColorTableParameterfv", 277, 0, 0 },
-	{ "glGetColorTableParameterfvEXT", 277, 0, 0 },
-	{ "glGetColorTableParameterfvSGI", 277, 0, 0 },
-	{ "glGetColorTableParameteriv", 278, 0, 0 },
-	{ "glGetColorTableParameterivEXT", 278, 0, 0 },
-	{ "glGetColorTableParameterivSGI", 278, 0, 0 },
-	{ "glGetColorTableSGI", 292, 0, 0 },
-	{ "glGetCombinerInputParameterfvNV", 293, 0, 0 },
-	{ "glGetCombinerInputParameterivNV", 274, 0, 0 },
-	{ "glGetCombinerOutputParameterfvNV", 294, 0, 0 },
-	{ "glGetCombinerOutputParameterivNV", 269, 0, 0 },
-	{ "glGetCombinerStageParameterfvNV", 277, 0, 0 },
-	{ "glGetCommandHeaderNV", 41, 0, 0 },
-	{ "glGetCompressedMultiTexImageEXT", 295, 0, 0 },
-	{ "glGetCompressedTexImage", 296, 0, 0 },
-	{ "glGetCompressedTexImageARB", 296, 0, 0 },
-	{ "glGetCompressedTextureImage", 297, 0, 0 },
-	{ "glGetCompressedTextureImageEXT", 295, 0, 0 },
-	{ "glGetCompressedTextureSubImage", 298, 0, 0 },
-	{ "glGetConvolutionFilter", 292, 0, 0 },
-	{ "glGetConvolutionFilterEXT", 292, 0, 0 },
-	{ "glGetConvolutionParameterfv", 277, 0, 0 },
-	{ "glGetConvolutionParameterfvEXT", 277, 0, 0 },
-	{ "glGetConvolutionParameteriv", 278, 0, 0 },
-	{ "glGetConvolutionParameterivEXT", 278, 0, 0 },
-	{ "glGetConvolutionParameterxvOES", 278, 0, 0 },
-	{ "glGetCoverageModulationTableNV", 299, 0, 0 },
-	{ "glGetDebugMessageLog", 300, 0, 0 },
-	{ "glGetDebugMessageLogAMD", 301, 0, 0 },
-	{ "glGetDebugMessageLogARB", 300, 0, 0 },
-	{ "glGetDetailTexFuncSGIS", 196, 0, 0 },
-	{ "glGetDoubleIndexedvEXT", 302, 0, 0 },
-	{ "glGetDoublei_v", 302, 0, 0 },
-	{ "glGetDoublei_vEXT", 302, 0, 0 },
-	{ "glGetDoublev", 194, 0, 0 },
-	{ "glGetError", 185, 0, 0 },
-	{ "glGetFenceivNV", 278, 0, 0 },
-	{ "glGetFinalCombinerInputParameterfvNV", 277, 0, 0 },
-	{ "glGetFinalCombinerInputParameterivNV", 278, 0, 0 },
-	{ "glGetFirstPerfQueryIdINTEL", 303, 0, 0 },
-	{ "glGetFixedvOES", 291, 0, 0 },
-	{ "glGetFloatIndexedvEXT", 277, 0, 0 },
-	{ "glGetFloati_v", 277, 0, 0 },
-	{ "glGetFloati_vEXT", 277, 0, 0 },
-	{ "glGetFloatv", 196, 0, 0 },
-	{ "glGetFogFuncSGIS", 304, 0, 0 },
-	{ "glGetFragDataIndex", 280, 0, 0 },
-	{ "glGetFragDataLocation", 280, 0, 0 },
-	{ "glGetFragDataLocationEXT", 280, 0, 0 },
-	{ "glGetFragmentLightfvSGIX", 277, 0, 0 },
-	{ "glGetFragmentLightivSGIX", 278, 0, 0 },
-	{ "glGetFragmentMaterialfvSGIX", 277, 0, 0 },
-	{ "glGetFragmentMaterialivSGIX", 278, 0, 0 },
-	{ "glGetFramebufferAttachmentParameteriv", 269, 0, 0 },
-	{ "glGetFramebufferAttachmentParameterivEXT", 269, 0, 0 },
-	{ "glGetFramebufferParameterfvAMD", 305, 0, 0 },
-	{ "glGetFramebufferParameteriv", 278, 0, 0 },
-	{ "glGetFramebufferParameterivEXT", 278, 0, 0 },
-	{ "glGetFramebufferParameterivMESA", 278, 0, 0 },
-	{ "glGetGraphicsResetStatus", 185, 0, 0 },
-	{ "glGetGraphicsResetStatusARB", 185, 0, 0 },
-	{ "glGetHandleARB", 42, 0, 0 },
-	{ "glGetHistogram", 306, 0, 0 },
-	{ "glGetHistogramEXT", 306, 0, 0 },
-	{ "glGetHistogramParameterfv", 277, 0, 0 },
-	{ "glGetHistogramParameterfvEXT", 277, 0, 0 },
-	{ "glGetHistogramParameteriv", 278, 0, 0 },
-	{ "glGetHistogramParameterivEXT", 278, 0, 0 },
-	{ "glGetHistogramParameterxvOES", 278, 0, 0 },
-	{ "glGetImageHandleARB", 307, 0, 0 },
-	{ "glGetImageHandleNV", 307, 0, 0 },
-	{ "glGetImageTransformParameterfvHP", 277, 0, 0 },
-	{ "glGetImageTransformParameterivHP", 278, 0, 0 },
-	{ "glGetInfoLogARB", 308, 0, 0 },
-	{ "glGetInstrumentsSGIX", 309, 0, 0 },
-	{ "glGetInteger64i_v", 283, 0, 0 },
-	{ "glGetInteger64v", 310, 0, 0 },
-	{ "glGetIntegerIndexedvEXT", 278, 0, 0 },
-	{ "glGetIntegeri_v", 278, 0, 0 },
-	{ "glGetIntegerui64i_vNV", 286, 0, 0 },
-	{ "glGetIntegerui64vNV", 311, 0, 0 },
-	{ "glGetIntegerv", 291, 0, 0 },
-	{ "glGetInternalformatSampleivNV", 312, 0, 0 },
-	{ "glGetInternalformati64v", 313, 0, 0 },
-	{ "glGetInternalformativ", 314, 0, 0 },
-	{ "glGetInvariantBooleanvEXT", 281, 0, 0 },
-	{ "glGetInvariantFloatvEXT", 277, 0, 0 },
-	{ "glGetInvariantIntegervEXT", 278, 0, 0 },
-	{ "glGetLightfv", 277, 0, 0 },
-	{ "glGetLightiv", 278, 0, 0 },
-	{ "glGetLightxOES", 278, 0, 0 },
-	{ "glGetListParameterfvSGIX", 277, 0, 0 },
-	{ "glGetListParameterivSGIX", 278, 0, 0 },
-	{ "glGetLocalConstantBooleanvEXT", 281, 0, 0 },
-	{ "glGetLocalConstantFloatvEXT", 277, 0, 0 },
-	{ "glGetLocalConstantIntegervEXT", 278, 0, 0 },
-	{ "glGetMapAttribParameterfvNV", 294, 0, 0 },
-	{ "glGetMapAttribParameterivNV", 269, 0, 0 },
-	{ "glGetMapControlPointsNV", 315, 0, 0 },
-	{ "glGetMapParameterfvNV", 277, 0, 0 },
-	{ "glGetMapParameterivNV", 278, 0, 0 },
-	{ "glGetMapdv", 302, 0, 0 },
-	{ "glGetMapfv", 277, 0, 0 },
-	{ "glGetMapiv", 278, 0, 0 },
-	{ "glGetMapxvOES", 278, 0, 0 },
-	{ "glGetMaterialfv", 277, 0, 0 },
-	{ "glGetMaterialiv", 278, 0, 0 },
-	{ "glGetMaterialxOES", 86, 0, 0 },
-	{ "glGetMemoryObjectDetachedResourcesuivNV", 316, 0, 0 },
-	{ "glGetMemoryObjectParameterivEXT", 278, 0, 0 },
-	{ "glGetMinmax", 306, 0, 0 },
-	{ "glGetMinmaxEXT", 306, 0, 0 },
-	{ "glGetMinmaxParameterfv", 277, 0, 0 },
-	{ "glGetMinmaxParameterfvEXT", 277, 0, 0 },
-	{ "glGetMinmaxParameteriv", 278, 0, 0 },
-	{ "glGetMinmaxParameterivEXT", 278, 0, 0 },
-	{ "glGetMultiTexEnvfvEXT", 294, 0, 0 },
-	{ "glGetMultiTexEnvivEXT", 269, 0, 0 },
-	{ "glGetMultiTexGendvEXT", 317, 0, 0 },
-	{ "glGetMultiTexGenfvEXT", 294, 0, 0 },
-	{ "glGetMultiTexGenivEXT", 269, 0, 0 },
-	{ "glGetMultiTexImageEXT", 318, 0, 0 },
-	{ "glGetMultiTexLevelParameterfvEXT", 319, 0, 0 },
-	{ "glGetMultiTexLevelParameterivEXT", 320, 0, 0 },
-	{ "glGetMultiTexParameterIivEXT", 269, 0, 0 },
-	{ "glGetMultiTexParameterIuivEXT", 321, 0, 0 },
-	{ "glGetMultiTexParameterfvEXT", 294, 0, 0 },
-	{ "glGetMultiTexParameterivEXT", 269, 0, 0 },
-	{ "glGetMultisamplefv", 277, 0, 0 },
-	{ "glGetMultisamplefvNV", 277, 0, 0 },
-	{ "glGetNamedBufferParameteri64v", 283, 0, 0 },
-	{ "glGetNamedBufferParameteriv", 278, 0, 0 },
-	{ "glGetNamedBufferParameterivEXT", 278, 0, 0 },
-	{ "glGetNamedBufferParameterui64vNV", 286, 0, 0 },
-	{ "glGetNamedBufferPointerv", 288, 0, 0 },
-	{ "glGetNamedBufferPointervEXT", 288, 0, 0 },
-	{ "glGetNamedBufferSubData", 290, 0, 0 },
-	{ "glGetNamedBufferSubDataEXT", 290, 0, 0 },
-	{ "glGetNamedFramebufferAttachmentParameteriv", 269, 0, 0 },
-	{ "glGetNamedFramebufferAttachmentParameterivEXT", 269, 0, 0 },
-	{ "glGetNamedFramebufferParameterfvAMD", 305, 0, 0 },
-	{ "glGetNamedFramebufferParameteriv", 278, 0, 0 },
-	{ "glGetNamedFramebufferParameterivEXT", 278, 0, 0 },
-	{ "glGetNamedProgramLocalParameterIivEXT", 269, 0, 0 },
-	{ "glGetNamedProgramLocalParameterIuivEXT", 321, 0, 0 },
-	{ "glGetNamedProgramLocalParameterdvEXT", 317, 0, 0 },
-	{ "glGetNamedProgramLocalParameterfvEXT", 294, 0, 0 },
-	{ "glGetNamedProgramStringEXT", 292, 0, 0 },
-	{ "glGetNamedProgramivEXT", 269, 0, 0 },
-	{ "glGetNamedRenderbufferParameteriv", 278, 0, 0 },
-	{ "glGetNamedRenderbufferParameterivEXT", 278, 0, 0 },
-	{ "glGetNamedStringARB", 322, 0, 0 },
-	{ "glGetNamedStringivARB", 323, 0, 0 },
-	{ "glGetNextPerfQueryIdINTEL", 184, 0, 0 },
-	{ "glGetObjectBufferfvATI", 277, 0, 0 },
-	{ "glGetObjectBufferivATI", 278, 0, 0 },
-	{ "glGetObjectLabel", 275, 0, 0 },
-	{ "glGetObjectLabelEXT", 275, 0, 0 },
-	{ "glGetObjectParameterfvARB", 277, 0, 0 },
-	{ "glGetObjectParameterivAPPLE", 269, 0, 0 },
-	{ "glGetObjectParameterivARB", 278, 0, 0 },
-	{ "glGetObjectPtrLabel", 324, 0, 0 },
-	{ "glGetOcclusionQueryivNV", 278, 0, 0 },
-	{ "glGetOcclusionQueryuivNV", 265, 0, 0 },
-	{ "glGetPathColorGenfvNV", 277, 0, 0 },
-	{ "glGetPathColorGenivNV", 278, 0, 0 },
-	{ "glGetPathCommandsNV", 282, 0, 0 },
-	{ "glGetPathCoordsNV", 196, 0, 0 },
-	{ "glGetPathDashArrayNV", 196, 0, 0 },
-	{ "glGetPathLengthNV", 325, 0, 0 },
-	{ "glGetPathMetricRangeNV", 326, 0, 0 },
-	{ "glGetPathMetricsNV", 327, 0, 0 },
-	{ "glGetPathParameterfvNV", 277, 0, 0 },
-	{ "glGetPathParameterivNV", 278, 0, 0 },
-	{ "glGetPathSpacingNV", 328, 0, 0 },
-	{ "glGetPathTexGenfvNV", 277, 0, 0 },
-	{ "glGetPathTexGenivNV", 278, 0, 0 },
-	{ "glGetPerfCounterInfoINTEL", 329, 0, 0 },
-	{ "glGetPerfMonitorCounterDataAMD", 330, 0, 0 },
-	{ "glGetPerfMonitorCounterInfoAMD", 292, 0, 0 },
-	{ "glGetPerfMonitorCounterStringAMD", 275, 0, 0 },
-	{ "glGetPerfMonitorCountersAMD", 331, 0, 0 },
-	{ "glGetPerfMonitorGroupStringAMD", 308, 0, 0 },
-	{ "glGetPerfMonitorGroupsAMD", 332, 0, 0 },
-	{ "glGetPerfQueryDataINTEL", 333, 0, 0 },
-	{ "glGetPerfQueryIdByNameINTEL", 334, 0, 0 },
-	{ "glGetPerfQueryInfoINTEL", 335, 0, 0 },
-	{ "glGetPixelMapfv", 196, 0, 0 },
-	{ "glGetPixelMapuiv", 184, 0, 0 },
-	{ "glGetPixelMapusv", 336, 0, 0 },
-	{ "glGetPixelMapxv", 338, 0, 0 },
-	{ "glGetPixelTexGenParameterfvSGIS", 196, 0, 0 },
-	{ "glGetPixelTexGenParameterivSGIS", 291, 0, 0 },
-	{ "glGetPixelTransformParameterfvEXT", 277, 0, 0 },
-	{ "glGetPixelTransformParameterivEXT", 278, 0, 0 },
-	{ "glGetPointerIndexedvEXT", 288, 0, 0 },
-	{ "glGetPointeri_vEXT", 288, 0, 0 },
-	{ "glGetPointerv", 339, 0, 0 },
-	{ "glGetPointervEXT", 339, 0, 0 },
-	{ "glGetPolygonStipple", 340, 0, 0 },
-	{ "glGetProgramBinary", 341, 0, 0 },
-	{ "glGetProgramEnvParameterIivNV", 278, 0, 0 },
-	{ "glGetProgramEnvParameterIuivNV", 265, 0, 0 },
-	{ "glGetProgramEnvParameterdvARB", 302, 0, 0 },
-	{ "glGetProgramEnvParameterfvARB", 277, 0, 0 },
-	{ "glGetProgramInfoLog", 308, 0, 0 },
-	{ "glGetProgramInterfaceiv", 269, 0, 0 },
-	{ "glGetProgramLocalParameterIivNV", 278, 0, 0 },
-	{ "glGetProgramLocalParameterIuivNV", 265, 0, 0 },
-	{ "glGetProgramLocalParameterdvARB", 302, 0, 0 },
-	{ "glGetProgramLocalParameterfvARB", 277, 0, 0 },
-	{ "glGetProgramNamedParameterdvNV", 342, 0, 0 },
-	{ "glGetProgramNamedParameterfvNV", 343, 0, 0 },
-	{ "glGetProgramParameterdvNV", 317, 0, 0 },
-	{ "glGetProgramParameterfvNV", 294, 0, 0 },
-	{ "glGetProgramPipelineInfoLog", 308, 0, 0 },
-	{ "glGetProgramPipelineiv", 278, 0, 0 },
-	{ "glGetProgramResourceIndex", 344, 0, 0 },
-	{ "glGetProgramResourceLocation", 345, 0, 0 },
-	{ "glGetProgramResourceLocationIndex", 345, 0, 0 },
-	{ "glGetProgramResourceName", 273, 0, 0 },
-	{ "glGetProgramResourcefvNV", 346, 0, 0 },
-	{ "glGetProgramResourceiv", 347, 0, 0 },
-	{ "glGetProgramStageiv", 269, 0, 0 },
-	{ "glGetProgramStringARB", 348, 0, 0 },
-	{ "glGetProgramStringNV", 281, 0, 0 },
-	{ "glGetProgramSubroutineParameteruivNV", 265, 0, 0 },
-	{ "glGetProgramiv", 278, 0, 0 },
-	{ "glGetProgramivARB", 278, 0, 0 },
-	{ "glGetProgramivNV", 278, 0, 0 },
-	{ "glGetQueryBufferObjecti64v", 31, 0, 0 },
-	{ "glGetQueryBufferObjectiv", 31, 0, 0 },
-	{ "glGetQueryBufferObjectui64v", 31, 0, 0 },
-	{ "glGetQueryBufferObjectuiv", 31, 0, 0 },
-	{ "glGetQueryIndexediv", 269, 0, 0 },
-	{ "glGetQueryObjecti64v", 283, 0, 0 },
-	{ "glGetQueryObjecti64vEXT", 283, 0, 0 },
-	{ "glGetQueryObjectiv", 278, 0, 0 },
-	{ "glGetQueryObjectivARB", 278, 0, 0 },
-	{ "glGetQueryObjectui64v", 286, 0, 0 },
-	{ "glGetQueryObjectui64vEXT", 286, 0, 0 },
-	{ "glGetQueryObjectuiv", 265, 0, 0 },
-	{ "glGetQueryObjectuivARB", 265, 0, 0 },
-	{ "glGetQueryiv", 278, 0, 0 },
-	{ "glGetQueryivARB", 278, 0, 0 },
-	{ "glGetRenderbufferParameteriv", 278, 0, 0 },
-	{ "glGetRenderbufferParameterivEXT", 278, 0, 0 },
-	{ "glGetSamplerParameterIiv", 278, 0, 0 },
-	{ "glGetSamplerParameterIuiv", 265, 0, 0 },
-	{ "glGetSamplerParameterfv", 277, 0, 0 },
-	{ "glGetSamplerParameteriv", 278, 0, 0 },
-	{ "glGetSemaphoreParameterui64vEXT", 286, 0, 0 },
-	{ "glGetSeparableFilter", 349, 0, 0 },
-	{ "glGetSeparableFilterEXT", 349, 0, 0 },
-	{ "glGetShaderInfoLog", 308, 0, 0 },
-	{ "glGetShaderPrecisionFormat", 350, 0, 0 },
-	{ "glGetShaderSource", 308, 0, 0 },
-	{ "glGetShaderSourceARB", 308, 0, 0 },
-	{ "glGetShaderiv", 278, 0, 0 },
-	{ "glGetShadingRateImagePaletteNV", 265, 0, 0 },
-	{ "glGetShadingRateSampleLocationivNV", 269, 0, 0 },
-	{ "glGetSharpenTexFuncSGIS", 196, 0, 0 },
-	{ "glGetStageIndexNV", 351, 0, 0 },
-	{ "glGetString", 352, 0, 0 },
-	{ "glGetStringi", 353, 0, 0 },
-	{ "glGetSubroutineIndex", 344, 0, 0 },
-	{ "glGetSubroutineUniformLocation", 345, 0, 0 },
-	{ "glGetSynciv", 354, 0, 0 },
-	{ "glGetTexBumpParameterfvATI", 196, 0, 0 },
-	{ "glGetTexBumpParameterivATI", 291, 0, 0 },
-	{ "glGetTexEnvfv", 277, 0, 0 },
-	{ "glGetTexEnviv", 278, 0, 0 },
-	{ "glGetTexEnvxvOES", 278, 0, 0 },
-	{ "glGetTexFilterFuncSGIS", 277, 0, 0 },
-	{ "glGetTexGendv", 302, 0, 0 },
-	{ "glGetTexGenfv", 277, 0, 0 },
-	{ "glGetTexGeniv", 278, 0, 0 },
-	{ "glGetTexGenxvOES", 278, 0, 0 },
-	{ "glGetTexImage", 355, 0, 0 },
-	{ "glGetTexLevelParameterfv", 356, 0, 0 },
-	{ "glGetTexLevelParameteriv", 357, 0, 0 },
-	{ "glGetTexLevelParameterxvOES", 357, 0, 0 },
-	{ "glGetTexParameterIiv", 278, 0, 0 },
-	{ "glGetTexParameterIivEXT", 278, 0, 0 },
-	{ "glGetTexParameterIuiv", 265, 0, 0 },
-	{ "glGetTexParameterIuivEXT", 265, 0, 0 },
-	{ "glGetTexParameterPointervAPPLE", 288, 0, 0 },
-	{ "glGetTexParameterfv", 277, 0, 0 },
-	{ "glGetTexParameteriv", 278, 0, 0 },
-	{ "glGetTexParameterxvOES", 278, 0, 0 },
-	{ "glGetTextureHandleARB", 358, 0, 0 },
-	{ "glGetTextureHandleNV", 358, 0, 0 },
-	{ "glGetTextureImage", 359, 0, 0 },
-	{ "glGetTextureImageEXT", 318, 0, 0 },
-	{ "glGetTextureLevelParameterfv", 356, 0, 0 },
-	{ "glGetTextureLevelParameterfvEXT", 319, 0, 0 },
-	{ "glGetTextureLevelParameteriv", 357, 0, 0 },
-	{ "glGetTextureLevelParameterivEXT", 320, 0, 0 },
-	{ "glGetTextureParameterIiv", 278, 0, 0 },
-	{ "glGetTextureParameterIivEXT", 269, 0, 0 },
-	{ "glGetTextureParameterIuiv", 265, 0, 0 },
-	{ "glGetTextureParameterIuivEXT", 321, 0, 0 },
-	{ "glGetTextureParameterfv", 277, 0, 0 },
-	{ "glGetTextureParameterfvEXT", 294, 0, 0 },
-	{ "glGetTextureParameteriv", 278, 0, 0 },
-	{ "glGetTextureParameterivEXT", 269, 0, 0 },
-	{ "glGetTextureSamplerHandleARB", 360, 0, 0 },
-	{ "glGetTextureSamplerHandleNV", 360, 0, 0 },
-	{ "glGetTextureSubImage", 361, 0, 0 },
-	{ "glGetTrackMatrixivNV", 269, 0, 0 },
-	{ "glGetTransformFeedbackVarying", 270, 0, 0 },
-	{ "glGetTransformFeedbackVaryingEXT", 270, 0, 0 },
-	{ "glGetTransformFeedbackVaryingNV", 278, 0, 0 },
-	{ "glGetTransformFeedbacki64_v", 362, 0, 0 },
-	{ "glGetTransformFeedbacki_v", 269, 0, 0 },
-	{ "glGetTransformFeedbackiv", 278, 0, 0 },
-	{ "glGetUniformBlockIndex", 187, 0, 0 },
-	{ "glGetUniformBufferSizeEXT", 363, 0, 0 },
-	{ "glGetUniformIndices", 364, 0, 0 },
-	{ "glGetUniformLocation", 280, 0, 0 },
-	{ "glGetUniformLocationARB", 280, 0, 0 },
-	{ "glGetUniformOffsetEXT", 365, 0, 0 },
-	{ "glGetUniformSubroutineuiv", 186, 0, 0 },
-	{ "glGetUniformdv", 366, 0, 0 },
-	{ "glGetUniformfv", 367, 0, 0 },
-	{ "glGetUniformfvARB", 367, 0, 0 },
-	{ "glGetUniformi64vARB", 368, 0, 0 },
-	{ "glGetUniformi64vNV", 368, 0, 0 },
-	{ "glGetUniformiv", 338, 0, 0 },
-	{ "glGetUniformivARB", 338, 0, 0 },
-	{ "glGetUniformui64vARB", 369, 0, 0 },
-	{ "glGetUniformui64vNV", 369, 0, 0 },
-	{ "glGetUniformuiv", 186, 0, 0 },
-	{ "glGetUniformuivEXT", 186, 0, 0 },
-	{ "glGetUnsignedBytei_vEXT", 281, 0, 0 },
-	{ "glGetUnsignedBytevEXT", 282, 0, 0 },
-	{ "glGetVariantArrayObjectfvATI", 277, 0, 0 },
-	{ "glGetVariantArrayObjectivATI", 278, 0, 0 },
-	{ "glGetVariantBooleanvEXT", 281, 0, 0 },
-	{ "glGetVariantFloatvEXT", 277, 0, 0 },
-	{ "glGetVariantIntegervEXT", 278, 0, 0 },
-	{ "glGetVariantPointervEXT", 288, 0, 0 },
-	{ "glGetVaryingLocationNV", 280, 0, 0 },
-	{ "glGetVertexArrayIndexed64iv", 362, 0, 0 },
-	{ "glGetVertexArrayIndexediv", 269, 0, 0 },
-	{ "glGetVertexArrayIntegeri_vEXT", 269, 0, 0 },
-	{ "glGetVertexArrayIntegervEXT", 278, 0, 0 },
-	{ "glGetVertexArrayPointeri_vEXT", 370, 0, 0 },
-	{ "glGetVertexArrayPointervEXT", 288, 0, 0 },
-	{ "glGetVertexArrayiv", 278, 0, 0 },
-	{ "glGetVertexAttribArrayObjectfvATI", 277, 0, 0 },
-	{ "glGetVertexAttribArrayObjectivATI", 278, 0, 0 },
-	{ "glGetVertexAttribIiv", 278, 0, 0 },
-	{ "glGetVertexAttribIivEXT", 278, 0, 0 },
-	{ "glGetVertexAttribIuiv", 265, 0, 0 },
-	{ "glGetVertexAttribIuivEXT", 265, 0, 0 },
-	{ "glGetVertexAttribLdv", 302, 0, 0 },
-	{ "glGetVertexAttribLdvEXT", 302, 0, 0 },
-	{ "glGetVertexAttribLi64vNV", 283, 0, 0 },
-	{ "glGetVertexAttribLui64vARB", 286, 0, 0 },
-	{ "glGetVertexAttribLui64vNV", 286, 0, 0 },
-	{ "glGetVertexAttribPointerv", 288, 0, 0 },
-	{ "glGetVertexAttribPointervARB", 288, 0, 0 },
-	{ "glGetVertexAttribPointervNV", 288, 0, 0 },
-	{ "glGetVertexAttribdv", 302, 0, 0 },
-	{ "glGetVertexAttribdvARB", 302, 0, 0 },
-	{ "glGetVertexAttribdvNV", 302, 0, 0 },
-	{ "glGetVertexAttribfv", 277, 0, 0 },
-	{ "glGetVertexAttribfvARB", 277, 0, 0 },
-	{ "glGetVertexAttribfvNV", 277, 0, 0 },
-	{ "glGetVertexAttribiv", 278, 0, 0 },
-	{ "glGetVertexAttribivARB", 278, 0, 0 },
-	{ "glGetVertexAttribivNV", 278, 0, 0 },
-	{ "glGetVideoCaptureStreamdvNV", 317, 0, 0 },
-	{ "glGetVideoCaptureStreamfvNV", 294, 0, 0 },
-	{ "glGetVideoCaptureStreamivNV", 269, 0, 0 },
-	{ "glGetVideoCaptureivNV", 278, 0, 0 },
-	{ "glGetVideoi64vNV", 283, 0, 0 },
-	{ "glGetVideoivNV", 278, 0, 0 },
-	{ "glGetVideoui64vNV", 286, 0, 0 },
-	{ "glGetVideouivNV", 265, 0, 0 },
-	{ "glGetVkProcAddrNV", 371, 0, 0 },
-	{ "glGetnColorTable", 373, 0, 0 },
-	{ "glGetnColorTableARB", 373, 0, 0 },
-	{ "glGetnCompressedTexImage", 297, 0, 0 },
-	{ "glGetnCompressedTexImageARB", 297, 0, 0 },
-	{ "glGetnConvolutionFilter", 373, 0, 0 },
-	{ "glGetnConvolutionFilterARB", 373, 0, 0 },
-	{ "glGetnHistogram", 374, 0, 0 },
-	{ "glGetnHistogramARB", 374, 0, 0 },
-	{ "glGetnMapdv", 375, 0, 0 },
-	{ "glGetnMapdvARB", 375, 0, 0 },
-	{ "glGetnMapfv", 376, 0, 0 },
-	{ "glGetnMapfvARB", 376, 0, 0 },
-	{ "glGetnMapiv", 377, 0, 0 },
-	{ "glGetnMapivARB", 377, 0, 0 },
-	{ "glGetnMinmax", 374, 0, 0 },
-	{ "glGetnMinmaxARB", 374, 0, 0 },
-	{ "glGetnPixelMapfv", 367, 0, 0 },
-	{ "glGetnPixelMapfvARB", 367, 0, 0 },
-	{ "glGetnPixelMapuiv", 186, 0, 0 },
-	{ "glGetnPixelMapuivARB", 186, 0, 0 },
-	{ "glGetnPixelMapusv", 378, 0, 0 },
-	{ "glGetnPixelMapusvARB", 378, 0, 0 },
-	{ "glGetnPolygonStipple", 379, 0, 0 },
-	{ "glGetnPolygonStippleARB", 379, 0, 0 },
-	{ "glGetnSeparableFilter", 380, 0, 0 },
-	{ "glGetnSeparableFilterARB", 380, 0, 0 },
-	{ "glGetnTexImage", 359, 0, 0 },
-	{ "glGetnTexImageARB", 359, 0, 0 },
-	{ "glGetnUniformdv", 381, 0, 0 },
-	{ "glGetnUniformdvARB", 381, 0, 0 },
-	{ "glGetnUniformfv", 382, 0, 0 },
-	{ "glGetnUniformfvARB", 382, 0, 0 },
-	{ "glGetnUniformi64vARB", 383, 0, 0 },
-	{ "glGetnUniformiv", 384, 0, 0 },
-	{ "glGetnUniformivARB", 384, 0, 0 },
-	{ "glGetnUniformui64vARB", 385, 0, 0 },
-	{ "glGetnUniformuiv", 386, 0, 0 },
-	{ "glGetnUniformuivARB", 386, 0, 0 },
-	{ "glGlobalAlphaFactorbSUN", 387, 0, 0 },
-	{ "glGlobalAlphaFactordSUN", 97, 0, 0 },
-	{ "glGlobalAlphaFactorfSUN", 98, 0, 0 },
-	{ "glGlobalAlphaFactoriSUN", 22, 0, 0 },
-	{ "glGlobalAlphaFactorsSUN", 388, 0, 0 },
-	{ "glGlobalAlphaFactorubSUN", 216, 0, 0 },
-	{ "glGlobalAlphaFactoruiSUN", 9, 0, 0 },
-	{ "glGlobalAlphaFactorusSUN", 256, 0, 0 },
-	{ "glHint", 10, 0, 0 },
-	{ "glHintPGI", 4, 0, 0 },
-	{ "glHistogram", 389, 0, 0 },
-	{ "glHistogramEXT", 389, 0, 0 },
-	{ "glIglooInterfaceSGIX", 223, 0, 0 },
-	{ "glImageTransformParameterfHP", 163, 0, 0 },
-	{ "glImageTransformParameterfvHP", 144, 0, 0 },
-	{ "glImageTransformParameteriHP", 86, 0, 0 },
-	{ "glImageTransformParameterivHP", 145, 0, 0 },
-	{ "glImportMemoryFdEXT", 390, 0, 0 },
-	{ "glImportMemoryWin32HandleEXT", 391, 0, 0 },
-	{ "glImportMemoryWin32NameEXT", 392, 0, 0 },
-	{ "glImportSemaphoreFdEXT", 86, 0, 0 },
-	{ "glImportSemaphoreWin32HandleEXT", 348, 0, 0 },
-	{ "glImportSemaphoreWin32NameEXT", 232, 0, 0 },
-	{ "glImportSyncEXT", 393, 0, 0 },
-	{ "glIndexFormatNV", 4, 0, 0 },
-	{ "glIndexFuncEXT", 0, 0, 0 },
-	{ "glIndexMask", 9, 0, 0 },
-	{ "glIndexMaterialEXT", 10, 0, 0 },
-	{ "glIndexPointer", 70, 0, 0 },
-	{ "glIndexPointerEXT", 394, 0, 0 },
-	{ "glIndexPointerListIBM", 255, 0, 0 },
-	{ "glIndexd", 97, 0, 0 },
-	{ "glIndexdv", 56, 0, 0 },
-	{ "glIndexf", 98, 0, 0 },
-	{ "glIndexfv", 60, 0, 0 },
-	{ "glIndexi", 22, 0, 0 },
-	{ "glIndexiv", 64, 0, 0 },
-	{ "glIndexs", 388, 0, 0 },
-	{ "glIndexsv", 67, 0, 0 },
-	{ "glIndexub", 216, 0, 0 },
-	{ "glIndexubv", 119, 0, 0 },
-	{ "glIndexxOES", 22, 0, 0 },
-	{ "glIndexxvOES", 64, 0, 0 },
-	{ "glInitNames", 17, 0, 0 },
-	{ "glInsertComponentEXT", 29, 0, 0 },
-	{ "glInsertEventMarkerEXT", 211, 0, 0 },
-	{ "glInstrumentsBufferSGIX", 266, 0, 0 },
-	{ "glInterleavedArrays", 70, 0, 0 },
-	{ "glInterpolatePathsNV", 395, 0, 0 },
-	{ "glInvalidateBufferData", 9, 0, 0 },
-	{ "glInvalidateBufferSubData", 253, 0, 0 },
-	{ "glInvalidateFramebuffer", 40, 0, 0 },
-	{ "glInvalidateNamedFramebufferData", 40, 0, 0 },
-	{ "glInvalidateNamedFramebufferSubData", 396, 0, 0 },
-	{ "glInvalidateSubFramebuffer", 396, 0, 0 },
-	{ "glInvalidateTexImage", 4, 0, 0 },
-	{ "glInvalidateTexSubImage", 178, 0, 0 },
-	{ "glIsAsyncMarkerSGIX", 397, 0, 0 },
-	{ "glIsBuffer", 397, 0, 0 },
-	{ "glIsBufferARB", 397, 0, 0 },
-	{ "glIsBufferResidentNV", 397, 0, 0 },
-	{ "glIsCommandListNV", 397, 0, 0 },
-	{ "glIsEnabled", 397, 0, 0 },
-	{ "glIsEnabledIndexedEXT", 398, 0, 0 },
-	{ "glIsEnabledi", 398, 0, 0 },
-	{ "glIsFenceAPPLE", 397, 0, 0 },
-	{ "glIsFenceNV", 397, 0, 0 },
-	{ "glIsFramebuffer", 397, 0, 0 },
-	{ "glIsFramebufferEXT", 397, 0, 0 },
-	{ "glIsImageHandleResidentARB", 399, 0, 0 },
-	{ "glIsImageHandleResidentNV", 399, 0, 0 },
-	{ "glIsList", 397, 0, 0 },
-	{ "glIsMemoryObjectEXT", 397, 0, 0 },
-	{ "glIsNameAMD", 398, 0, 0 },
-	{ "glIsNamedBufferResidentNV", 397, 0, 0 },
-	{ "glIsNamedStringARB", 400, 0, 0 },
-	{ "glIsObjectBufferATI", 397, 0, 0 },
-	{ "glIsOcclusionQueryNV", 397, 0, 0 },
-	{ "glIsPathNV", 397, 0, 0 },
-	{ "glIsPointInFillPathNV", 401, 0, 0 },
-	{ "glIsPointInStrokePathNV", 402, 0, 0 },
-	{ "glIsProgram", 397, 0, 0 },
-	{ "glIsProgramARB", 397, 0, 0 },
-	{ "glIsProgramNV", 397, 0, 0 },
-	{ "glIsProgramPipeline", 397, 0, 0 },
-	{ "glIsQuery", 397, 0, 0 },
-	{ "glIsQueryARB", 397, 0, 0 },
-	{ "glIsRenderbuffer", 397, 0, 0 },
-	{ "glIsRenderbufferEXT", 397, 0, 0 },
-	{ "glIsSampler", 397, 0, 0 },
-	{ "glIsSemaphoreEXT", 397, 0, 0 },
-	{ "glIsShader", 397, 0, 0 },
-	{ "glIsStateNV", 397, 0, 0 },
-	{ "glIsSync", 403, 0, 0 },
-	{ "glIsTexture", 397, 0, 0 },
-	{ "glIsTextureEXT", 397, 0, 0 },
-	{ "glIsTextureHandleResidentARB", 399, 0, 0 },
-	{ "glIsTextureHandleResidentNV", 399, 0, 0 },
-	{ "glIsTransformFeedback", 397, 0, 0 },
-	{ "glIsTransformFeedbackNV", 397, 0, 0 },
-	{ "glIsVariantEnabledEXT", 398, 0, 0 },
-	{ "glIsVertexArray", 397, 0, 0 },
-	{ "glIsVertexArrayAPPLE", 397, 0, 0 },
-	{ "glIsVertexAttribEnabledAPPLE", 398, 0, 0 },
-	{ "glLGPUCopyImageSubDataNVX", 404, 0, 0 },
-	{ "glLGPUInterlockNVX", 17, 0, 0 },
-	{ "glLGPUNamedBufferSubDataNVX", 405, 0, 0 },
-	{ "glLabelObjectEXT", 406, 0, 0 },
-	{ "glLightEnviSGIX", 4, 0, 0 },
-	{ "glLightModelf", 0, 0, 0 },
-	{ "glLightModelfv", 109, 0, 0 },
-	{ "glLightModeli", 4, 0, 0 },
-	{ "glLightModeliv", 110, 0, 0 },
-	{ "glLightModelxOES", 4, 0, 0 },
-	{ "glLightModelxvOES", 110, 0, 0 },
-	{ "glLightf", 163, 0, 0 },
-	{ "glLightfv", 144, 0, 0 },
-	{ "glLighti", 86, 0, 0 },
-	{ "glLightiv", 145, 0, 0 },
-	{ "glLightxOES", 86, 0, 0 },
-	{ "glLightxvOES", 145, 0, 0 },
-	{ "glLineStipple", 407, 0, 0 },
-	{ "glLineWidth", 98, 0, 0 },
-	{ "glLineWidthxOES", 22, 0, 0 },
-	{ "glLinkProgram", 9, 0, 0 },
-	{ "glLinkProgramARB", 9, 0, 0 },
-	{ "glListBase", 9, 0, 0 },
-	{ "glListDrawCommandsStatesClientNV", 408, 0, 0 },
-	{ "glListParameterfSGIX", 163, 0, 0 },
-	{ "glListParameterfvSGIX", 144, 0, 0 },
-	{ "glListParameteriSGIX", 86, 0, 0 },
-	{ "glListParameterivSGIX", 145, 0, 0 },
-	{ "glLoadIdentity", 17, 0, 0 },
-	{ "glLoadIdentityDeformationMapSGIX", 9, 0, 0 },
-	{ "glLoadMatrixd", 56, 0, 0 },
-	{ "glLoadMatrixf", 60, 0, 0 },
-	{ "glLoadMatrixxOES", 64, 0, 0 },
-	{ "glLoadName", 9, 0, 0 },
-	{ "glLoadProgramNV", 409, 0, 0 },
-	{ "glLoadTransposeMatrixd", 56, 0, 0 },
-	{ "glLoadTransposeMatrixdARB", 56, 0, 0 },
-	{ "glLoadTransposeMatrixf", 60, 0, 0 },
-	{ "glLoadTransposeMatrixfARB", 60, 0, 0 },
-	{ "glLoadTransposeMatrixxOES", 64, 0, 0 },
-	{ "glLockArraysEXT", 220, 0, 0 },
-	{ "glLogicOp", 9, 0, 0 },
-	{ "glMakeBufferNonResidentNV", 9, 0, 0 },
-	{ "glMakeBufferResidentNV", 10, 0, 0 },
-	{ "glMakeImageHandleNonResidentARB", 410, 0, 0 },
-	{ "glMakeImageHandleNonResidentNV", 410, 0, 0 },
-	{ "glMakeImageHandleResidentARB", 411, 0, 0 },
-	{ "glMakeImageHandleResidentNV", 411, 0, 0 },
-	{ "glMakeNamedBufferNonResidentNV", 9, 0, 0 },
-	{ "glMakeNamedBufferResidentNV", 10, 0, 0 },
-	{ "glMakeTextureHandleNonResidentARB", 410, 0, 0 },
-	{ "glMakeTextureHandleNonResidentNV", 410, 0, 0 },
-	{ "glMakeTextureHandleResidentARB", 410, 0, 0 },
-	{ "glMakeTextureHandleResidentNV", 410, 0, 0 },
-	{ "glMap1d", 412, 0, 0 },
-	{ "glMap1f", 413, 0, 0 },
-	{ "glMap1xOES", 177, 0, 0 },
-	{ "glMap2d", 414, 0, 0 },
-	{ "glMap2f", 415, 0, 0 },
-	{ "glMap2xOES", 416, 0, 0 },
-	{ "glMapBuffer", 417, 0, 0 },
-	{ "glMapBufferARB", 417, 0, 0 },
-	{ "glMapBufferRange", 418, 0, 0 },
-	{ "glMapControlPointsNV", 419, 0, 0 },
-	{ "glMapGrid1d", 420, 0, 0 },
-	{ "glMapGrid1f", 421, 0, 0 },
-	{ "glMapGrid1xOES", 63, 0, 0 },
-	{ "glMapGrid2d", 422, 0, 0 },
-	{ "glMapGrid2f", 423, 0, 0 },
-	{ "glMapGrid2xOES", 424, 0, 0 },
-	{ "glMapNamedBuffer", 417, 0, 0 },
-	{ "glMapNamedBufferEXT", 417, 0, 0 },
-	{ "glMapNamedBufferRange", 418, 0, 0 },
-	{ "glMapNamedBufferRangeEXT", 418, 0, 0 },
-	{ "glMapObjectBufferATI", 425, 0, 0 },
-	{ "glMapParameterfvNV", 144, 0, 0 },
-	{ "glMapParameterivNV", 145, 0, 0 },
-	{ "glMapTexture2DINTEL", 426, 0, 0 },
-	{ "glMapVertexAttrib1dAPPLE", 427, 0, 0 },
-	{ "glMapVertexAttrib1fAPPLE", 428, 0, 0 },
-	{ "glMapVertexAttrib2dAPPLE", 429, 0, 0 },
-	{ "glMapVertexAttrib2fAPPLE", 430, 0, 0 },
-	{ "glMaterialf", 163, 0, 0 },
-	{ "glMaterialfv", 144, 0, 0 },
-	{ "glMateriali", 86, 0, 0 },
-	{ "glMaterialiv", 145, 0, 0 },
-	{ "glMaterialxOES", 86, 0, 0 },
-	{ "glMaterialxvOES", 145, 0, 0 },
-	{ "glMatrixFrustumEXT", 431, 0, 0 },
-	{ "glMatrixIndexPointerARB", 137, 0, 0 },
-	{ "glMatrixIndexubvARB", 432, 0, 0 },
-	{ "glMatrixIndexuivARB", 210, 0, 0 },
-	{ "glMatrixIndexusvARB", 433, 0, 0 },
-	{ "glMatrixLoad3x2fNV", 109, 0, 0 },
-	{ "glMatrixLoad3x3fNV", 109, 0, 0 },
-	{ "glMatrixLoadIdentityEXT", 9, 0, 0 },
-	{ "glMatrixLoadTranspose3x3fNV", 109, 0, 0 },
-	{ "glMatrixLoadTransposedEXT", 108, 0, 0 },
-	{ "glMatrixLoadTransposefEXT", 109, 0, 0 },
-	{ "glMatrixLoaddEXT", 108, 0, 0 },
-	{ "glMatrixLoadfEXT", 109, 0, 0 },
-	{ "glMatrixMode", 9, 0, 0 },
-	{ "glMatrixMult3x2fNV", 109, 0, 0 },
-	{ "glMatrixMult3x3fNV", 109, 0, 0 },
-	{ "glMatrixMultTranspose3x3fNV", 109, 0, 0 },
-	{ "glMatrixMultTransposedEXT", 108, 0, 0 },
-	{ "glMatrixMultTransposefEXT", 109, 0, 0 },
-	{ "glMatrixMultdEXT", 108, 0, 0 },
-	{ "glMatrixMultfEXT", 109, 0, 0 },
-	{ "glMatrixOrthoEXT", 431, 0, 0 },
-	{ "glMatrixPopEXT", 9, 0, 0 },
-	{ "glMatrixPushEXT", 9, 0, 0 },
-	{ "glMatrixRotatedEXT", 434, 0, 0 },
-	{ "glMatrixRotatefEXT", 435, 0, 0 },
-	{ "glMatrixScaledEXT", 436, 0, 0 },
-	{ "glMatrixScalefEXT", 437, 0, 0 },
-	{ "glMatrixTranslatedEXT", 436, 0, 0 },
-	{ "glMatrixTranslatefEXT", 437, 0, 0 },
-	{ "glMaxShaderCompilerThreadsARB", 9, 0, 0 },
-	{ "glMaxShaderCompilerThreadsKHR", 9, 0, 0 },
-	{ "glMemoryBarrier", 9, 0, 0 },
-	{ "glMemoryBarrierByRegion", 9, 0, 0 },
-	{ "glMemoryBarrierEXT", 9, 0, 0 },
-	{ "glMemoryObjectParameterivEXT", 145, 0, 0 },
-	{ "glMinSampleShading", 98, 0, 0 },
-	{ "glMinSampleShadingARB", 98, 0, 0 },
-	{ "glMinmax", 438, 0, 0 },
-	{ "glMinmaxEXT", 438, 0, 0 },
-	{ "glMultMatrixd", 56, 0, 0 },
-	{ "glMultMatrixf", 60, 0, 0 },
-	{ "glMultMatrixxOES", 64, 0, 0 },
-	{ "glMultTransposeMatrixd", 56, 0, 0 },
-	{ "glMultTransposeMatrixdARB", 56, 0, 0 },
-	{ "glMultTransposeMatrixf", 60, 0, 0 },
-	{ "glMultTransposeMatrixfARB", 60, 0, 0 },
-	{ "glMultTransposeMatrixxOES", 64, 0, 0 },
-	{ "glMultiDrawArrays", 439, 0, 0 },
-	{ "glMultiDrawArraysEXT", 439, 0, 0 },
-	{ "glMultiDrawArraysIndirect", 440, 0, 0 },
-	{ "glMultiDrawArraysIndirectAMD", 440, 0, 0 },
-	{ "glMultiDrawArraysIndirectBindlessCountNV", 441, 0, 0 },
-	{ "glMultiDrawArraysIndirectBindlessNV", 442, 0, 0 },
-	{ "glMultiDrawArraysIndirectCount", 443, 0, 0 },
-	{ "glMultiDrawArraysIndirectCountARB", 443, 0, 0 },
-	{ "glMultiDrawElementArrayAPPLE", 439, 0, 0 },
-	{ "glMultiDrawElements", 444, 0, 0 },
-	{ "glMultiDrawElementsBaseVertex", 447, 0, 0 },
-	{ "glMultiDrawElementsEXT", 444, 0, 0 },
-	{ "glMultiDrawElementsIndirect", 448, 0, 0 },
-	{ "glMultiDrawElementsIndirectAMD", 448, 0, 0 },
-	{ "glMultiDrawElementsIndirectBindlessCountNV", 449, 0, 0 },
-	{ "glMultiDrawElementsIndirectBindlessNV", 450, 0, 0 },
-	{ "glMultiDrawElementsIndirectCount", 451, 0, 0 },
-	{ "glMultiDrawElementsIndirectCountARB", 451, 0, 0 },
-	{ "glMultiDrawMeshTasksIndirectCountNV", 452, 0, 0 },
-	{ "glMultiDrawMeshTasksIndirectNV", 453, 0, 0 },
-	{ "glMultiDrawRangeElementArrayAPPLE", 454, 0, 0 },
-	{ "glMultiModeDrawArraysIBM", 455, 0, 0 },
-	{ "glMultiModeDrawElementsIBM", 456, 0, 0 },
-	{ "glMultiTexBufferEXT", 79, 0, 0 },
-	{ "glMultiTexCoord1bOES", 457, 0, 0 },
-	{ "glMultiTexCoord1bvOES", 458, 0, 0 },
-	{ "glMultiTexCoord1d", 459, 0, 0 },
-	{ "glMultiTexCoord1dARB", 459, 0, 0 },
-	{ "glMultiTexCoord1dv", 108, 0, 0 },
-	{ "glMultiTexCoord1dvARB", 108, 0, 0 },
-	{ "glMultiTexCoord1f", 0, 0, 0 },
-	{ "glMultiTexCoord1fARB", 0, 0, 0 },
-	{ "glMultiTexCoord1fv", 109, 0, 0 },
-	{ "glMultiTexCoord1fvARB", 109, 0, 0 },
-	{ "glMultiTexCoord1hNV", 460, 0, 0 },
-	{ "glMultiTexCoord1hvNV", 461, 0, 0 },
-	{ "glMultiTexCoord1i", 4, 0, 0 },
-	{ "glMultiTexCoord1iARB", 4, 0, 0 },
-	{ "glMultiTexCoord1iv", 110, 0, 0 },
-	{ "glMultiTexCoord1ivARB", 110, 0, 0 },
-	{ "glMultiTexCoord1s", 462, 0, 0 },
-	{ "glMultiTexCoord1sARB", 462, 0, 0 },
-	{ "glMultiTexCoord1sv", 463, 0, 0 },
-	{ "glMultiTexCoord1svARB", 463, 0, 0 },
-	{ "glMultiTexCoord1xOES", 4, 0, 0 },
-	{ "glMultiTexCoord1xvOES", 110, 0, 0 },
-	{ "glMultiTexCoord2bOES", 464, 0, 0 },
-	{ "glMultiTexCoord2bvOES", 458, 0, 0 },
-	{ "glMultiTexCoord2d", 218, 0, 0 },
-	{ "glMultiTexCoord2dARB", 218, 0, 0 },
-	{ "glMultiTexCoord2dv", 108, 0, 0 },
-	{ "glMultiTexCoord2dvARB", 108, 0, 0 },
-	{ "glMultiTexCoord2f", 465, 0, 0 },
-	{ "glMultiTexCoord2fARB", 465, 0, 0 },
-	{ "glMultiTexCoord2fv", 109, 0, 0 },
-	{ "glMultiTexCoord2fvARB", 109, 0, 0 },
-	{ "glMultiTexCoord2hNV", 466, 0, 0 },
-	{ "glMultiTexCoord2hvNV", 461, 0, 0 },
-	{ "glMultiTexCoord2i", 222, 0, 0 },
-	{ "glMultiTexCoord2iARB", 222, 0, 0 },
-	{ "glMultiTexCoord2iv", 110, 0, 0 },
-	{ "glMultiTexCoord2ivARB", 110, 0, 0 },
-	{ "glMultiTexCoord2s", 467, 0, 0 },
-	{ "glMultiTexCoord2sARB", 467, 0, 0 },
-	{ "glMultiTexCoord2sv", 463, 0, 0 },
-	{ "glMultiTexCoord2svARB", 463, 0, 0 },
-	{ "glMultiTexCoord2xOES", 222, 0, 0 },
-	{ "glMultiTexCoord2xvOES", 110, 0, 0 },
-	{ "glMultiTexCoord3bOES", 468, 0, 0 },
-	{ "glMultiTexCoord3bvOES", 458, 0, 0 },
-	{ "glMultiTexCoord3d", 436, 0, 0 },
-	{ "glMultiTexCoord3dARB", 436, 0, 0 },
-	{ "glMultiTexCoord3dv", 108, 0, 0 },
-	{ "glMultiTexCoord3dvARB", 108, 0, 0 },
-	{ "glMultiTexCoord3f", 437, 0, 0 },
-	{ "glMultiTexCoord3fARB", 437, 0, 0 },
-	{ "glMultiTexCoord3fv", 109, 0, 0 },
-	{ "glMultiTexCoord3fvARB", 109, 0, 0 },
-	{ "glMultiTexCoord3hNV", 469, 0, 0 },
-	{ "glMultiTexCoord3hvNV", 461, 0, 0 },
-	{ "glMultiTexCoord3i", 224, 0, 0 },
-	{ "glMultiTexCoord3iARB", 224, 0, 0 },
-	{ "glMultiTexCoord3iv", 110, 0, 0 },
-	{ "glMultiTexCoord3ivARB", 110, 0, 0 },
-	{ "glMultiTexCoord3s", 470, 0, 0 },
-	{ "glMultiTexCoord3sARB", 470, 0, 0 },
-	{ "glMultiTexCoord3sv", 463, 0, 0 },
-	{ "glMultiTexCoord3svARB", 463, 0, 0 },
-	{ "glMultiTexCoord3xOES", 224, 0, 0 },
-	{ "glMultiTexCoord3xvOES", 110, 0, 0 },
-	{ "glMultiTexCoord4bOES", 471, 0, 0 },
-	{ "glMultiTexCoord4bvOES", 458, 0, 0 },
-	{ "glMultiTexCoord4d", 434, 0, 0 },
-	{ "glMultiTexCoord4dARB", 434, 0, 0 },
-	{ "glMultiTexCoord4dv", 108, 0, 0 },
-	{ "glMultiTexCoord4dvARB", 108, 0, 0 },
-	{ "glMultiTexCoord4f", 435, 0, 0 },
-	{ "glMultiTexCoord4fARB", 435, 0, 0 },
-	{ "glMultiTexCoord4fv", 109, 0, 0 },
-	{ "glMultiTexCoord4fvARB", 109, 0, 0 },
-	{ "glMultiTexCoord4hNV", 472, 0, 0 },
-	{ "glMultiTexCoord4hvNV", 461, 0, 0 },
-	{ "glMultiTexCoord4i", 165, 0, 0 },
-	{ "glMultiTexCoord4iARB", 165, 0, 0 },
-	{ "glMultiTexCoord4iv", 110, 0, 0 },
-	{ "glMultiTexCoord4ivARB", 110, 0, 0 },
-	{ "glMultiTexCoord4s", 473, 0, 0 },
-	{ "glMultiTexCoord4sARB", 473, 0, 0 },
-	{ "glMultiTexCoord4sv", 463, 0, 0 },
-	{ "glMultiTexCoord4svARB", 463, 0, 0 },
-	{ "glMultiTexCoord4xOES", 165, 0, 0 },
-	{ "glMultiTexCoord4xvOES", 110, 0, 0 },
-	{ "glMultiTexCoordP1ui", 29, 0, 0 },
-	{ "glMultiTexCoordP1uiv", 212, 0, 0 },
-	{ "glMultiTexCoordP2ui", 29, 0, 0 },
-	{ "glMultiTexCoordP2uiv", 212, 0, 0 },
-	{ "glMultiTexCoordP3ui", 29, 0, 0 },
-	{ "glMultiTexCoordP3uiv", 212, 0, 0 },
-	{ "glMultiTexCoordP4ui", 29, 0, 0 },
-	{ "glMultiTexCoordP4uiv", 212, 0, 0 },
-	{ "glMultiTexCoordPointerEXT", 474, 0, 0 },
-	{ "glMultiTexEnvfEXT", 395, 0, 0 },
-	{ "glMultiTexEnvfvEXT", 257, 0, 0 },
-	{ "glMultiTexEnviEXT", 238, 0, 0 },
-	{ "glMultiTexEnvivEXT", 475, 0, 0 },
-	{ "glMultiTexGendEXT", 476, 0, 0 },
-	{ "glMultiTexGendvEXT", 477, 0, 0 },
-	{ "glMultiTexGenfEXT", 395, 0, 0 },
-	{ "glMultiTexGenfvEXT", 257, 0, 0 },
-	{ "glMultiTexGeniEXT", 238, 0, 0 },
-	{ "glMultiTexGenivEXT", 475, 0, 0 },
-	{ "glMultiTexImage1DEXT", 478, 0, 0 },
-	{ "glMultiTexImage2DEXT", 479, 0, 0 },
-	{ "glMultiTexImage3DEXT", 480, 0, 0 },
-	{ "glMultiTexParameterIivEXT", 475, 0, 0 },
-	{ "glMultiTexParameterIuivEXT", 481, 0, 0 },
-	{ "glMultiTexParameterfEXT", 395, 0, 0 },
-	{ "glMultiTexParameterfvEXT", 257, 0, 0 },
-	{ "glMultiTexParameteriEXT", 238, 0, 0 },
-	{ "glMultiTexParameterivEXT", 475, 0, 0 },
-	{ "glMultiTexRenderbufferEXT", 29, 0, 0 },
-	{ "glMultiTexSubImage1DEXT", 482, 0, 0 },
-	{ "glMultiTexSubImage2DEXT", 479, 0, 0 },
-	{ "glMultiTexSubImage3DEXT", 483, 0, 0 },
-	{ "glMulticastBarrierNV", 17, 0, 0 },
-	{ "glMulticastBlitFramebufferNV", 81, 0, 0 },
-	{ "glMulticastBufferSubDataNV", 405, 0, 0 },
-	{ "glMulticastCopyBufferSubDataNV", 484, 0, 0 },
-	{ "glMulticastCopyImageSubDataNV", 404, 0, 0 },
-	{ "glMulticastFramebufferSampleLocationsfvNV", 485, 0, 0 },
-	{ "glMulticastGetQueryObjecti64vNV", 362, 0, 0 },
-	{ "glMulticastGetQueryObjectivNV", 269, 0, 0 },
-	{ "glMulticastGetQueryObjectui64vNV", 486, 0, 0 },
-	{ "glMulticastGetQueryObjectuivNV", 321, 0, 0 },
-	{ "glMulticastScissorArrayvNVX", 101, 0, 0 },
-	{ "glMulticastViewportArrayvNVX", 100, 0, 0 },
-	{ "glMulticastViewportPositionWScaleNVX", 487, 0, 0 },
-	{ "glMulticastWaitSyncNV", 10, 0, 0 },
-	{ "glNamedBufferAttachMemoryNV", 83, 0, 0 },
-	{ "glNamedBufferData", 84, 0, 0 },
-	{ "glNamedBufferDataEXT", 84, 0, 0 },
-	{ "glNamedBufferPageCommitmentARB", 85, 0, 0 },
-	{ "glNamedBufferPageCommitmentEXT", 85, 0, 0 },
-	{ "glNamedBufferStorage", 84, 0, 0 },
-	{ "glNamedBufferStorageEXT", 84, 0, 0 },
-	{ "glNamedBufferStorageExternalEXT", 87, 0, 0 },
-	{ "glNamedBufferStorageMemEXT", 89, 0, 0 },
-	{ "glNamedBufferSubData", 90, 0, 0 },
-	{ "glNamedBufferSubDataEXT", 90, 0, 0 },
-	{ "glNamedCopyBufferSubDataEXT", 164, 0, 0 },
-	{ "glNamedFramebufferDrawBuffer", 10, 0, 0 },
-	{ "glNamedFramebufferDrawBuffers", 40, 0, 0 },
-	{ "glNamedFramebufferParameteri", 86, 0, 0 },
-	{ "glNamedFramebufferParameteriEXT", 86, 0, 0 },
-	{ "glNamedFramebufferReadBuffer", 10, 0, 0 },
-	{ "glNamedFramebufferRenderbuffer", 79, 0, 0 },
-	{ "glNamedFramebufferRenderbufferEXT", 79, 0, 0 },
-	{ "glNamedFramebufferSampleLocationsfvARB", 100, 0, 0 },
-	{ "glNamedFramebufferSampleLocationsfvNV", 100, 0, 0 },
-	{ "glNamedFramebufferSamplePositionsfvAMD", 257, 0, 0 },
-	{ "glNamedFramebufferTexture", 238, 0, 0 },
-	{ "glNamedFramebufferTexture1DEXT", 258, 0, 0 },
-	{ "glNamedFramebufferTexture2DEXT", 258, 0, 0 },
-	{ "glNamedFramebufferTexture3DEXT", 259, 0, 0 },
-	{ "glNamedFramebufferTextureEXT", 238, 0, 0 },
-	{ "glNamedFramebufferTextureFaceEXT", 260, 0, 0 },
-	{ "glNamedFramebufferTextureLayer", 237, 0, 0 },
-	{ "glNamedFramebufferTextureLayerEXT", 237, 0, 0 },
-	{ "glNamedProgramLocalParameter4dEXT", 488, 0, 0 },
-	{ "glNamedProgramLocalParameter4dvEXT", 477, 0, 0 },
-	{ "glNamedProgramLocalParameter4fEXT", 489, 0, 0 },
-	{ "glNamedProgramLocalParameter4fvEXT", 257, 0, 0 },
-	{ "glNamedProgramLocalParameterI4iEXT", 490, 0, 0 },
-	{ "glNamedProgramLocalParameterI4ivEXT", 475, 0, 0 },
-	{ "glNamedProgramLocalParameterI4uiEXT", 132, 0, 0 },
-	{ "glNamedProgramLocalParameterI4uivEXT", 481, 0, 0 },
-	{ "glNamedProgramLocalParameters4fvEXT", 485, 0, 0 },
-	{ "glNamedProgramLocalParametersI4ivEXT", 491, 0, 0 },
-	{ "glNamedProgramLocalParametersI4uivEXT", 492, 0, 0 },
-	{ "glNamedProgramStringEXT", 493, 0, 0 },
-	{ "glNamedRenderbufferStorage", 494, 0, 0 },
-	{ "glNamedRenderbufferStorageEXT", 494, 0, 0 },
-	{ "glNamedRenderbufferStorageMultisample", 495, 0, 0 },
-	{ "glNamedRenderbufferStorageMultisampleAdvancedAMD", 496, 0, 0 },
-	{ "glNamedRenderbufferStorageMultisampleCoverageEXT", 496, 0, 0 },
-	{ "glNamedRenderbufferStorageMultisampleEXT", 495, 0, 0 },
-	{ "glNamedStringARB", 497, 0, 0 },
-	{ "glNewList", 10, 0, 0 },
-	{ "glNewObjectBufferATI", 498, 0, 0 },
-	{ "glNormal3b", 49, 0, 0 },
-	{ "glNormal3bv", 51, 0, 0 },
-	{ "glNormal3d", 54, 0, 0 },
-	{ "glNormal3dv", 56, 0, 0 },
-	{ "glNormal3f", 59, 0, 0 },
-	{ "glNormal3fVertex3fSUN", 111, 0, 0 },
-	{ "glNormal3fVertex3fvSUN", 112, 0, 0 },
-	{ "glNormal3fv", 60, 0, 0 },
-	{ "glNormal3hNV", 113, 0, 0 },
-	{ "glNormal3hvNV", 115, 0, 0 },
-	{ "glNormal3i", 63, 0, 0 },
-	{ "glNormal3iv", 64, 0, 0 },
-	{ "glNormal3s", 65, 0, 0 },
-	{ "glNormal3sv", 67, 0, 0 },
-	{ "glNormal3xOES", 63, 0, 0 },
-	{ "glNormal3xvOES", 64, 0, 0 },
-	{ "glNormalFormatNV", 4, 0, 0 },
-	{ "glNormalP3ui", 10, 0, 0 },
-	{ "glNormalP3uiv", 136, 0, 0 },
-	{ "glNormalPointer", 70, 0, 0 },
-	{ "glNormalPointerEXT", 394, 0, 0 },
-	{ "glNormalPointerListIBM", 255, 0, 0 },
-	{ "glNormalPointervINTEL", 499, 0, 0 },
-	{ "glNormalStream3bATI", 468, 0, 0 },
-	{ "glNormalStream3bvATI", 458, 0, 0 },
-	{ "glNormalStream3dATI", 436, 0, 0 },
-	{ "glNormalStream3dvATI", 108, 0, 0 },
-	{ "glNormalStream3fATI", 437, 0, 0 },
-	{ "glNormalStream3fvATI", 109, 0, 0 },
-	{ "glNormalStream3iATI", 224, 0, 0 },
-	{ "glNormalStream3ivATI", 110, 0, 0 },
-	{ "glNormalStream3sATI", 470, 0, 0 },
-	{ "glNormalStream3svATI", 463, 0, 0 },
-	{ "glObjectLabel", 406, 0, 0 },
-	{ "glObjectPtrLabel", 500, 0, 0 },
-	{ "glObjectPurgeableAPPLE", 43, 0, 0 },
-	{ "glObjectUnpurgeableAPPLE", 43, 0, 0 },
-	{ "glOrtho", 262, 0, 0 },
-	{ "glOrthofOES", 111, 0, 0 },
-	{ "glOrthoxOES", 263, 0, 0 },
-	{ "glPNTrianglesfATI", 0, 0, 0 },
-	{ "glPNTrianglesiATI", 4, 0, 0 },
-	{ "glPassTexCoordATI", 29, 0, 0 },
-	{ "glPassThrough", 98, 0, 0 },
-	{ "glPassThroughxOES", 22, 0, 0 },
-	{ "glPatchParameterfv", 109, 0, 0 },
-	{ "glPatchParameteri", 4, 0, 0 },
-	{ "glPathColorGenNV", 257, 0, 0 },
-	{ "glPathCommandsNV", 501, 0, 0 },
-	{ "glPathCoordsNV", 230, 0, 0 },
-	{ "glPathCoverDepthFuncNV", 9, 0, 0 },
-	{ "glPathDashArrayNV", 95, 0, 0 },
-	{ "glPathFogGenNV", 9, 0, 0 },
-	{ "glPathGlyphIndexArrayNV", 502, 0, 0 },
-	{ "glPathGlyphIndexRangeNV", 503, 0, 0 },
-	{ "glPathGlyphRangeNV", 504, 0, 0 },
-	{ "glPathGlyphsNV", 505, 0, 0 },
-	{ "glPathMemoryGlyphIndexArrayNV", 506, 0, 0 },
-	{ "glPathParameterfNV", 163, 0, 0 },
-	{ "glPathParameterfvNV", 144, 0, 0 },
-	{ "glPathParameteriNV", 86, 0, 0 },
-	{ "glPathParameterivNV", 145, 0, 0 },
-	{ "glPathStencilDepthOffsetNV", 219, 0, 0 },
-	{ "glPathStencilFuncNV", 507, 0, 0 },
-	{ "glPathStringNV", 508, 0, 0 },
-	{ "glPathSubCommandsNV", 509, 0, 0 },
-	{ "glPathSubCoordsNV", 510, 0, 0 },
-	{ "glPathTexGenNV", 100, 0, 0 },
-	{ "glPauseTransformFeedback", 17, 0, 0 },
-	{ "glPauseTransformFeedbackNV", 17, 0, 0 },
-	{ "glPixelDataRangeNV", 70, 0, 0 },
-	{ "glPixelMapfv", 95, 0, 0 },
-	{ "glPixelMapuiv", 40, 0, 0 },
-	{ "glPixelMapusv", 511, 0, 0 },
-	{ "glPixelMapx", 96, 0, 0 },
-	{ "glPixelStoref", 0, 0, 0 },
-	{ "glPixelStorei", 4, 0, 0 },
-	{ "glPixelStorex", 4, 0, 0 },
-	{ "glPixelTexGenParameterfSGIS", 0, 0, 0 },
-	{ "glPixelTexGenParameterfvSGIS", 109, 0, 0 },
-	{ "glPixelTexGenParameteriSGIS", 4, 0, 0 },
-	{ "glPixelTexGenParameterivSGIS", 110, 0, 0 },
-	{ "glPixelTexGenSGIX", 9, 0, 0 },
-	{ "glPixelTransferf", 0, 0, 0 },
-	{ "glPixelTransferi", 4, 0, 0 },
-	{ "glPixelTransferxOES", 4, 0, 0 },
-	{ "glPixelTransformParameterfEXT", 163, 0, 0 },
-	{ "glPixelTransformParameterfvEXT", 144, 0, 0 },
-	{ "glPixelTransformParameteriEXT", 86, 0, 0 },
-	{ "glPixelTransformParameterivEXT", 145, 0, 0 },
-	{ "glPixelZoom", 219, 0, 0 },
-	{ "glPixelZoomxOES", 220, 0, 0 },
-	{ "glPointAlongPathNV", 512, 0, 0 },
-	{ "glPointParameterf", 0, 0, 0 },
-	{ "glPointParameterfARB", 0, 0, 0 },
-	{ "glPointParameterfEXT", 0, 0, 0 },
-	{ "glPointParameterfSGIS", 0, 0, 0 },
-	{ "glPointParameterfv", 109, 0, 0 },
-	{ "glPointParameterfvARB", 109, 0, 0 },
-	{ "glPointParameterfvEXT", 109, 0, 0 },
-	{ "glPointParameterfvSGIS", 109, 0, 0 },
-	{ "glPointParameteri", 4, 0, 0 },
-	{ "glPointParameteriNV", 4, 0, 0 },
-	{ "glPointParameteriv", 110, 0, 0 },
-	{ "glPointParameterivNV", 110, 0, 0 },
-	{ "glPointParameterxvOES", 110, 0, 0 },
-	{ "glPointSize", 98, 0, 0 },
-	{ "glPointSizexOES", 22, 0, 0 },
-	{ "glPollAsyncSGIX", 252, 0, 0 },
-	{ "glPollInstrumentsSGIX", 513, 0, 0 },
-	{ "glPolygonMode", 10, 0, 0 },
-	{ "glPolygonOffset", 219, 0, 0 },
-	{ "glPolygonOffsetClamp", 59, 0, 0 },
-	{ "glPolygonOffsetClampEXT", 59, 0, 0 },
-	{ "glPolygonOffsetEXT", 219, 0, 0 },
-	{ "glPolygonOffsetxOES", 220, 0, 0 },
-	{ "glPolygonStipple", 119, 0, 0 },
-	{ "glPopAttrib", 17, 0, 0 },
-	{ "glPopClientAttrib", 17, 0, 0 },
-	{ "glPopDebugGroup", 17, 0, 0 },
-	{ "glPopGroupMarkerEXT", 17, 0, 0 },
-	{ "glPopMatrix", 17, 0, 0 },
-	{ "glPopName", 17, 0, 0 },
-	{ "glPresentFrameDualFillNV", 514, 0, 0 },
-	{ "glPresentFrameKeyedNV", 515, 0, 0 },
-	{ "glPrimitiveBoundingBoxARB", 516, 0, 0 },
-	{ "glPrimitiveRestartIndex", 9, 0, 0 },
-	{ "glPrimitiveRestartIndexNV", 9, 0, 0 },
-	{ "glPrimitiveRestartNV", 17, 0, 0 },
-	{ "glPrioritizeTextures", 517, 0, 0 },
-	{ "glPrioritizeTexturesEXT", 517, 0, 0 },
-	{ "glPrioritizeTexturesxOES", 518, 0, 0 },
-	{ "glProgramBinary", 519, 0, 0 },
-	{ "glProgramBufferParametersIivNV", 491, 0, 0 },
-	{ "glProgramBufferParametersIuivNV", 492, 0, 0 },
-	{ "glProgramBufferParametersfvNV", 485, 0, 0 },
-	{ "glProgramEnvParameter4dARB", 520, 0, 0 },
-	{ "glProgramEnvParameter4dvARB", 521, 0, 0 },
-	{ "glProgramEnvParameter4fARB", 522, 0, 0 },
-	{ "glProgramEnvParameter4fvARB", 144, 0, 0 },
-	{ "glProgramEnvParameterI4iNV", 167, 0, 0 },
-	{ "glProgramEnvParameterI4ivNV", 145, 0, 0 },
-	{ "glProgramEnvParameterI4uiNV", 14, 0, 0 },
-	{ "glProgramEnvParameterI4uivNV", 212, 0, 0 },
-	{ "glProgramEnvParameters4fvEXT", 100, 0, 0 },
-	{ "glProgramEnvParametersI4ivNV", 101, 0, 0 },
-	{ "glProgramEnvParametersI4uivNV", 33, 0, 0 },
-	{ "glProgramLocalParameter4dARB", 520, 0, 0 },
-	{ "glProgramLocalParameter4dvARB", 521, 0, 0 },
-	{ "glProgramLocalParameter4fARB", 522, 0, 0 },
-	{ "glProgramLocalParameter4fvARB", 144, 0, 0 },
-	{ "glProgramLocalParameterI4iNV", 167, 0, 0 },
-	{ "glProgramLocalParameterI4ivNV", 145, 0, 0 },
-	{ "glProgramLocalParameterI4uiNV", 14, 0, 0 },
-	{ "glProgramLocalParameterI4uivNV", 212, 0, 0 },
-	{ "glProgramLocalParameters4fvEXT", 100, 0, 0 },
-	{ "glProgramLocalParametersI4ivNV", 101, 0, 0 },
-	{ "glProgramLocalParametersI4uivNV", 33, 0, 0 },
-	{ "glProgramNamedParameter4dNV", 523, 0, 0 },
-	{ "glProgramNamedParameter4dvNV", 524, 0, 0 },
-	{ "glProgramNamedParameter4fNV", 525, 0, 0 },
-	{ "glProgramNamedParameter4fvNV", 526, 0, 0 },
-	{ "glProgramParameter4dNV", 520, 0, 0 },
-	{ "glProgramParameter4dvNV", 521, 0, 0 },
-	{ "glProgramParameter4fNV", 522, 0, 0 },
-	{ "glProgramParameter4fvNV", 144, 0, 0 },
-	{ "glProgramParameteri", 86, 0, 0 },
-	{ "glProgramParameteriARB", 86, 0, 0 },
-	{ "glProgramParameteriEXT", 86, 0, 0 },
-	{ "glProgramParameters4dvNV", 527, 0, 0 },
-	{ "glProgramParameters4fvNV", 100, 0, 0 },
-	{ "glProgramPathFragmentInputGenNV", 528, 0, 0 },
-	{ "glProgramStringARB", 508, 0, 0 },
-	{ "glProgramSubroutineParametersuivNV", 40, 0, 0 },
-	{ "glProgramUniform1d", 529, 0, 0 },
-	{ "glProgramUniform1dEXT", 529, 0, 0 },
-	{ "glProgramUniform1dv", 530, 0, 0 },
-	{ "glProgramUniform1dvEXT", 530, 0, 0 },
-	{ "glProgramUniform1f", 531, 0, 0 },
-	{ "glProgramUniform1fEXT", 531, 0, 0 },
-	{ "glProgramUniform1fv", 532, 0, 0 },
-	{ "glProgramUniform1fvEXT", 532, 0, 0 },
-	{ "glProgramUniform1i", 222, 0, 0 },
-	{ "glProgramUniform1i64ARB", 533, 0, 0 },
-	{ "glProgramUniform1i64NV", 533, 0, 0 },
-	{ "glProgramUniform1i64vARB", 534, 0, 0 },
-	{ "glProgramUniform1i64vNV", 534, 0, 0 },
-	{ "glProgramUniform1iEXT", 222, 0, 0 },
-	{ "glProgramUniform1iv", 537, 0, 0 },
-	{ "glProgramUniform1ivEXT", 537, 0, 0 },
-	{ "glProgramUniform1ui", 507, 0, 0 },
-	{ "glProgramUniform1ui64ARB", 538, 0, 0 },
-	{ "glProgramUniform1ui64NV", 538, 0, 0 },
-	{ "glProgramUniform1ui64vARB", 539, 0, 0 },
-	{ "glProgramUniform1ui64vNV", 539, 0, 0 },
-	{ "glProgramUniform1uiEXT", 507, 0, 0 },
-	{ "glProgramUniform1uiv", 540, 0, 0 },
-	{ "glProgramUniform1uivEXT", 540, 0, 0 },
-	{ "glProgramUniform2d", 541, 0, 0 },
-	{ "glProgramUniform2dEXT", 541, 0, 0 },
-	{ "glProgramUniform2dv", 530, 0, 0 },
-	{ "glProgramUniform2dvEXT", 530, 0, 0 },
-	{ "glProgramUniform2f", 542, 0, 0 },
-	{ "glProgramUniform2fEXT", 542, 0, 0 },
-	{ "glProgramUniform2fv", 532, 0, 0 },
-	{ "glProgramUniform2fvEXT", 532, 0, 0 },
-	{ "glProgramUniform2i", 224, 0, 0 },
-	{ "glProgramUniform2i64ARB", 543, 0, 0 },
-	{ "glProgramUniform2i64NV", 543, 0, 0 },
-	{ "glProgramUniform2i64vARB", 534, 0, 0 },
-	{ "glProgramUniform2i64vNV", 534, 0, 0 },
-	{ "glProgramUniform2iEXT", 224, 0, 0 },
-	{ "glProgramUniform2iv", 537, 0, 0 },
-	{ "glProgramUniform2ivEXT", 537, 0, 0 },
-	{ "glProgramUniform2ui", 544, 0, 0 },
-	{ "glProgramUniform2ui64ARB", 545, 0, 0 },
-	{ "glProgramUniform2ui64NV", 545, 0, 0 },
-	{ "glProgramUniform2ui64vARB", 539, 0, 0 },
-	{ "glProgramUniform2ui64vNV", 539, 0, 0 },
-	{ "glProgramUniform2uiEXT", 544, 0, 0 },
-	{ "glProgramUniform2uiv", 540, 0, 0 },
-	{ "glProgramUniform2uivEXT", 540, 0, 0 },
-	{ "glProgramUniform3d", 546, 0, 0 },
-	{ "glProgramUniform3dEXT", 546, 0, 0 },
-	{ "glProgramUniform3dv", 530, 0, 0 },
-	{ "glProgramUniform3dvEXT", 530, 0, 0 },
-	{ "glProgramUniform3f", 547, 0, 0 },
-	{ "glProgramUniform3fEXT", 547, 0, 0 },
-	{ "glProgramUniform3fv", 532, 0, 0 },
-	{ "glProgramUniform3fvEXT", 532, 0, 0 },
-	{ "glProgramUniform3i", 165, 0, 0 },
-	{ "glProgramUniform3i64ARB", 548, 0, 0 },
-	{ "glProgramUniform3i64NV", 548, 0, 0 },
-	{ "glProgramUniform3i64vARB", 534, 0, 0 },
-	{ "glProgramUniform3i64vNV", 534, 0, 0 },
-	{ "glProgramUniform3iEXT", 165, 0, 0 },
-	{ "glProgramUniform3iv", 537, 0, 0 },
-	{ "glProgramUniform3ivEXT", 537, 0, 0 },
-	{ "glProgramUniform3ui", 549, 0, 0 },
-	{ "glProgramUniform3ui64ARB", 550, 0, 0 },
-	{ "glProgramUniform3ui64NV", 550, 0, 0 },
-	{ "glProgramUniform3ui64vARB", 539, 0, 0 },
-	{ "glProgramUniform3ui64vNV", 539, 0, 0 },
-	{ "glProgramUniform3uiEXT", 549, 0, 0 },
-	{ "glProgramUniform3uiv", 540, 0, 0 },
-	{ "glProgramUniform3uivEXT", 540, 0, 0 },
-	{ "glProgramUniform4d", 551, 0, 0 },
-	{ "glProgramUniform4dEXT", 551, 0, 0 },
-	{ "glProgramUniform4dv", 530, 0, 0 },
-	{ "glProgramUniform4dvEXT", 530, 0, 0 },
-	{ "glProgramUniform4f", 552, 0, 0 },
-	{ "glProgramUniform4fEXT", 552, 0, 0 },
-	{ "glProgramUniform4fv", 532, 0, 0 },
-	{ "glProgramUniform4fvEXT", 532, 0, 0 },
-	{ "glProgramUniform4i", 177, 0, 0 },
-	{ "glProgramUniform4i64ARB", 553, 0, 0 },
-	{ "glProgramUniform4i64NV", 553, 0, 0 },
-	{ "glProgramUniform4i64vARB", 534, 0, 0 },
-	{ "glProgramUniform4i64vNV", 534, 0, 0 },
-	{ "glProgramUniform4iEXT", 177, 0, 0 },
-	{ "glProgramUniform4iv", 537, 0, 0 },
-	{ "glProgramUniform4ivEXT", 537, 0, 0 },
-	{ "glProgramUniform4ui", 554, 0, 0 },
-	{ "glProgramUniform4ui64ARB", 555, 0, 0 },
-	{ "glProgramUniform4ui64NV", 555, 0, 0 },
-	{ "glProgramUniform4ui64vARB", 539, 0, 0 },
-	{ "glProgramUniform4ui64vNV", 539, 0, 0 },
-	{ "glProgramUniform4uiEXT", 554, 0, 0 },
-	{ "glProgramUniform4uiv", 540, 0, 0 },
-	{ "glProgramUniform4uivEXT", 540, 0, 0 },
-	{ "glProgramUniformHandleui64ARB", 538, 0, 0 },
-	{ "glProgramUniformHandleui64NV", 538, 0, 0 },
-	{ "glProgramUniformHandleui64vARB", 539, 0, 0 },
-	{ "glProgramUniformHandleui64vNV", 539, 0, 0 },
-	{ "glProgramUniformMatrix2dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix2dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix2fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix2fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix2x3dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix2x3dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix2x3fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix2x3fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix2x4dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix2x4dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix2x4fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix2x4fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix3dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix3dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix3fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix3fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix3x2dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix3x2dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix3x2fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix3x2fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix3x4dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix3x4dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix3x4fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix3x4fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix4dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix4dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix4fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix4fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix4x2dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix4x2dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix4x2fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix4x2fvEXT", 557, 0, 0 },
-	{ "glProgramUniformMatrix4x3dv", 556, 0, 0 },
-	{ "glProgramUniformMatrix4x3dvEXT", 556, 0, 0 },
-	{ "glProgramUniformMatrix4x3fv", 557, 0, 0 },
-	{ "glProgramUniformMatrix4x3fvEXT", 557, 0, 0 },
-	{ "glProgramUniformui64NV", 538, 0, 0 },
-	{ "glProgramUniformui64vNV", 539, 0, 0 },
-	{ "glProgramVertexLimitNV", 4, 0, 0 },
-	{ "glProvokingVertex", 9, 0, 0 },
-	{ "glProvokingVertexEXT", 9, 0, 0 },
-	{ "glPushAttrib", 9, 0, 0 },
-	{ "glPushClientAttrib", 9, 0, 0 },
-	{ "glPushClientAttribDefaultEXT", 9, 0, 0 },
-	{ "glPushDebugGroup", 406, 0, 0 },
-	{ "glPushGroupMarkerEXT", 211, 0, 0 },
-	{ "glPushMatrix", 17, 0, 0 },
-	{ "glPushName", 9, 0, 0 },
-	{ "glQueryCounter", 10, 0, 0 },
-	{ "glQueryMatrixxOES", 558, 0, 0 },
-	{ "glQueryObjectParameteruiAMD", 79, 0, 0 },
-	{ "glQueryResourceNV", 559, 0, 0 },
-	{ "glQueryResourceTagNV", 211, 0, 0 },
-	{ "glRasterPos2d", 215, 0, 0 },
-	{ "glRasterPos2dv", 56, 0, 0 },
-	{ "glRasterPos2f", 219, 0, 0 },
-	{ "glRasterPos2fv", 60, 0, 0 },
-	{ "glRasterPos2i", 220, 0, 0 },
-	{ "glRasterPos2iv", 64, 0, 0 },
-	{ "glRasterPos2s", 560, 0, 0 },
-	{ "glRasterPos2sv", 67, 0, 0 },
-	{ "glRasterPos2xOES", 220, 0, 0 },
-	{ "glRasterPos2xvOES", 64, 0, 0 },
-	{ "glRasterPos3d", 54, 0, 0 },
-	{ "glRasterPos3dv", 56, 0, 0 },
-	{ "glRasterPos3f", 59, 0, 0 },
-	{ "glRasterPos3fv", 60, 0, 0 },
-	{ "glRasterPos3i", 63, 0, 0 },
-	{ "glRasterPos3iv", 64, 0, 0 },
-	{ "glRasterPos3s", 65, 0, 0 },
-	{ "glRasterPos3sv", 67, 0, 0 },
-	{ "glRasterPos3xOES", 63, 0, 0 },
-	{ "glRasterPos3xvOES", 64, 0, 0 },
-	{ "glRasterPos4d", 122, 0, 0 },
-	{ "glRasterPos4dv", 56, 0, 0 },
-	{ "glRasterPos4f", 77, 0, 0 },
-	{ "glRasterPos4fv", 60, 0, 0 },
-	{ "glRasterPos4i", 78, 0, 0 },
-	{ "glRasterPos4iv", 64, 0, 0 },
-	{ "glRasterPos4s", 126, 0, 0 },
-	{ "glRasterPos4sv", 67, 0, 0 },
-	{ "glRasterPos4xOES", 78, 0, 0 },
-	{ "glRasterPos4xvOES", 64, 0, 0 },
-	{ "glRasterSamplesEXT", 561, 0, 0 },
-	{ "glReadBuffer", 9, 0, 0 },
-	{ "glReadInstrumentsSGIX", 22, 0, 0 },
-	{ "glReadPixels", 562, 0, 0 },
-	{ "glReadnPixels", 563, 0, 0 },
-	{ "glReadnPixelsARB", 563, 0, 0 },
-	{ "glRectd", 122, 0, 0 },
-	{ "glRectdv", 564, 0, 0 },
-	{ "glRectf", 77, 0, 0 },
-	{ "glRectfv", 112, 0, 0 },
-	{ "glRecti", 78, 0, 0 },
-	{ "glRectiv", 565, 0, 0 },
-	{ "glRects", 126, 0, 0 },
-	{ "glRectsv", 566, 0, 0 },
-	{ "glRectxOES", 78, 0, 0 },
-	{ "glRectxvOES", 565, 0, 0 },
-	{ "glReferencePlaneSGIX", 56, 0, 0 },
-	{ "glReleaseKeyedMutexWin32EXT", 567, 0, 0 },
-	{ "glReleaseShaderCompiler", 17, 0, 0 },
-	{ "glRenderGpuMaskNV", 9, 0, 0 },
-	{ "glRenderMode", 568, 0, 0 },
-	{ "glRenderbufferStorage", 494, 0, 0 },
-	{ "glRenderbufferStorageEXT", 494, 0, 0 },
-	{ "glRenderbufferStorageMultisample", 495, 0, 0 },
-	{ "glRenderbufferStorageMultisampleAdvancedAMD", 496, 0, 0 },
-	{ "glRenderbufferStorageMultisampleCoverageNV", 496, 0, 0 },
-	{ "glRenderbufferStorageMultisampleEXT", 495, 0, 0 },
-	{ "glReplacementCodePointerSUN", 569, 0, 0 },
-	{ "glReplacementCodeubSUN", 216, 0, 0 },
-	{ "glReplacementCodeubvSUN", 119, 0, 0 },
-	{ "glReplacementCodeuiColor3fVertex3fSUN", 570, 0, 0 },
-	{ "glReplacementCodeuiColor3fVertex3fvSUN", 571, 0, 0 },
-	{ "glReplacementCodeuiColor4fNormal3fVertex3fSUN", 572, 0, 0 },
-	{ "glReplacementCodeuiColor4fNormal3fVertex3fvSUN", 573, 0, 0 },
-	{ "glReplacementCodeuiColor4ubVertex3fSUN", 574, 0, 0 },
-	{ "glReplacementCodeuiColor4ubVertex3fvSUN", 575, 0, 0 },
-	{ "glReplacementCodeuiNormal3fVertex3fSUN", 570, 0, 0 },
-	{ "glReplacementCodeuiNormal3fVertex3fvSUN", 571, 0, 0 },
-	{ "glReplacementCodeuiSUN", 9, 0, 0 },
-	{ "glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN", 576, 0, 0 },
-	{ "glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN", 577, 0, 0 },
-	{ "glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN", 578, 0, 0 },
-	{ "glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN", 573, 0, 0 },
-	{ "glReplacementCodeuiTexCoord2fVertex3fSUN", 579, 0, 0 },
-	{ "glReplacementCodeuiTexCoord2fVertex3fvSUN", 571, 0, 0 },
-	{ "glReplacementCodeuiVertex3fSUN", 437, 0, 0 },
-	{ "glReplacementCodeuiVertex3fvSUN", 580, 0, 0 },
-	{ "glReplacementCodeuivSUN", 120, 0, 0 },
-	{ "glReplacementCodeusSUN", 256, 0, 0 },
-	{ "glReplacementCodeusvSUN", 115, 0, 0 },
-	{ "glRequestResidentProgramsNV", 210, 0, 0 },
-	{ "glResetHistogram", 9, 0, 0 },
-	{ "glResetHistogramEXT", 9, 0, 0 },
-	{ "glResetMemoryObjectParameterNV", 10, 0, 0 },
-	{ "glResetMinmax", 9, 0, 0 },
-	{ "glResetMinmaxEXT", 9, 0, 0 },
-	{ "glResizeBuffersMESA", 17, 0, 0 },
-	{ "glResolveDepthValuesNV", 17, 0, 0 },
-	{ "glResumeTransformFeedback", 17, 0, 0 },
-	{ "glResumeTransformFeedbackNV", 17, 0, 0 },
-	{ "glRotated", 122, 0, 0 },
-	{ "glRotatef", 77, 0, 0 },
-	{ "glRotatexOES", 78, 0, 0 },
-	{ "glSampleCoverage", 581, 0, 0 },
-	{ "glSampleCoverageARB", 581, 0, 0 },
-	{ "glSampleMapATI", 29, 0, 0 },
-	{ "glSampleMaskEXT", 581, 0, 0 },
-	{ "glSampleMaskIndexedNV", 10, 0, 0 },
-	{ "glSampleMaskSGIS", 581, 0, 0 },
-	{ "glSampleMaski", 10, 0, 0 },
-	{ "glSamplePatternEXT", 9, 0, 0 },
-	{ "glSamplePatternSGIS", 9, 0, 0 },
-	{ "glSamplerParameterIiv", 145, 0, 0 },
-	{ "glSamplerParameterIuiv", 212, 0, 0 },
-	{ "glSamplerParameterf", 163, 0, 0 },
-	{ "glSamplerParameterfv", 144, 0, 0 },
-	{ "glSamplerParameteri", 86, 0, 0 },
-	{ "glSamplerParameteriv", 145, 0, 0 },
-	{ "glScaled", 54, 0, 0 },
-	{ "glScalef", 59, 0, 0 },
-	{ "glScalexOES", 63, 0, 0 },
-	{ "glScissor", 78, 0, 0 },
-	{ "glScissorArrayv", 96, 0, 0 },
-	{ "glScissorExclusiveArrayvNV", 96, 0, 0 },
-	{ "glScissorExclusiveNV", 78, 0, 0 },
-	{ "glScissorIndexed", 165, 0, 0 },
-	{ "glScissorIndexedv", 110, 0, 0 },
-	{ "glSecondaryColor3b", 49, 0, 0 },
-	{ "glSecondaryColor3bEXT", 49, 0, 0 },
-	{ "glSecondaryColor3bv", 51, 0, 0 },
-	{ "glSecondaryColor3bvEXT", 51, 0, 0 },
-	{ "glSecondaryColor3d", 54, 0, 0 },
-	{ "glSecondaryColor3dEXT", 54, 0, 0 },
-	{ "glSecondaryColor3dv", 56, 0, 0 },
-	{ "glSecondaryColor3dvEXT", 56, 0, 0 },
-	{ "glSecondaryColor3f", 59, 0, 0 },
-	{ "glSecondaryColor3fEXT", 59, 0, 0 },
-	{ "glSecondaryColor3fv", 60, 0, 0 },
-	{ "glSecondaryColor3fvEXT", 60, 0, 0 },
-	{ "glSecondaryColor3hNV", 113, 0, 0 },
-	{ "glSecondaryColor3hvNV", 115, 0, 0 },
-	{ "glSecondaryColor3i", 63, 0, 0 },
-	{ "glSecondaryColor3iEXT", 63, 0, 0 },
-	{ "glSecondaryColor3iv", 64, 0, 0 },
-	{ "glSecondaryColor3ivEXT", 64, 0, 0 },
-	{ "glSecondaryColor3s", 65, 0, 0 },
-	{ "glSecondaryColor3sEXT", 65, 0, 0 },
-	{ "glSecondaryColor3sv", 67, 0, 0 },
-	{ "glSecondaryColor3svEXT", 67, 0, 0 },
-	{ "glSecondaryColor3ub", 118, 0, 0 },
-	{ "glSecondaryColor3ubEXT", 118, 0, 0 },
-	{ "glSecondaryColor3ubv", 119, 0, 0 },
-	{ "glSecondaryColor3ubvEXT", 119, 0, 0 },
-	{ "glSecondaryColor3ui", 29, 0, 0 },
-	{ "glSecondaryColor3uiEXT", 29, 0, 0 },
-	{ "glSecondaryColor3uiv", 120, 0, 0 },
-	{ "glSecondaryColor3uivEXT", 120, 0, 0 },
-	{ "glSecondaryColor3us", 113, 0, 0 },
-	{ "glSecondaryColor3usEXT", 113, 0, 0 },
-	{ "glSecondaryColor3usv", 115, 0, 0 },
-	{ "glSecondaryColor3usvEXT", 115, 0, 0 },
-	{ "glSecondaryColorFormatNV", 131, 0, 0 },
-	{ "glSecondaryColorP3ui", 10, 0, 0 },
-	{ "glSecondaryColorP3uiv", 136, 0, 0 },
-	{ "glSecondaryColorPointer", 137, 0, 0 },
-	{ "glSecondaryColorPointerEXT", 137, 0, 0 },
-	{ "glSecondaryColorPointerListIBM", 139, 0, 0 },
-	{ "glSelectBuffer", 182, 0, 0 },
-	{ "glSelectPerfMonitorCountersAMD", 582, 0, 0 },
-	{ "glSemaphoreParameterui64vEXT", 583, 0, 0 },
-	{ "glSeparableFilter2D", 584, 0, 0 },
-	{ "glSeparableFilter2DEXT", 584, 0, 0 },
-	{ "glSetFenceAPPLE", 9, 0, 0 },
-	{ "glSetFenceNV", 10, 0, 0 },
-	{ "glSetFragmentShaderConstantATI", 109, 0, 0 },
-	{ "glSetInvariantEXT", 232, 0, 0 },
-	{ "glSetLocalConstantEXT", 232, 0, 0 },
-	{ "glSetMultisamplefvAMD", 144, 0, 0 },
-	{ "glShadeModel", 9, 0, 0 },
-	{ "glShaderBinary", 585, 0, 0 },
-	{ "glShaderOp1EXT", 29, 0, 0 },
-	{ "glShaderOp2EXT", 79, 0, 0 },
-	{ "glShaderOp3EXT", 48, 0, 0 },
-	{ "glShaderSource", 147, 0, 0 },
-	{ "glShaderSourceARB", 586, 0, 0 },
-	{ "glShaderStorageBlockBinding", 29, 0, 0 },
-	{ "glShadingRateImageBarrierNV", 216, 0, 0 },
-	{ "glShadingRateImagePaletteNV", 33, 0, 0 },
-	{ "glShadingRateSampleOrderCustomNV", 145, 0, 0 },
-	{ "glShadingRateSampleOrderNV", 9, 0, 0 },
-	{ "glSharpenTexFuncSGIS", 95, 0, 0 },
-	{ "glSignalSemaphoreEXT", 588, 0, 0 },
-	{ "glSignalSemaphoreui64NVX", 589, 0, 0 },
-	{ "glSignalVkFenceNV", 410, 0, 0 },
-	{ "glSignalVkSemaphoreNV", 410, 0, 0 },
-	{ "glSpecializeShader", 590, 0, 0 },
-	{ "glSpecializeShaderARB", 590, 0, 0 },
-	{ "glSpriteParameterfSGIX", 0, 0, 0 },
-	{ "glSpriteParameterfvSGIX", 109, 0, 0 },
-	{ "glSpriteParameteriSGIX", 4, 0, 0 },
-	{ "glSpriteParameterivSGIX", 110, 0, 0 },
-	{ "glStartInstrumentsSGIX", 17, 0, 0 },
-	{ "glStateCaptureNV", 10, 0, 0 },
-	{ "glStencilClearTagEXT", 591, 0, 0 },
-	{ "glStencilFillPathInstancedNV", 592, 0, 0 },
-	{ "glStencilFillPathNV", 29, 0, 0 },
-	{ "glStencilFunc", 507, 0, 0 },
-	{ "glStencilFuncSeparate", 593, 0, 0 },
-	{ "glStencilFuncSeparateATI", 593, 0, 0 },
-	{ "glStencilMask", 9, 0, 0 },
-	{ "glStencilMaskSeparate", 10, 0, 0 },
-	{ "glStencilOp", 29, 0, 0 },
-	{ "glStencilOpSeparate", 79, 0, 0 },
-	{ "glStencilOpSeparateATI", 79, 0, 0 },
-	{ "glStencilOpValueAMD", 10, 0, 0 },
-	{ "glStencilStrokePathInstancedNV", 594, 0, 0 },
-	{ "glStencilStrokePathNV", 507, 0, 0 },
-	{ "glStencilThenCoverFillPathInstancedNV", 595, 0, 0 },
-	{ "glStencilThenCoverFillPathNV", 79, 0, 0 },
-	{ "glStencilThenCoverStrokePathInstancedNV", 596, 0, 0 },
-	{ "glStencilThenCoverStrokePathNV", 544, 0, 0 },
-	{ "glStopInstrumentsSGIX", 22, 0, 0 },
-	{ "glStringMarkerGREMEDY", 245, 0, 0 },
-	{ "glSubpixelPrecisionBiasNV", 10, 0, 0 },
-	{ "glSwizzleEXT", 14, 0, 0 },
-	{ "glSyncTextureINTEL", 9, 0, 0 },
-	{ "glTagSampleBufferSGIX", 17, 0, 0 },
-	{ "glTangent3bEXT", 49, 0, 0 },
-	{ "glTangent3bvEXT", 51, 0, 0 },
-	{ "glTangent3dEXT", 54, 0, 0 },
-	{ "glTangent3dvEXT", 56, 0, 0 },
-	{ "glTangent3fEXT", 59, 0, 0 },
-	{ "glTangent3fvEXT", 60, 0, 0 },
-	{ "glTangent3iEXT", 63, 0, 0 },
-	{ "glTangent3ivEXT", 64, 0, 0 },
-	{ "glTangent3sEXT", 65, 0, 0 },
-	{ "glTangent3svEXT", 67, 0, 0 },
-	{ "glTangentPointerEXT", 70, 0, 0 },
-	{ "glTbufferMask3DFX", 9, 0, 0 },
-	{ "glTessellationFactorAMD", 98, 0, 0 },
-	{ "glTessellationModeAMD", 9, 0, 0 },
-	{ "glTestFenceAPPLE", 397, 0, 0 },
-	{ "glTestFenceNV", 397, 0, 0 },
-	{ "glTestObjectAPPLE", 398, 0, 0 },
-	{ "glTexAttachMemoryNV", 83, 0, 0 },
-	{ "glTexBuffer", 29, 0, 0 },
-	{ "glTexBufferARB", 29, 0, 0 },
-	{ "glTexBufferEXT", 29, 0, 0 },
-	{ "glTexBufferRange", 32, 0, 0 },
-	{ "glTexBumpParameterfvATI", 109, 0, 0 },
-	{ "glTexBumpParameterivATI", 110, 0, 0 },
-	{ "glTexCoord1bOES", 387, 0, 0 },
-	{ "glTexCoord1bvOES", 51, 0, 0 },
-	{ "glTexCoord1d", 97, 0, 0 },
-	{ "glTexCoord1dv", 56, 0, 0 },
-	{ "glTexCoord1f", 98, 0, 0 },
-	{ "glTexCoord1fv", 60, 0, 0 },
-	{ "glTexCoord1hNV", 256, 0, 0 },
-	{ "glTexCoord1hvNV", 115, 0, 0 },
-	{ "glTexCoord1i", 22, 0, 0 },
-	{ "glTexCoord1iv", 64, 0, 0 },
-	{ "glTexCoord1s", 388, 0, 0 },
-	{ "glTexCoord1sv", 67, 0, 0 },
-	{ "glTexCoord1xOES", 22, 0, 0 },
-	{ "glTexCoord1xvOES", 64, 0, 0 },
-	{ "glTexCoord2bOES", 597, 0, 0 },
-	{ "glTexCoord2bvOES", 51, 0, 0 },
-	{ "glTexCoord2d", 215, 0, 0 },
-	{ "glTexCoord2dv", 56, 0, 0 },
-	{ "glTexCoord2f", 219, 0, 0 },
-	{ "glTexCoord2fColor3fVertex3fSUN", 516, 0, 0 },
-	{ "glTexCoord2fColor3fVertex3fvSUN", 124, 0, 0 },
-	{ "glTexCoord2fColor4fNormal3fVertex3fSUN", 598, 0, 0 },
-	{ "glTexCoord2fColor4fNormal3fVertex3fvSUN", 599, 0, 0 },
-	{ "glTexCoord2fColor4ubVertex3fSUN", 600, 0, 0 },
-	{ "glTexCoord2fColor4ubVertex3fvSUN", 601, 0, 0 },
-	{ "glTexCoord2fNormal3fVertex3fSUN", 516, 0, 0 },
-	{ "glTexCoord2fNormal3fVertex3fvSUN", 124, 0, 0 },
-	{ "glTexCoord2fVertex3fSUN", 602, 0, 0 },
-	{ "glTexCoord2fVertex3fvSUN", 112, 0, 0 },
-	{ "glTexCoord2fv", 60, 0, 0 },
-	{ "glTexCoord2hNV", 603, 0, 0 },
-	{ "glTexCoord2hvNV", 115, 0, 0 },
-	{ "glTexCoord2i", 220, 0, 0 },
-	{ "glTexCoord2iv", 64, 0, 0 },
-	{ "glTexCoord2s", 560, 0, 0 },
-	{ "glTexCoord2sv", 67, 0, 0 },
-	{ "glTexCoord2xOES", 220, 0, 0 },
-	{ "glTexCoord2xvOES", 64, 0, 0 },
-	{ "glTexCoord3bOES", 49, 0, 0 },
-	{ "glTexCoord3bvOES", 51, 0, 0 },
-	{ "glTexCoord3d", 54, 0, 0 },
-	{ "glTexCoord3dv", 56, 0, 0 },
-	{ "glTexCoord3f", 59, 0, 0 },
-	{ "glTexCoord3fv", 60, 0, 0 },
-	{ "glTexCoord3hNV", 113, 0, 0 },
-	{ "glTexCoord3hvNV", 115, 0, 0 },
-	{ "glTexCoord3i", 63, 0, 0 },
-	{ "glTexCoord3iv", 64, 0, 0 },
-	{ "glTexCoord3s", 65, 0, 0 },
-	{ "glTexCoord3sv", 67, 0, 0 },
-	{ "glTexCoord3xOES", 63, 0, 0 },
-	{ "glTexCoord3xvOES", 64, 0, 0 },
-	{ "glTexCoord4bOES", 121, 0, 0 },
-	{ "glTexCoord4bvOES", 51, 0, 0 },
-	{ "glTexCoord4d", 122, 0, 0 },
-	{ "glTexCoord4dv", 56, 0, 0 },
-	{ "glTexCoord4f", 77, 0, 0 },
-	{ "glTexCoord4fColor4fNormal3fVertex4fSUN", 604, 0, 0 },
-	{ "glTexCoord4fColor4fNormal3fVertex4fvSUN", 599, 0, 0 },
-	{ "glTexCoord4fVertex4fSUN", 516, 0, 0 },
-	{ "glTexCoord4fVertex4fvSUN", 112, 0, 0 },
-	{ "glTexCoord4fv", 60, 0, 0 },
-	{ "glTexCoord4hNV", 125, 0, 0 },
-	{ "glTexCoord4hvNV", 115, 0, 0 },
-	{ "glTexCoord4i", 78, 0, 0 },
-	{ "glTexCoord4iv", 64, 0, 0 },
-	{ "glTexCoord4s", 126, 0, 0 },
-	{ "glTexCoord4sv", 67, 0, 0 },
-	{ "glTexCoord4xOES", 78, 0, 0 },
-	{ "glTexCoord4xvOES", 64, 0, 0 },
-	{ "glTexCoordFormatNV", 131, 0, 0 },
-	{ "glTexCoordP1ui", 10, 0, 0 },
-	{ "glTexCoordP1uiv", 136, 0, 0 },
-	{ "glTexCoordP2ui", 10, 0, 0 },
-	{ "glTexCoordP2uiv", 136, 0, 0 },
-	{ "glTexCoordP3ui", 10, 0, 0 },
-	{ "glTexCoordP3uiv", 136, 0, 0 },
-	{ "glTexCoordP4ui", 10, 0, 0 },
-	{ "glTexCoordP4uiv", 136, 0, 0 },
-	{ "glTexCoordPointer", 137, 0, 0 },
-	{ "glTexCoordPointerEXT", 138, 0, 0 },
-	{ "glTexCoordPointerListIBM", 139, 0, 0 },
-	{ "glTexCoordPointervINTEL", 141, 0, 0 },
-	{ "glTexEnvf", 163, 0, 0 },
-	{ "glTexEnvfv", 144, 0, 0 },
-	{ "glTexEnvi", 86, 0, 0 },
-	{ "glTexEnviv", 145, 0, 0 },
-	{ "glTexEnvxOES", 86, 0, 0 },
-	{ "glTexEnvxvOES", 145, 0, 0 },
-	{ "glTexFilterFuncSGIS", 100, 0, 0 },
-	{ "glTexGend", 605, 0, 0 },
-	{ "glTexGendv", 521, 0, 0 },
-	{ "glTexGenf", 163, 0, 0 },
-	{ "glTexGenfv", 144, 0, 0 },
-	{ "glTexGeni", 86, 0, 0 },
-	{ "glTexGeniv", 145, 0, 0 },
-	{ "glTexGenxOES", 86, 0, 0 },
-	{ "glTexGenxvOES", 145, 0, 0 },
-	{ "glTexImage1D", 606, 0, 0 },
-	{ "glTexImage2D", 607, 0, 0 },
-	{ "glTexImage2DMultisample", 608, 0, 0 },
-	{ "glTexImage2DMultisampleCoverageNV", 609, 0, 0 },
-	{ "glTexImage3D", 610, 0, 0 },
-	{ "glTexImage3DEXT", 611, 0, 0 },
-	{ "glTexImage3DMultisample", 612, 0, 0 },
-	{ "glTexImage3DMultisampleCoverageNV", 613, 0, 0 },
-	{ "glTexImage4DSGIS", 614, 0, 0 },
-	{ "glTexPageCommitmentARB", 615, 0, 0 },
-	{ "glTexParameterIiv", 145, 0, 0 },
-	{ "glTexParameterIivEXT", 145, 0, 0 },
-	{ "glTexParameterIuiv", 212, 0, 0 },
-	{ "glTexParameterIuivEXT", 212, 0, 0 },
-	{ "glTexParameterf", 163, 0, 0 },
-	{ "glTexParameterfv", 144, 0, 0 },
-	{ "glTexParameteri", 86, 0, 0 },
-	{ "glTexParameteriv", 145, 0, 0 },
-	{ "glTexParameterxOES", 86, 0, 0 },
-	{ "glTexParameterxvOES", 145, 0, 0 },
-	{ "glTexRenderbufferNV", 10, 0, 0 },
-	{ "glTexStorage1D", 616, 0, 0 },
-	{ "glTexStorage1DEXT", 616, 0, 0 },
-	{ "glTexStorage2D", 495, 0, 0 },
-	{ "glTexStorage2DEXT", 495, 0, 0 },
-	{ "glTexStorage2DMultisample", 608, 0, 0 },
-	{ "glTexStorage3D", 617, 0, 0 },
-	{ "glTexStorage3DEXT", 617, 0, 0 },
-	{ "glTexStorage3DMultisample", 612, 0, 0 },
-	{ "glTexStorageMem1DEXT", 618, 0, 0 },
-	{ "glTexStorageMem2DEXT", 619, 0, 0 },
-	{ "glTexStorageMem2DMultisampleEXT", 620, 0, 0 },
-	{ "glTexStorageMem3DEXT", 621, 0, 0 },
-	{ "glTexStorageMem3DMultisampleEXT", 622, 0, 0 },
-	{ "glTexStorageSparseAMD", 623, 0, 0 },
-	{ "glTexSubImage1D", 624, 0, 0 },
-	{ "glTexSubImage1DEXT", 624, 0, 0 },
-	{ "glTexSubImage2D", 607, 0, 0 },
-	{ "glTexSubImage2DEXT", 607, 0, 0 },
-	{ "glTexSubImage3D", 103, 0, 0 },
-	{ "glTexSubImage3DEXT", 103, 0, 0 },
-	{ "glTexSubImage4DSGIS", 625, 0, 0 },
-	{ "glTextureAttachMemoryNV", 83, 0, 0 },
-	{ "glTextureBarrier", 17, 0, 0 },
-	{ "glTextureBarrierNV", 17, 0, 0 },
-	{ "glTextureBuffer", 29, 0, 0 },
-	{ "glTextureBufferEXT", 79, 0, 0 },
-	{ "glTextureBufferRange", 32, 0, 0 },
-	{ "glTextureBufferRangeEXT", 626, 0, 0 },
-	{ "glTextureColorMaskSGIS", 127, 0, 0 },
-	{ "glTextureImage1DEXT", 478, 0, 0 },
-	{ "glTextureImage2DEXT", 479, 0, 0 },
-	{ "glTextureImage2DMultisampleCoverageNV", 627, 0, 0 },
-	{ "glTextureImage2DMultisampleNV", 628, 0, 0 },
-	{ "glTextureImage3DEXT", 480, 0, 0 },
-	{ "glTextureImage3DMultisampleCoverageNV", 629, 0, 0 },
-	{ "glTextureImage3DMultisampleNV", 627, 0, 0 },
-	{ "glTextureLightEXT", 9, 0, 0 },
-	{ "glTextureMaterialEXT", 10, 0, 0 },
-	{ "glTextureNormalEXT", 9, 0, 0 },
-	{ "glTexturePageCommitmentEXT", 615, 0, 0 },
-	{ "glTextureParameterIiv", 145, 0, 0 },
-	{ "glTextureParameterIivEXT", 475, 0, 0 },
-	{ "glTextureParameterIuiv", 212, 0, 0 },
-	{ "glTextureParameterIuivEXT", 481, 0, 0 },
-	{ "glTextureParameterf", 163, 0, 0 },
-	{ "glTextureParameterfEXT", 395, 0, 0 },
-	{ "glTextureParameterfv", 144, 0, 0 },
-	{ "glTextureParameterfvEXT", 257, 0, 0 },
-	{ "glTextureParameteri", 86, 0, 0 },
-	{ "glTextureParameteriEXT", 238, 0, 0 },
-	{ "glTextureParameteriv", 145, 0, 0 },
-	{ "glTextureParameterivEXT", 475, 0, 0 },
-	{ "glTextureRangeAPPLE", 70, 0, 0 },
-	{ "glTextureRenderbufferEXT", 29, 0, 0 },
-	{ "glTextureStorage1D", 616, 0, 0 },
-	{ "glTextureStorage1DEXT", 630, 0, 0 },
-	{ "glTextureStorage2D", 495, 0, 0 },
-	{ "glTextureStorage2DEXT", 631, 0, 0 },
-	{ "glTextureStorage2DMultisample", 608, 0, 0 },
-	{ "glTextureStorage2DMultisampleEXT", 632, 0, 0 },
-	{ "glTextureStorage3D", 617, 0, 0 },
-	{ "glTextureStorage3DEXT", 633, 0, 0 },
-	{ "glTextureStorage3DMultisample", 612, 0, 0 },
-	{ "glTextureStorage3DMultisampleEXT", 634, 0, 0 },
-	{ "glTextureStorageMem1DEXT", 618, 0, 0 },
-	{ "glTextureStorageMem2DEXT", 619, 0, 0 },
-	{ "glTextureStorageMem2DMultisampleEXT", 620, 0, 0 },
-	{ "glTextureStorageMem3DEXT", 621, 0, 0 },
-	{ "glTextureStorageMem3DMultisampleEXT", 622, 0, 0 },
-	{ "glTextureStorageSparseAMD", 635, 0, 0 },
-	{ "glTextureSubImage1D", 624, 0, 0 },
-	{ "glTextureSubImage1DEXT", 482, 0, 0 },
-	{ "glTextureSubImage2D", 607, 0, 0 },
-	{ "glTextureSubImage2DEXT", 479, 0, 0 },
-	{ "glTextureSubImage3D", 103, 0, 0 },
-	{ "glTextureSubImage3DEXT", 483, 0, 0 },
-	{ "glTextureView", 636, 0, 0 },
-	{ "glTrackMatrixNV", 79, 0, 0 },
-	{ "glTransformFeedbackAttribsNV", 637, 0, 0 },
-	{ "glTransformFeedbackBufferBase", 29, 0, 0 },
-	{ "glTransformFeedbackBufferRange", 32, 0, 0 },
-	{ "glTransformFeedbackStreamAttribsNV", 638, 0, 0 },
-	{ "glTransformFeedbackVaryings", 639, 0, 0 },
-	{ "glTransformFeedbackVaryingsEXT", 639, 0, 0 },
-	{ "glTransformFeedbackVaryingsNV", 640, 0, 0 },
-	{ "glTransformPathNV", 257, 0, 0 },
-	{ "glTranslated", 54, 0, 0 },
-	{ "glTranslatef", 59, 0, 0 },
-	{ "glTranslatexOES", 63, 0, 0 },
-	{ "glUniform1d", 641, 0, 0 },
-	{ "glUniform1dv", 642, 0, 0 },
-	{ "glUniform1f", 643, 0, 0 },
-	{ "glUniform1fARB", 643, 0, 0 },
-	{ "glUniform1fv", 644, 0, 0 },
-	{ "glUniform1fvARB", 644, 0, 0 },
-	{ "glUniform1i", 220, 0, 0 },
-	{ "glUniform1i64ARB", 645, 0, 0 },
-	{ "glUniform1i64NV", 645, 0, 0 },
-	{ "glUniform1i64vARB", 646, 0, 0 },
-	{ "glUniform1i64vNV", 646, 0, 0 },
-	{ "glUniform1iARB", 220, 0, 0 },
-	{ "glUniform1iv", 647, 0, 0 },
-	{ "glUniform1ivARB", 647, 0, 0 },
-	{ "glUniform1ui", 591, 0, 0 },
-	{ "glUniform1ui64ARB", 648, 0, 0 },
-	{ "glUniform1ui64NV", 648, 0, 0 },
-	{ "glUniform1ui64vARB", 649, 0, 0 },
-	{ "glUniform1ui64vNV", 649, 0, 0 },
-	{ "glUniform1uiEXT", 591, 0, 0 },
-	{ "glUniform1uiv", 650, 0, 0 },
-	{ "glUniform1uivEXT", 650, 0, 0 },
-	{ "glUniform2d", 420, 0, 0 },
-	{ "glUniform2dv", 642, 0, 0 },
-	{ "glUniform2f", 421, 0, 0 },
-	{ "glUniform2fARB", 421, 0, 0 },
-	{ "glUniform2fv", 644, 0, 0 },
-	{ "glUniform2fvARB", 644, 0, 0 },
-	{ "glUniform2i", 63, 0, 0 },
-	{ "glUniform2i64ARB", 651, 0, 0 },
-	{ "glUniform2i64NV", 651, 0, 0 },
-	{ "glUniform2i64vARB", 646, 0, 0 },
-	{ "glUniform2i64vNV", 646, 0, 0 },
-	{ "glUniform2iARB", 63, 0, 0 },
-	{ "glUniform2iv", 647, 0, 0 },
-	{ "glUniform2ivARB", 647, 0, 0 },
-	{ "glUniform2ui", 652, 0, 0 },
-	{ "glUniform2ui64ARB", 653, 0, 0 },
-	{ "glUniform2ui64NV", 653, 0, 0 },
-	{ "glUniform2ui64vARB", 649, 0, 0 },
-	{ "glUniform2ui64vNV", 649, 0, 0 },
-	{ "glUniform2uiEXT", 652, 0, 0 },
-	{ "glUniform2uiv", 650, 0, 0 },
-	{ "glUniform2uivEXT", 650, 0, 0 },
-	{ "glUniform3d", 654, 0, 0 },
-	{ "glUniform3dv", 642, 0, 0 },
-	{ "glUniform3f", 655, 0, 0 },
-	{ "glUniform3fARB", 655, 0, 0 },
-	{ "glUniform3fv", 644, 0, 0 },
-	{ "glUniform3fvARB", 644, 0, 0 },
-	{ "glUniform3i", 78, 0, 0 },
-	{ "glUniform3i64ARB", 656, 0, 0 },
-	{ "glUniform3i64NV", 656, 0, 0 },
-	{ "glUniform3i64vARB", 646, 0, 0 },
-	{ "glUniform3i64vNV", 646, 0, 0 },
-	{ "glUniform3iARB", 78, 0, 0 },
-	{ "glUniform3iv", 647, 0, 0 },
-	{ "glUniform3ivARB", 647, 0, 0 },
-	{ "glUniform3ui", 657, 0, 0 },
-	{ "glUniform3ui64ARB", 658, 0, 0 },
-	{ "glUniform3ui64NV", 658, 0, 0 },
-	{ "glUniform3ui64vARB", 649, 0, 0 },
-	{ "glUniform3ui64vNV", 649, 0, 0 },
-	{ "glUniform3uiEXT", 657, 0, 0 },
-	{ "glUniform3uiv", 650, 0, 0 },
-	{ "glUniform3uivEXT", 650, 0, 0 },
-	{ "glUniform4d", 659, 0, 0 },
-	{ "glUniform4dv", 642, 0, 0 },
-	{ "glUniform4f", 660, 0, 0 },
-	{ "glUniform4fARB", 660, 0, 0 },
-	{ "glUniform4fv", 644, 0, 0 },
-	{ "glUniform4fvARB", 644, 0, 0 },
-	{ "glUniform4i", 424, 0, 0 },
-	{ "glUniform4i64ARB", 661, 0, 0 },
-	{ "glUniform4i64NV", 661, 0, 0 },
-	{ "glUniform4i64vARB", 646, 0, 0 },
-	{ "glUniform4i64vNV", 646, 0, 0 },
-	{ "glUniform4iARB", 424, 0, 0 },
-	{ "glUniform4iv", 647, 0, 0 },
-	{ "glUniform4ivARB", 647, 0, 0 },
-	{ "glUniform4ui", 662, 0, 0 },
-	{ "glUniform4ui64ARB", 663, 0, 0 },
-	{ "glUniform4ui64NV", 663, 0, 0 },
-	{ "glUniform4ui64vARB", 649, 0, 0 },
-	{ "glUniform4ui64vNV", 649, 0, 0 },
-	{ "glUniform4uiEXT", 662, 0, 0 },
-	{ "glUniform4uiv", 650, 0, 0 },
-	{ "glUniform4uivEXT", 650, 0, 0 },
-	{ "glUniformBlockBinding", 29, 0, 0 },
-	{ "glUniformBufferEXT", 507, 0, 0 },
-	{ "glUniformHandleui64ARB", 648, 0, 0 },
-	{ "glUniformHandleui64NV", 648, 0, 0 },
-	{ "glUniformHandleui64vARB", 649, 0, 0 },
-	{ "glUniformHandleui64vNV", 649, 0, 0 },
-	{ "glUniformMatrix2dv", 664, 0, 0 },
-	{ "glUniformMatrix2fv", 665, 0, 0 },
-	{ "glUniformMatrix2fvARB", 665, 0, 0 },
-	{ "glUniformMatrix2x3dv", 664, 0, 0 },
-	{ "glUniformMatrix2x3fv", 665, 0, 0 },
-	{ "glUniformMatrix2x4dv", 664, 0, 0 },
-	{ "glUniformMatrix2x4fv", 665, 0, 0 },
-	{ "glUniformMatrix3dv", 664, 0, 0 },
-	{ "glUniformMatrix3fv", 665, 0, 0 },
-	{ "glUniformMatrix3fvARB", 665, 0, 0 },
-	{ "glUniformMatrix3x2dv", 664, 0, 0 },
-	{ "glUniformMatrix3x2fv", 665, 0, 0 },
-	{ "glUniformMatrix3x4dv", 664, 0, 0 },
-	{ "glUniformMatrix3x4fv", 665, 0, 0 },
-	{ "glUniformMatrix4dv", 664, 0, 0 },
-	{ "glUniformMatrix4fv", 665, 0, 0 },
-	{ "glUniformMatrix4fvARB", 665, 0, 0 },
-	{ "glUniformMatrix4x2dv", 664, 0, 0 },
-	{ "glUniformMatrix4x2fv", 665, 0, 0 },
-	{ "glUniformMatrix4x3dv", 664, 0, 0 },
-	{ "glUniformMatrix4x3fv", 665, 0, 0 },
-	{ "glUniformSubroutinesuiv", 40, 0, 0 },
-	{ "glUniformui64NV", 648, 0, 0 },
-	{ "glUniformui64vNV", 649, 0, 0 },
-	{ "glUnlockArraysEXT", 17, 0, 0 },
-	{ "glUnmapBuffer", 397, 0, 0 },
-	{ "glUnmapBufferARB", 397, 0, 0 },
-	{ "glUnmapNamedBuffer", 397, 0, 0 },
-	{ "glUnmapNamedBufferEXT", 397, 0, 0 },
-	{ "glUnmapObjectBufferATI", 9, 0, 0 },
-	{ "glUnmapTexture2DINTEL", 4, 0, 0 },
-	{ "glUpdateObjectBufferATI", 666, 0, 0 },
-	{ "glUploadGpuMaskNVX", 9, 0, 0 },
-	{ "glUseProgram", 9, 0, 0 },
-	{ "glUseProgramObjectARB", 9, 0, 0 },
-	{ "glUseProgramStages", 29, 0, 0 },
-	{ "glUseShaderProgramEXT", 10, 0, 0 },
-	{ "glVDPAUFiniNV", 17, 0, 0 },
-	{ "glVDPAUGetSurfaceivNV", 667, 0, 0 },
-	{ "glVDPAUInitNV", 668, 0, 0 },
-	{ "glVDPAUIsSurfaceNV", 669, 0, 0 },
-	{ "glVDPAUMapSurfacesNV", 670, 0, 0 },
-	{ "glVDPAURegisterOutputSurfaceNV", 671, 0, 0 },
-	{ "glVDPAURegisterVideoSurfaceNV", 671, 0, 0 },
-	{ "glVDPAURegisterVideoSurfaceWithPictureStructureNV", 672, 0, 0 },
-	{ "glVDPAUSurfaceAccessNV", 673, 0, 0 },
-	{ "glVDPAUUnmapSurfacesNV", 670, 0, 0 },
-	{ "glVDPAUUnregisterSurfaceNV", 221, 0, 0 },
-	{ "glValidateProgram", 9, 0, 0 },
-	{ "glValidateProgramARB", 9, 0, 0 },
-	{ "glValidateProgramPipeline", 9, 0, 0 },
-	{ "glVariantArrayObjectATI", 674, 0, 0 },
-	{ "glVariantPointerEXT", 675, 0, 0 },
-	{ "glVariantbvEXT", 458, 0, 0 },
-	{ "glVariantdvEXT", 108, 0, 0 },
-	{ "glVariantfvEXT", 109, 0, 0 },
-	{ "glVariantivEXT", 110, 0, 0 },
-	{ "glVariantsvEXT", 463, 0, 0 },
-	{ "glVariantubvEXT", 676, 0, 0 },
-	{ "glVariantuivEXT", 136, 0, 0 },
-	{ "glVariantusvEXT", 461, 0, 0 },
-	{ "glVertex2bOES", 597, 0, 0 },
-	{ "glVertex2bvOES", 51, 0, 0 },
-	{ "glVertex2d", 215, 0, 0 },
-	{ "glVertex2dv", 56, 0, 0 },
-	{ "glVertex2f", 219, 0, 0 },
-	{ "glVertex2fv", 60, 0, 0 },
-	{ "glVertex2hNV", 603, 0, 0 },
-	{ "glVertex2hvNV", 115, 0, 0 },
-	{ "glVertex2i", 220, 0, 0 },
-	{ "glVertex2iv", 64, 0, 0 },
-	{ "glVertex2s", 560, 0, 0 },
-	{ "glVertex2sv", 67, 0, 0 },
-	{ "glVertex2xOES", 22, 0, 0 },
-	{ "glVertex2xvOES", 64, 0, 0 },
-	{ "glVertex3bOES", 49, 0, 0 },
-	{ "glVertex3bvOES", 51, 0, 0 },
-	{ "glVertex3d", 54, 0, 0 },
-	{ "glVertex3dv", 56, 0, 0 },
-	{ "glVertex3f", 59, 0, 0 },
-	{ "glVertex3fv", 60, 0, 0 },
-	{ "glVertex3hNV", 113, 0, 0 },
-	{ "glVertex3hvNV", 115, 0, 0 },
-	{ "glVertex3i", 63, 0, 0 },
-	{ "glVertex3iv", 64, 0, 0 },
-	{ "glVertex3s", 65, 0, 0 },
-	{ "glVertex3sv", 67, 0, 0 },
-	{ "glVertex3xOES", 220, 0, 0 },
-	{ "glVertex3xvOES", 64, 0, 0 },
-	{ "glVertex4bOES", 121, 0, 0 },
-	{ "glVertex4bvOES", 51, 0, 0 },
-	{ "glVertex4d", 122, 0, 0 },
-	{ "glVertex4dv", 56, 0, 0 },
-	{ "glVertex4f", 77, 0, 0 },
-	{ "glVertex4fv", 60, 0, 0 },
-	{ "glVertex4hNV", 125, 0, 0 },
-	{ "glVertex4hvNV", 115, 0, 0 },
-	{ "glVertex4i", 78, 0, 0 },
-	{ "glVertex4iv", 64, 0, 0 },
-	{ "glVertex4s", 126, 0, 0 },
-	{ "glVertex4sv", 67, 0, 0 },
-	{ "glVertex4xOES", 63, 0, 0 },
-	{ "glVertex4xvOES", 64, 0, 0 },
-	{ "glVertexArrayAttribBinding", 29, 0, 0 },
-	{ "glVertexArrayAttribFormat", 677, 0, 0 },
-	{ "glVertexArrayAttribIFormat", 674, 0, 0 },
-	{ "glVertexArrayAttribLFormat", 674, 0, 0 },
-	{ "glVertexArrayBindVertexBufferEXT", 678, 0, 0 },
-	{ "glVertexArrayBindingDivisor", 29, 0, 0 },
-	{ "glVertexArrayColorOffsetEXT", 679, 0, 0 },
-	{ "glVertexArrayEdgeFlagOffsetEXT", 680, 0, 0 },
-	{ "glVertexArrayElementBuffer", 10, 0, 0 },
-	{ "glVertexArrayFogCoordOffsetEXT", 681, 0, 0 },
-	{ "glVertexArrayIndexOffsetEXT", 681, 0, 0 },
-	{ "glVertexArrayMultiTexCoordOffsetEXT", 682, 0, 0 },
-	{ "glVertexArrayNormalOffsetEXT", 681, 0, 0 },
-	{ "glVertexArrayParameteriAPPLE", 4, 0, 0 },
-	{ "glVertexArrayRangeAPPLE", 254, 0, 0 },
-	{ "glVertexArrayRangeNV", 245, 0, 0 },
-	{ "glVertexArraySecondaryColorOffsetEXT", 679, 0, 0 },
-	{ "glVertexArrayTexCoordOffsetEXT", 679, 0, 0 },
-	{ "glVertexArrayVertexAttribBindingEXT", 29, 0, 0 },
-	{ "glVertexArrayVertexAttribDivisorEXT", 29, 0, 0 },
-	{ "glVertexArrayVertexAttribFormatEXT", 677, 0, 0 },
-	{ "glVertexArrayVertexAttribIFormatEXT", 674, 0, 0 },
-	{ "glVertexArrayVertexAttribIOffsetEXT", 682, 0, 0 },
-	{ "glVertexArrayVertexAttribLFormatEXT", 674, 0, 0 },
-	{ "glVertexArrayVertexAttribLOffsetEXT", 682, 0, 0 },
-	{ "glVertexArrayVertexAttribOffsetEXT", 683, 0, 0 },
-	{ "glVertexArrayVertexBindingDivisorEXT", 29, 0, 0 },
-	{ "glVertexArrayVertexBuffer", 678, 0, 0 },
-	{ "glVertexArrayVertexBuffers", 684, 0, 0 },
-	{ "glVertexArrayVertexOffsetEXT", 679, 0, 0 },
-	{ "glVertexAttrib1d", 459, 0, 0 },
-	{ "glVertexAttrib1dARB", 459, 0, 0 },
-	{ "glVertexAttrib1dNV", 459, 0, 0 },
-	{ "glVertexAttrib1dv", 108, 0, 0 },
-	{ "glVertexAttrib1dvARB", 108, 0, 0 },
-	{ "glVertexAttrib1dvNV", 108, 0, 0 },
-	{ "glVertexAttrib1f", 0, 0, 0 },
-	{ "glVertexAttrib1fARB", 0, 0, 0 },
-	{ "glVertexAttrib1fNV", 0, 0, 0 },
-	{ "glVertexAttrib1fv", 109, 0, 0 },
-	{ "glVertexAttrib1fvARB", 109, 0, 0 },
-	{ "glVertexAttrib1fvNV", 109, 0, 0 },
-	{ "glVertexAttrib1hNV", 460, 0, 0 },
-	{ "glVertexAttrib1hvNV", 461, 0, 0 },
-	{ "glVertexAttrib1s", 462, 0, 0 },
-	{ "glVertexAttrib1sARB", 462, 0, 0 },
-	{ "glVertexAttrib1sNV", 462, 0, 0 },
-	{ "glVertexAttrib1sv", 463, 0, 0 },
-	{ "glVertexAttrib1svARB", 463, 0, 0 },
-	{ "glVertexAttrib1svNV", 463, 0, 0 },
-	{ "glVertexAttrib2d", 218, 0, 0 },
-	{ "glVertexAttrib2dARB", 218, 0, 0 },
-	{ "glVertexAttrib2dNV", 218, 0, 0 },
-	{ "glVertexAttrib2dv", 108, 0, 0 },
-	{ "glVertexAttrib2dvARB", 108, 0, 0 },
-	{ "glVertexAttrib2dvNV", 108, 0, 0 },
-	{ "glVertexAttrib2f", 465, 0, 0 },
-	{ "glVertexAttrib2fARB", 465, 0, 0 },
-	{ "glVertexAttrib2fNV", 465, 0, 0 },
-	{ "glVertexAttrib2fv", 109, 0, 0 },
-	{ "glVertexAttrib2fvARB", 109, 0, 0 },
-	{ "glVertexAttrib2fvNV", 109, 0, 0 },
-	{ "glVertexAttrib2hNV", 466, 0, 0 },
-	{ "glVertexAttrib2hvNV", 461, 0, 0 },
-	{ "glVertexAttrib2s", 467, 0, 0 },
-	{ "glVertexAttrib2sARB", 467, 0, 0 },
-	{ "glVertexAttrib2sNV", 467, 0, 0 },
-	{ "glVertexAttrib2sv", 463, 0, 0 },
-	{ "glVertexAttrib2svARB", 463, 0, 0 },
-	{ "glVertexAttrib2svNV", 463, 0, 0 },
-	{ "glVertexAttrib3d", 436, 0, 0 },
-	{ "glVertexAttrib3dARB", 436, 0, 0 },
-	{ "glVertexAttrib3dNV", 436, 0, 0 },
-	{ "glVertexAttrib3dv", 108, 0, 0 },
-	{ "glVertexAttrib3dvARB", 108, 0, 0 },
-	{ "glVertexAttrib3dvNV", 108, 0, 0 },
-	{ "glVertexAttrib3f", 437, 0, 0 },
-	{ "glVertexAttrib3fARB", 437, 0, 0 },
-	{ "glVertexAttrib3fNV", 437, 0, 0 },
-	{ "glVertexAttrib3fv", 109, 0, 0 },
-	{ "glVertexAttrib3fvARB", 109, 0, 0 },
-	{ "glVertexAttrib3fvNV", 109, 0, 0 },
-	{ "glVertexAttrib3hNV", 469, 0, 0 },
-	{ "glVertexAttrib3hvNV", 461, 0, 0 },
-	{ "glVertexAttrib3s", 470, 0, 0 },
-	{ "glVertexAttrib3sARB", 470, 0, 0 },
-	{ "glVertexAttrib3sNV", 470, 0, 0 },
-	{ "glVertexAttrib3sv", 463, 0, 0 },
-	{ "glVertexAttrib3svARB", 463, 0, 0 },
-	{ "glVertexAttrib3svNV", 463, 0, 0 },
-	{ "glVertexAttrib4Nbv", 458, 0, 0 },
-	{ "glVertexAttrib4NbvARB", 458, 0, 0 },
-	{ "glVertexAttrib4Niv", 110, 0, 0 },
-	{ "glVertexAttrib4NivARB", 110, 0, 0 },
-	{ "glVertexAttrib4Nsv", 463, 0, 0 },
-	{ "glVertexAttrib4NsvARB", 463, 0, 0 },
-	{ "glVertexAttrib4Nub", 135, 0, 0 },
-	{ "glVertexAttrib4NubARB", 135, 0, 0 },
-	{ "glVertexAttrib4Nubv", 676, 0, 0 },
-	{ "glVertexAttrib4NubvARB", 676, 0, 0 },
-	{ "glVertexAttrib4Nuiv", 136, 0, 0 },
-	{ "glVertexAttrib4NuivARB", 136, 0, 0 },
-	{ "glVertexAttrib4Nusv", 461, 0, 0 },
-	{ "glVertexAttrib4NusvARB", 461, 0, 0 },
-	{ "glVertexAttrib4bv", 458, 0, 0 },
-	{ "glVertexAttrib4bvARB", 458, 0, 0 },
-	{ "glVertexAttrib4d", 434, 0, 0 },
-	{ "glVertexAttrib4dARB", 434, 0, 0 },
-	{ "glVertexAttrib4dNV", 434, 0, 0 },
-	{ "glVertexAttrib4dv", 108, 0, 0 },
-	{ "glVertexAttrib4dvARB", 108, 0, 0 },
-	{ "glVertexAttrib4dvNV", 108, 0, 0 },
-	{ "glVertexAttrib4f", 435, 0, 0 },
-	{ "glVertexAttrib4fARB", 435, 0, 0 },
-	{ "glVertexAttrib4fNV", 435, 0, 0 },
-	{ "glVertexAttrib4fv", 109, 0, 0 },
-	{ "glVertexAttrib4fvARB", 109, 0, 0 },
-	{ "glVertexAttrib4fvNV", 109, 0, 0 },
-	{ "glVertexAttrib4hNV", 472, 0, 0 },
-	{ "glVertexAttrib4hvNV", 461, 0, 0 },
-	{ "glVertexAttrib4iv", 110, 0, 0 },
-	{ "glVertexAttrib4ivARB", 110, 0, 0 },
-	{ "glVertexAttrib4s", 473, 0, 0 },
-	{ "glVertexAttrib4sARB", 473, 0, 0 },
-	{ "glVertexAttrib4sNV", 473, 0, 0 },
-	{ "glVertexAttrib4sv", 463, 0, 0 },
-	{ "glVertexAttrib4svARB", 463, 0, 0 },
-	{ "glVertexAttrib4svNV", 463, 0, 0 },
-	{ "glVertexAttrib4ubNV", 135, 0, 0 },
-	{ "glVertexAttrib4ubv", 676, 0, 0 },
-	{ "glVertexAttrib4ubvARB", 676, 0, 0 },
-	{ "glVertexAttrib4ubvNV", 676, 0, 0 },
-	{ "glVertexAttrib4uiv", 136, 0, 0 },
-	{ "glVertexAttrib4uivARB", 136, 0, 0 },
-	{ "glVertexAttrib4usv", 461, 0, 0 },
-	{ "glVertexAttrib4usvARB", 461, 0, 0 },
-	{ "glVertexAttribArrayObjectATI", 685, 0, 0 },
-	{ "glVertexAttribBinding", 10, 0, 0 },
-	{ "glVertexAttribDivisor", 10, 0, 0 },
-	{ "glVertexAttribDivisorARB", 10, 0, 0 },
-	{ "glVertexAttribFormat", 686, 0, 0 },
-	{ "glVertexAttribFormatNV", 687, 0, 0 },
-	{ "glVertexAttribI1i", 4, 0, 0 },
-	{ "glVertexAttribI1iEXT", 4, 0, 0 },
-	{ "glVertexAttribI1iv", 110, 0, 0 },
-	{ "glVertexAttribI1ivEXT", 110, 0, 0 },
-	{ "glVertexAttribI1ui", 10, 0, 0 },
-	{ "glVertexAttribI1uiEXT", 10, 0, 0 },
-	{ "glVertexAttribI1uiv", 136, 0, 0 },
-	{ "glVertexAttribI1uivEXT", 136, 0, 0 },
-	{ "glVertexAttribI2i", 222, 0, 0 },
-	{ "glVertexAttribI2iEXT", 222, 0, 0 },
-	{ "glVertexAttribI2iv", 110, 0, 0 },
-	{ "glVertexAttribI2ivEXT", 110, 0, 0 },
-	{ "glVertexAttribI2ui", 29, 0, 0 },
-	{ "glVertexAttribI2uiEXT", 29, 0, 0 },
-	{ "glVertexAttribI2uiv", 136, 0, 0 },
-	{ "glVertexAttribI2uivEXT", 136, 0, 0 },
-	{ "glVertexAttribI3i", 224, 0, 0 },
-	{ "glVertexAttribI3iEXT", 224, 0, 0 },
-	{ "glVertexAttribI3iv", 110, 0, 0 },
-	{ "glVertexAttribI3ivEXT", 110, 0, 0 },
-	{ "glVertexAttribI3ui", 79, 0, 0 },
-	{ "glVertexAttribI3uiEXT", 79, 0, 0 },
-	{ "glVertexAttribI3uiv", 136, 0, 0 },
-	{ "glVertexAttribI3uivEXT", 136, 0, 0 },
-	{ "glVertexAttribI4bv", 458, 0, 0 },
-	{ "glVertexAttribI4bvEXT", 458, 0, 0 },
-	{ "glVertexAttribI4i", 165, 0, 0 },
-	{ "glVertexAttribI4iEXT", 165, 0, 0 },
-	{ "glVertexAttribI4iv", 110, 0, 0 },
-	{ "glVertexAttribI4ivEXT", 110, 0, 0 },
-	{ "glVertexAttribI4sv", 463, 0, 0 },
-	{ "glVertexAttribI4svEXT", 463, 0, 0 },
-	{ "glVertexAttribI4ubv", 676, 0, 0 },
-	{ "glVertexAttribI4ubvEXT", 676, 0, 0 },
-	{ "glVertexAttribI4ui", 48, 0, 0 },
-	{ "glVertexAttribI4uiEXT", 48, 0, 0 },
-	{ "glVertexAttribI4uiv", 136, 0, 0 },
-	{ "glVertexAttribI4uivEXT", 136, 0, 0 },
-	{ "glVertexAttribI4usv", 461, 0, 0 },
-	{ "glVertexAttribI4usvEXT", 461, 0, 0 },
-	{ "glVertexAttribIFormat", 544, 0, 0 },
-	{ "glVertexAttribIFormatNV", 616, 0, 0 },
-	{ "glVertexAttribIPointer", 474, 0, 0 },
-	{ "glVertexAttribIPointerEXT", 474, 0, 0 },
-	{ "glVertexAttribL1d", 459, 0, 0 },
-	{ "glVertexAttribL1dEXT", 459, 0, 0 },
-	{ "glVertexAttribL1dv", 108, 0, 0 },
-	{ "glVertexAttribL1dvEXT", 108, 0, 0 },
-	{ "glVertexAttribL1i64NV", 688, 0, 0 },
-	{ "glVertexAttribL1i64vNV", 689, 0, 0 },
-	{ "glVertexAttribL1ui64ARB", 690, 0, 0 },
-	{ "glVertexAttribL1ui64NV", 690, 0, 0 },
-	{ "glVertexAttribL1ui64vARB", 691, 0, 0 },
-	{ "glVertexAttribL1ui64vNV", 691, 0, 0 },
-	{ "glVertexAttribL2d", 218, 0, 0 },
-	{ "glVertexAttribL2dEXT", 218, 0, 0 },
-	{ "glVertexAttribL2dv", 108, 0, 0 },
-	{ "glVertexAttribL2dvEXT", 108, 0, 0 },
-	{ "glVertexAttribL2i64NV", 692, 0, 0 },
-	{ "glVertexAttribL2i64vNV", 689, 0, 0 },
-	{ "glVertexAttribL2ui64NV", 693, 0, 0 },
-	{ "glVertexAttribL2ui64vNV", 691, 0, 0 },
-	{ "glVertexAttribL3d", 436, 0, 0 },
-	{ "glVertexAttribL3dEXT", 436, 0, 0 },
-	{ "glVertexAttribL3dv", 108, 0, 0 },
-	{ "glVertexAttribL3dvEXT", 108, 0, 0 },
-	{ "glVertexAttribL3i64NV", 694, 0, 0 },
-	{ "glVertexAttribL3i64vNV", 689, 0, 0 },
-	{ "glVertexAttribL3ui64NV", 695, 0, 0 },
-	{ "glVertexAttribL3ui64vNV", 691, 0, 0 },
-	{ "glVertexAttribL4d", 434, 0, 0 },
-	{ "glVertexAttribL4dEXT", 434, 0, 0 },
-	{ "glVertexAttribL4dv", 108, 0, 0 },
-	{ "glVertexAttribL4dvEXT", 108, 0, 0 },
-	{ "glVertexAttribL4i64NV", 696, 0, 0 },
-	{ "glVertexAttribL4i64vNV", 689, 0, 0 },
-	{ "glVertexAttribL4ui64NV", 697, 0, 0 },
-	{ "glVertexAttribL4ui64vNV", 691, 0, 0 },
-	{ "glVertexAttribLFormat", 544, 0, 0 },
-	{ "glVertexAttribLFormatNV", 616, 0, 0 },
-	{ "glVertexAttribLPointer", 474, 0, 0 },
-	{ "glVertexAttribLPointerEXT", 474, 0, 0 },
-	{ "glVertexAttribP1ui", 698, 0, 0 },
-	{ "glVertexAttribP1uiv", 699, 0, 0 },
-	{ "glVertexAttribP2ui", 698, 0, 0 },
-	{ "glVertexAttribP2uiv", 699, 0, 0 },
-	{ "glVertexAttribP3ui", 698, 0, 0 },
-	{ "glVertexAttribP3uiv", 699, 0, 0 },
-	{ "glVertexAttribP4ui", 698, 0, 0 },
-	{ "glVertexAttribP4uiv", 699, 0, 0 },
-	{ "glVertexAttribParameteriAMD", 86, 0, 0 },
-	{ "glVertexAttribPointer", 700, 0, 0 },
-	{ "glVertexAttribPointerARB", 700, 0, 0 },
-	{ "glVertexAttribPointerNV", 474, 0, 0 },
-	{ "glVertexAttribs1dvNV", 217, 0, 0 },
-	{ "glVertexAttribs1fvNV", 95, 0, 0 },
-	{ "glVertexAttribs1hvNV", 511, 0, 0 },
-	{ "glVertexAttribs1svNV", 701, 0, 0 },
-	{ "glVertexAttribs2dvNV", 217, 0, 0 },
-	{ "glVertexAttribs2fvNV", 95, 0, 0 },
-	{ "glVertexAttribs2hvNV", 511, 0, 0 },
-	{ "glVertexAttribs2svNV", 701, 0, 0 },
-	{ "glVertexAttribs3dvNV", 217, 0, 0 },
-	{ "glVertexAttribs3fvNV", 95, 0, 0 },
-	{ "glVertexAttribs3hvNV", 511, 0, 0 },
-	{ "glVertexAttribs3svNV", 701, 0, 0 },
-	{ "glVertexAttribs4dvNV", 217, 0, 0 },
-	{ "glVertexAttribs4fvNV", 95, 0, 0 },
-	{ "glVertexAttribs4hvNV", 511, 0, 0 },
-	{ "glVertexAttribs4svNV", 701, 0, 0 },
-	{ "glVertexAttribs4ubvNV", 702, 0, 0 },
-	{ "glVertexBindingDivisor", 10, 0, 0 },
-	{ "glVertexBlendARB", 22, 0, 0 },
-	{ "glVertexBlendEnvfATI", 0, 0, 0 },
-	{ "glVertexBlendEnviATI", 4, 0, 0 },
-	{ "glVertexFormatNV", 131, 0, 0 },
-	{ "glVertexP2ui", 10, 0, 0 },
-	{ "glVertexP2uiv", 136, 0, 0 },
-	{ "glVertexP3ui", 10, 0, 0 },
-	{ "glVertexP3uiv", 136, 0, 0 },
-	{ "glVertexP4ui", 10, 0, 0 },
-	{ "glVertexP4uiv", 136, 0, 0 },
-	{ "glVertexPointer", 137, 0, 0 },
-	{ "glVertexPointerEXT", 138, 0, 0 },
-	{ "glVertexPointerListIBM", 139, 0, 0 },
-	{ "glVertexPointervINTEL", 141, 0, 0 },
-	{ "glVertexStream1dATI", 459, 0, 0 },
-	{ "glVertexStream1dvATI", 108, 0, 0 },
-	{ "glVertexStream1fATI", 0, 0, 0 },
-	{ "glVertexStream1fvATI", 109, 0, 0 },
-	{ "glVertexStream1iATI", 4, 0, 0 },
-	{ "glVertexStream1ivATI", 110, 0, 0 },
-	{ "glVertexStream1sATI", 462, 0, 0 },
-	{ "glVertexStream1svATI", 463, 0, 0 },
-	{ "glVertexStream2dATI", 218, 0, 0 },
-	{ "glVertexStream2dvATI", 108, 0, 0 },
-	{ "glVertexStream2fATI", 465, 0, 0 },
-	{ "glVertexStream2fvATI", 109, 0, 0 },
-	{ "glVertexStream2iATI", 222, 0, 0 },
-	{ "glVertexStream2ivATI", 110, 0, 0 },
-	{ "glVertexStream2sATI", 467, 0, 0 },
-	{ "glVertexStream2svATI", 463, 0, 0 },
-	{ "glVertexStream3dATI", 436, 0, 0 },
-	{ "glVertexStream3dvATI", 108, 0, 0 },
-	{ "glVertexStream3fATI", 437, 0, 0 },
-	{ "glVertexStream3fvATI", 109, 0, 0 },
-	{ "glVertexStream3iATI", 224, 0, 0 },
-	{ "glVertexStream3ivATI", 110, 0, 0 },
-	{ "glVertexStream3sATI", 470, 0, 0 },
-	{ "glVertexStream3svATI", 463, 0, 0 },
-	{ "glVertexStream4dATI", 434, 0, 0 },
-	{ "glVertexStream4dvATI", 108, 0, 0 },
-	{ "glVertexStream4fATI", 435, 0, 0 },
-	{ "glVertexStream4fvATI", 109, 0, 0 },
-	{ "glVertexStream4iATI", 165, 0, 0 },
-	{ "glVertexStream4ivATI", 110, 0, 0 },
-	{ "glVertexStream4sATI", 473, 0, 0 },
-	{ "glVertexStream4svATI", 463, 0, 0 },
-	{ "glVertexWeightPointerEXT", 137, 0, 0 },
-	{ "glVertexWeightfEXT", 98, 0, 0 },
-	{ "glVertexWeightfvEXT", 60, 0, 0 },
-	{ "glVertexWeighthNV", 256, 0, 0 },
-	{ "glVertexWeighthvNV", 115, 0, 0 },
-	{ "glVideoCaptureNV", 703, 0, 0 },
-	{ "glVideoCaptureStreamParameterdvNV", 477, 0, 0 },
-	{ "glVideoCaptureStreamParameterfvNV", 257, 0, 0 },
-	{ "glVideoCaptureStreamParameterivNV", 475, 0, 0 },
-	{ "glViewport", 78, 0, 0 },
-	{ "glViewportArrayv", 95, 0, 0 },
-	{ "glViewportIndexedf", 435, 0, 0 },
-	{ "glViewportIndexedfv", 109, 0, 0 },
-	{ "glViewportPositionWScaleNV", 465, 0, 0 },
-	{ "glViewportSwizzleNV", 48, 0, 0 },
-	{ "glWaitSemaphoreEXT", 588, 0, 0 },
-	{ "glWaitSemaphoreui64NVX", 589, 0, 0 },
-	{ "glWaitSync", 704, 0, 0 },
-	{ "glWaitVkSemaphoreNV", 410, 0, 0 },
-	{ "glWeightPathsNV", 705, 0, 0 },
-	{ "glWeightPointerARB", 137, 0, 0 },
-	{ "glWeightbvARB", 706, 0, 0 },
-	{ "glWeightdvARB", 707, 0, 0 },
-	{ "glWeightfvARB", 181, 0, 0 },
-	{ "glWeightivARB", 213, 0, 0 },
-	{ "glWeightsvARB", 708, 0, 0 },
-	{ "glWeightubvARB", 432, 0, 0 },
-	{ "glWeightuivARB", 210, 0, 0 },
-	{ "glWeightusvARB", 433, 0, 0 },
-	{ "glWindowPos2d", 215, 0, 0 },
-	{ "glWindowPos2dARB", 215, 0, 0 },
-	{ "glWindowPos2dMESA", 215, 0, 0 },
-	{ "glWindowPos2dv", 56, 0, 0 },
-	{ "glWindowPos2dvARB", 56, 0, 0 },
-	{ "glWindowPos2dvMESA", 56, 0, 0 },
-	{ "glWindowPos2f", 219, 0, 0 },
-	{ "glWindowPos2fARB", 219, 0, 0 },
-	{ "glWindowPos2fMESA", 219, 0, 0 },
-	{ "glWindowPos2fv", 60, 0, 0 },
-	{ "glWindowPos2fvARB", 60, 0, 0 },
-	{ "glWindowPos2fvMESA", 60, 0, 0 },
-	{ "glWindowPos2i", 220, 0, 0 },
-	{ "glWindowPos2iARB", 220, 0, 0 },
-	{ "glWindowPos2iMESA", 220, 0, 0 },
-	{ "glWindowPos2iv", 64, 0, 0 },
-	{ "glWindowPos2ivARB", 64, 0, 0 },
-	{ "glWindowPos2ivMESA", 64, 0, 0 },
-	{ "glWindowPos2s", 560, 0, 0 },
-	{ "glWindowPos2sARB", 560, 0, 0 },
-	{ "glWindowPos2sMESA", 560, 0, 0 },
-	{ "glWindowPos2sv", 67, 0, 0 },
-	{ "glWindowPos2svARB", 67, 0, 0 },
-	{ "glWindowPos2svMESA", 67, 0, 0 },
-	{ "glWindowPos3d", 54, 0, 0 },
-	{ "glWindowPos3dARB", 54, 0, 0 },
-	{ "glWindowPos3dMESA", 54, 0, 0 },
-	{ "glWindowPos3dv", 56, 0, 0 },
-	{ "glWindowPos3dvARB", 56, 0, 0 },
-	{ "glWindowPos3dvMESA", 56, 0, 0 },
-	{ "glWindowPos3f", 59, 0, 0 },
-	{ "glWindowPos3fARB", 59, 0, 0 },
-	{ "glWindowPos3fMESA", 59, 0, 0 },
-	{ "glWindowPos3fv", 60, 0, 0 },
-	{ "glWindowPos3fvARB", 60, 0, 0 },
-	{ "glWindowPos3fvMESA", 60, 0, 0 },
-	{ "glWindowPos3i", 63, 0, 0 },
-	{ "glWindowPos3iARB", 63, 0, 0 },
-	{ "glWindowPos3iMESA", 63, 0, 0 },
-	{ "glWindowPos3iv", 64, 0, 0 },
-	{ "glWindowPos3ivARB", 64, 0, 0 },
-	{ "glWindowPos3ivMESA", 64, 0, 0 },
-	{ "glWindowPos3s", 65, 0, 0 },
-	{ "glWindowPos3sARB", 65, 0, 0 },
-	{ "glWindowPos3sMESA", 65, 0, 0 },
-	{ "glWindowPos3sv", 67, 0, 0 },
-	{ "glWindowPos3svARB", 67, 0, 0 },
-	{ "glWindowPos3svMESA", 67, 0, 0 },
-	{ "glWindowPos4dMESA", 122, 0, 0 },
-	{ "glWindowPos4dvMESA", 56, 0, 0 },
-	{ "glWindowPos4fMESA", 77, 0, 0 },
-	{ "glWindowPos4fvMESA", 60, 0, 0 },
-	{ "glWindowPos4iMESA", 78, 0, 0 },
-	{ "glWindowPos4ivMESA", 64, 0, 0 },
-	{ "glWindowPos4sMESA", 126, 0, 0 },
-	{ "glWindowPos4svMESA", 67, 0, 0 },
-	{ "glWindowRectanglesEXT", 96, 0, 0 },
-	{ "glWriteMaskEXT", 14, 0, 0 },
+	{ 38070, 0, 0, 0 }, // glAccum
+	{ 38078, 4, 0, 0 }, // glAccumxOES
+	{ 38090, 6, 0, 0 }, // glAcquireKeyedMutexWin32EXT
+	{ 38118, 9, 0, 0 }, // glActiveProgramEXT
+	{ 38137, 10, 0, 0 }, // glActiveShaderProgram
+	{ 38159, 9, 0, 0 }, // glActiveStencilFaceEXT
+	{ 38182, 9, 0, 0 }, // glActiveTexture
+	{ 38198, 9, 0, 0 }, // glActiveTextureARB
+	{ 38217, 11, 0, 0 }, // glActiveVaryingNV
+	{ 38235, 14, 0, 0 }, // glAlphaFragmentOp1ATI
+	{ 38257, 15, 0, 0 }, // glAlphaFragmentOp2ATI
+	{ 38279, 16, 0, 0 }, // glAlphaFragmentOp3ATI
+	{ 38301, 0, 0, 0 }, // glAlphaFunc
+	{ 38313, 4, 0, 0 }, // glAlphaFuncxOES
+	{ 38329, 9, 0, 0 }, // glAlphaToCoverageDitherControlNV
+	{ 38362, 17, 0, 0 }, // glApplyFramebufferAttachmentCMAAINTEL
+	{ 38400, 9, 0, 0 }, // glApplyTextureEXT
+	{ 38418, 18, 0, 0 }, // glAreProgramsResidentNV
+	{ 38442, 18, 0, 0 }, // glAreTexturesResident
+	{ 38464, 18, 0, 0 }, // glAreTexturesResidentEXT
+	{ 38489, 22, 0, 0 }, // glArrayElement
+	{ 38504, 22, 0, 0 }, // glArrayElementEXT
+	{ 38522, 23, 0, 0 }, // glArrayObjectATI
+	{ 38539, 24, 0, 0 }, // glAsyncCopyBufferSubDataNVX
+	{ 38567, 28, 0, 0 }, // glAsyncCopyImageSubDataNVX
+	{ 38594, 9, 0, 0 }, // glAsyncMarkerSGIX
+	{ 38612, 10, 0, 0 }, // glAttachObjectARB
+	{ 38630, 10, 0, 0 }, // glAttachShader
+	{ 38645, 9, 0, 0 }, // glBegin
+	{ 38653, 10, 0, 0 }, // glBeginConditionalRender
+	{ 38678, 10, 0, 0 }, // glBeginConditionalRenderNV
+	{ 38705, 9, 0, 0 }, // glBeginConditionalRenderNVX
+	{ 38733, 17, 0, 0 }, // glBeginFragmentShaderATI
+	{ 38758, 9, 0, 0 }, // glBeginOcclusionQueryNV
+	{ 38782, 9, 0, 0 }, // glBeginPerfMonitorAMD
+	{ 38804, 9, 0, 0 }, // glBeginPerfQueryINTEL
+	{ 38826, 10, 0, 0 }, // glBeginQuery
+	{ 38839, 10, 0, 0 }, // glBeginQueryARB
+	{ 38855, 29, 0, 0 }, // glBeginQueryIndexed
+	{ 38875, 9, 0, 0 }, // glBeginTransformFeedback
+	{ 38900, 9, 0, 0 }, // glBeginTransformFeedbackEXT
+	{ 38928, 9, 0, 0 }, // glBeginTransformFeedbackNV
+	{ 38955, 17, 0, 0 }, // glBeginVertexShaderEXT
+	{ 38978, 9, 0, 0 }, // glBeginVideoCaptureNV
+	{ 39000, 30, 0, 0 }, // glBindAttribLocation
+	{ 39021, 30, 0, 0 }, // glBindAttribLocationARB
+	{ 39045, 10, 0, 0 }, // glBindBuffer
+	{ 39058, 10, 0, 0 }, // glBindBufferARB
+	{ 39074, 29, 0, 0 }, // glBindBufferBase
+	{ 39091, 29, 0, 0 }, // glBindBufferBaseEXT
+	{ 39111, 29, 0, 0 }, // glBindBufferBaseNV
+	{ 39130, 31, 0, 0 }, // glBindBufferOffsetEXT
+	{ 39152, 31, 0, 0 }, // glBindBufferOffsetNV
+	{ 39173, 32, 0, 0 }, // glBindBufferRange
+	{ 39191, 32, 0, 0 }, // glBindBufferRangeEXT
+	{ 39212, 32, 0, 0 }, // glBindBufferRangeNV
+	{ 39232, 33, 0, 0 }, // glBindBuffersBase
+	{ 39250, 34, 0, 0 }, // glBindBuffersRange
+	{ 39269, 30, 0, 0 }, // glBindFragDataLocation
+	{ 39292, 30, 0, 0 }, // glBindFragDataLocationEXT
+	{ 39318, 37, 0, 0 }, // glBindFragDataLocationIndexed
+	{ 39348, 9, 0, 0 }, // glBindFragmentShaderATI
+	{ 39372, 10, 0, 0 }, // glBindFramebuffer
+	{ 39390, 10, 0, 0 }, // glBindFramebufferEXT
+	{ 39411, 38, 0, 0 }, // glBindImageTexture
+	{ 39430, 39, 0, 0 }, // glBindImageTextureEXT
+	{ 39452, 40, 0, 0 }, // glBindImageTextures
+	{ 39472, 41, 0, 0 }, // glBindLightParameterEXT
+	{ 39496, 41, 0, 0 }, // glBindMaterialParameterEXT
+	{ 39523, 29, 0, 0 }, // glBindMultiTextureEXT
+	{ 39545, 42, 0, 0 }, // glBindParameterEXT
+	{ 39564, 10, 0, 0 }, // glBindProgramARB
+	{ 39581, 10, 0, 0 }, // glBindProgramNV
+	{ 39597, 9, 0, 0 }, // glBindProgramPipeline
+	{ 39619, 10, 0, 0 }, // glBindRenderbuffer
+	{ 39638, 10, 0, 0 }, // glBindRenderbufferEXT
+	{ 39660, 10, 0, 0 }, // glBindSampler
+	{ 39674, 40, 0, 0 }, // glBindSamplers
+	{ 39689, 9, 0, 0 }, // glBindShadingRateImageNV
+	{ 39714, 43, 0, 0 }, // glBindTexGenParameterEXT
+	{ 39739, 10, 0, 0 }, // glBindTexture
+	{ 39753, 10, 0, 0 }, // glBindTextureEXT
+	{ 39770, 10, 0, 0 }, // glBindTextureUnit
+	{ 39788, 41, 0, 0 }, // glBindTextureUnitParameterEXT
+	{ 39818, 40, 0, 0 }, // glBindTextures
+	{ 39833, 10, 0, 0 }, // glBindTransformFeedback
+	{ 39857, 10, 0, 0 }, // glBindTransformFeedbackNV
+	{ 39883, 9, 0, 0 }, // glBindVertexArray
+	{ 39901, 9, 0, 0 }, // glBindVertexArrayAPPLE
+	{ 39924, 44, 0, 0 }, // glBindVertexBuffer
+	{ 39943, 45, 0, 0 }, // glBindVertexBuffers
+	{ 39963, 9, 0, 0 }, // glBindVertexShaderEXT
+	{ 39985, 31, 0, 0 }, // glBindVideoCaptureStreamBufferNV
+	{ 40018, 48, 0, 0 }, // glBindVideoCaptureStreamTextureNV
+	{ 40052, 49, 0, 0 }, // glBinormal3bEXT
+	{ 40068, 51, 0, 0 }, // glBinormal3bvEXT
+	{ 40085, 54, 0, 0 }, // glBinormal3dEXT
+	{ 40101, 56, 0, 0 }, // glBinormal3dvEXT
+	{ 40118, 59, 0, 0 }, // glBinormal3fEXT
+	{ 40134, 60, 0, 0 }, // glBinormal3fvEXT
+	{ 40151, 63, 0, 0 }, // glBinormal3iEXT
+	{ 40167, 64, 0, 0 }, // glBinormal3ivEXT
+	{ 40184, 65, 0, 0 }, // glBinormal3sEXT
+	{ 40200, 67, 0, 0 }, // glBinormal3svEXT
+	{ 40217, 70, 0, 0 }, // glBinormalPointerEXT
+	{ 40238, 73, 0, 0 }, // glBitmap
+	{ 40247, 76, 0, 0 }, // glBitmapxOES
+	{ 40260, 17, 0, 0 }, // glBlendBarrierKHR
+	{ 40278, 17, 0, 0 }, // glBlendBarrierNV
+	{ 40295, 77, 0, 0 }, // glBlendColor
+	{ 40308, 77, 0, 0 }, // glBlendColorEXT
+	{ 40324, 78, 0, 0 }, // glBlendColorxOES
+	{ 40341, 9, 0, 0 }, // glBlendEquation
+	{ 40357, 9, 0, 0 }, // glBlendEquationEXT
+	{ 40376, 10, 0, 0 }, // glBlendEquationIndexedAMD
+	{ 40402, 10, 0, 0 }, // glBlendEquationSeparate
+	{ 40426, 10, 0, 0 }, // glBlendEquationSeparateEXT
+	{ 40453, 29, 0, 0 }, // glBlendEquationSeparateIndexedAMD
+	{ 40487, 29, 0, 0 }, // glBlendEquationSeparatei
+	{ 40512, 29, 0, 0 }, // glBlendEquationSeparateiARB
+	{ 40540, 10, 0, 0 }, // glBlendEquationi
+	{ 40557, 10, 0, 0 }, // glBlendEquationiARB
+	{ 40577, 10, 0, 0 }, // glBlendFunc
+	{ 40589, 29, 0, 0 }, // glBlendFuncIndexedAMD
+	{ 40611, 79, 0, 0 }, // glBlendFuncSeparate
+	{ 40631, 79, 0, 0 }, // glBlendFuncSeparateEXT
+	{ 40654, 79, 0, 0 }, // glBlendFuncSeparateINGR
+	{ 40678, 48, 0, 0 }, // glBlendFuncSeparateIndexedAMD
+	{ 40708, 48, 0, 0 }, // glBlendFuncSeparatei
+	{ 40729, 48, 0, 0 }, // glBlendFuncSeparateiARB
+	{ 40753, 29, 0, 0 }, // glBlendFunci
+	{ 40766, 29, 0, 0 }, // glBlendFunciARB
+	{ 40782, 4, 0, 0 }, // glBlendParameteriNV
+	{ 40802, 80, 0, 0 }, // glBlitFramebuffer
+	{ 40820, 80, 0, 0 }, // glBlitFramebufferEXT
+	{ 40841, 81, 0, 0 }, // glBlitNamedFramebuffer
+	{ 40864, 82, 0, 0 }, // glBufferAddressRangeNV
+	{ 40887, 83, 0, 0 }, // glBufferAttachMemoryNV
+	{ 40910, 84, 0, 0 }, // glBufferData
+	{ 40923, 84, 0, 0 }, // glBufferDataARB
+	{ 40939, 85, 0, 0 }, // glBufferPageCommitmentARB
+	{ 40965, 86, 0, 0 }, // glBufferParameteriAPPLE
+	{ 40989, 84, 0, 0 }, // glBufferStorage
+	{ 41005, 87, 0, 0 }, // glBufferStorageExternalEXT
+	{ 41032, 89, 0, 0 }, // glBufferStorageMemEXT
+	{ 41054, 90, 0, 0 }, // glBufferSubData
+	{ 41070, 90, 0, 0 }, // glBufferSubDataARB
+	{ 41089, 9, 0, 0 }, // glCallCommandListNV
+	{ 41109, 9, 0, 0 }, // glCallList
+	{ 41120, 91, 0, 0 }, // glCallLists
+	{ 41132, 42, 0, 0 }, // glCheckFramebufferStatus
+	{ 41157, 42, 0, 0 }, // glCheckFramebufferStatusEXT
+	{ 41185, 41, 0, 0 }, // glCheckNamedFramebufferStatus
+	{ 41215, 41, 0, 0 }, // glCheckNamedFramebufferStatusEXT
+	{ 41248, 10, 0, 0 }, // glClampColor
+	{ 41261, 10, 0, 0 }, // glClampColorARB
+	{ 41277, 9, 0, 0 }, // glClear
+	{ 41285, 77, 0, 0 }, // glClearAccum
+	{ 41298, 78, 0, 0 }, // glClearAccumxOES
+	{ 41315, 92, 0, 0 }, // glClearBufferData
+	{ 41333, 93, 0, 0 }, // glClearBufferSubData
+	{ 41354, 94, 0, 0 }, // glClearBufferfi
+	{ 41370, 95, 0, 0 }, // glClearBufferfv
+	{ 41386, 96, 0, 0 }, // glClearBufferiv
+	{ 41402, 40, 0, 0 }, // glClearBufferuiv
+	{ 41419, 77, 0, 0 }, // glClearColor
+	{ 41432, 78, 0, 0 }, // glClearColorIiEXT
+	{ 41450, 79, 0, 0 }, // glClearColorIuiEXT
+	{ 41469, 78, 0, 0 }, // glClearColorxOES
+	{ 41486, 97, 0, 0 }, // glClearDepth
+	{ 41499, 97, 0, 0 }, // glClearDepthdNV
+	{ 41515, 98, 0, 0 }, // glClearDepthf
+	{ 41529, 98, 0, 0 }, // glClearDepthfOES
+	{ 41546, 22, 0, 0 }, // glClearDepthxOES
+	{ 41563, 98, 0, 0 }, // glClearIndex
+	{ 41576, 92, 0, 0 }, // glClearNamedBufferData
+	{ 41599, 92, 0, 0 }, // glClearNamedBufferDataEXT
+	{ 41625, 93, 0, 0 }, // glClearNamedBufferSubData
+	{ 41651, 93, 0, 0 }, // glClearNamedBufferSubDataEXT
+	{ 41680, 99, 0, 0 }, // glClearNamedFramebufferfi
+	{ 41706, 100, 0, 0 }, // glClearNamedFramebufferfv
+	{ 41732, 101, 0, 0 }, // glClearNamedFramebufferiv
+	{ 41758, 33, 0, 0 }, // glClearNamedFramebufferuiv
+	{ 41785, 22, 0, 0 }, // glClearStencil
+	{ 41800, 102, 0, 0 }, // glClearTexImage
+	{ 41816, 103, 0, 0 }, // glClearTexSubImage
+	{ 41835, 9, 0, 0 }, // glClientActiveTexture
+	{ 41857, 9, 0, 0 }, // glClientActiveTextureARB
+	{ 41882, 9, 0, 0 }, // glClientActiveVertexStreamATI
+	{ 41912, 9, 0, 0 }, // glClientAttribDefaultEXT
+	{ 41937, 104, 0, 0 }, // glClientWaitSemaphoreui64NVX
+	{ 41966, 105, 0, 0 }, // glClientWaitSync
+	{ 41983, 10, 0, 0 }, // glClipControl
+	{ 41997, 108, 0, 0 }, // glClipPlane
+	{ 42009, 109, 0, 0 }, // glClipPlanefOES
+	{ 42025, 110, 0, 0 }, // glClipPlanexOES
+	{ 42041, 49, 0, 0 }, // glColor3b
+	{ 42051, 51, 0, 0 }, // glColor3bv
+	{ 42062, 54, 0, 0 }, // glColor3d
+	{ 42072, 56, 0, 0 }, // glColor3dv
+	{ 42083, 59, 0, 0 }, // glColor3f
+	{ 42093, 111, 0, 0 }, // glColor3fVertex3fSUN
+	{ 42114, 112, 0, 0 }, // glColor3fVertex3fvSUN
+	{ 42136, 60, 0, 0 }, // glColor3fv
+	{ 42147, 113, 0, 0 }, // glColor3hNV
+	{ 42159, 115, 0, 0 }, // glColor3hvNV
+	{ 42172, 63, 0, 0 }, // glColor3i
+	{ 42182, 64, 0, 0 }, // glColor3iv
+	{ 42193, 65, 0, 0 }, // glColor3s
+	{ 42203, 67, 0, 0 }, // glColor3sv
+	{ 42214, 118, 0, 0 }, // glColor3ub
+	{ 42225, 119, 0, 0 }, // glColor3ubv
+	{ 42237, 29, 0, 0 }, // glColor3ui
+	{ 42248, 120, 0, 0 }, // glColor3uiv
+	{ 42260, 113, 0, 0 }, // glColor3us
+	{ 42271, 115, 0, 0 }, // glColor3usv
+	{ 42283, 63, 0, 0 }, // glColor3xOES
+	{ 42296, 64, 0, 0 }, // glColor3xvOES
+	{ 42310, 121, 0, 0 }, // glColor4b
+	{ 42320, 51, 0, 0 }, // glColor4bv
+	{ 42331, 122, 0, 0 }, // glColor4d
+	{ 42341, 56, 0, 0 }, // glColor4dv
+	{ 42352, 77, 0, 0 }, // glColor4f
+	{ 42362, 123, 0, 0 }, // glColor4fNormal3fVertex3fSUN
+	{ 42391, 124, 0, 0 }, // glColor4fNormal3fVertex3fvSUN
+	{ 42421, 60, 0, 0 }, // glColor4fv
+	{ 42432, 125, 0, 0 }, // glColor4hNV
+	{ 42444, 115, 0, 0 }, // glColor4hvNV
+	{ 42457, 78, 0, 0 }, // glColor4i
+	{ 42467, 64, 0, 0 }, // glColor4iv
+	{ 42478, 126, 0, 0 }, // glColor4s
+	{ 42488, 67, 0, 0 }, // glColor4sv
+	{ 42499, 127, 0, 0 }, // glColor4ub
+	{ 42510, 128, 0, 0 }, // glColor4ubVertex2fSUN
+	{ 42532, 129, 0, 0 }, // glColor4ubVertex2fvSUN
+	{ 42555, 130, 0, 0 }, // glColor4ubVertex3fSUN
+	{ 42577, 129, 0, 0 }, // glColor4ubVertex3fvSUN
+	{ 42600, 119, 0, 0 }, // glColor4ubv
+	{ 42612, 79, 0, 0 }, // glColor4ui
+	{ 42623, 120, 0, 0 }, // glColor4uiv
+	{ 42635, 125, 0, 0 }, // glColor4us
+	{ 42646, 115, 0, 0 }, // glColor4usv
+	{ 42658, 78, 0, 0 }, // glColor4xOES
+	{ 42671, 64, 0, 0 }, // glColor4xvOES
+	{ 42685, 131, 0, 0 }, // glColorFormatNV
+	{ 42701, 132, 0, 0 }, // glColorFragmentOp1ATI
+	{ 42723, 133, 0, 0 }, // glColorFragmentOp2ATI
+	{ 42745, 134, 0, 0 }, // glColorFragmentOp3ATI
+	{ 42767, 127, 0, 0 }, // glColorMask
+	{ 42779, 135, 0, 0 }, // glColorMaskIndexedEXT
+	{ 42801, 135, 0, 0 }, // glColorMaski
+	{ 42814, 10, 0, 0 }, // glColorMaterial
+	{ 42830, 10, 0, 0 }, // glColorP3ui
+	{ 42842, 136, 0, 0 }, // glColorP3uiv
+	{ 42855, 10, 0, 0 }, // glColorP4ui
+	{ 42867, 136, 0, 0 }, // glColorP4uiv
+	{ 42880, 137, 0, 0 }, // glColorPointer
+	{ 42895, 138, 0, 0 }, // glColorPointerEXT
+	{ 42913, 139, 0, 0 }, // glColorPointerListIBM
+	{ 42935, 141, 0, 0 }, // glColorPointervINTEL
+	{ 42956, 142, 0, 0 }, // glColorSubTable
+	{ 42972, 142, 0, 0 }, // glColorSubTableEXT
+	{ 42991, 143, 0, 0 }, // glColorTable
+	{ 43004, 143, 0, 0 }, // glColorTableEXT
+	{ 43020, 144, 0, 0 }, // glColorTableParameterfv
+	{ 43044, 144, 0, 0 }, // glColorTableParameterfvSGI
+	{ 43071, 145, 0, 0 }, // glColorTableParameteriv
+	{ 43095, 145, 0, 0 }, // glColorTableParameterivSGI
+	{ 43122, 143, 0, 0 }, // glColorTableSGI
+	{ 43138, 14, 0, 0 }, // glCombinerInputNV
+	{ 43156, 146, 0, 0 }, // glCombinerOutputNV
+	{ 43175, 0, 0, 0 }, // glCombinerParameterfNV
+	{ 43198, 109, 0, 0 }, // glCombinerParameterfvNV
+	{ 43222, 4, 0, 0 }, // glCombinerParameteriNV
+	{ 43245, 110, 0, 0 }, // glCombinerParameterivNV
+	{ 43269, 144, 0, 0 }, // glCombinerStageParameterfvNV
+	{ 43298, 10, 0, 0 }, // glCommandListSegmentsNV
+	{ 43322, 9, 0, 0 }, // glCompileCommandListNV
+	{ 43345, 9, 0, 0 }, // glCompileShader
+	{ 43361, 9, 0, 0 }, // glCompileShaderARB
+	{ 43380, 147, 0, 0 }, // glCompileShaderIncludeARB
+	{ 43406, 150, 0, 0 }, // glCompressedMultiTexImage1DEXT
+	{ 43437, 151, 0, 0 }, // glCompressedMultiTexImage2DEXT
+	{ 43468, 152, 0, 0 }, // glCompressedMultiTexImage3DEXT
+	{ 43499, 153, 0, 0 }, // glCompressedMultiTexSubImage1DEXT
+	{ 43533, 154, 0, 0 }, // glCompressedMultiTexSubImage2DEXT
+	{ 43567, 155, 0, 0 }, // glCompressedMultiTexSubImage3DEXT
+	{ 43601, 156, 0, 0 }, // glCompressedTexImage1D
+	{ 43624, 156, 0, 0 }, // glCompressedTexImage1DARB
+	{ 43650, 157, 0, 0 }, // glCompressedTexImage2D
+	{ 43673, 157, 0, 0 }, // glCompressedTexImage2DARB
+	{ 43699, 158, 0, 0 }, // glCompressedTexImage3D
+	{ 43722, 158, 0, 0 }, // glCompressedTexImage3DARB
+	{ 43748, 159, 0, 0 }, // glCompressedTexSubImage1D
+	{ 43774, 159, 0, 0 }, // glCompressedTexSubImage1DARB
+	{ 43803, 160, 0, 0 }, // glCompressedTexSubImage2D
+	{ 43829, 160, 0, 0 }, // glCompressedTexSubImage2DARB
+	{ 43858, 161, 0, 0 }, // glCompressedTexSubImage3D
+	{ 43884, 161, 0, 0 }, // glCompressedTexSubImage3DARB
+	{ 43913, 150, 0, 0 }, // glCompressedTextureImage1DEXT
+	{ 43943, 151, 0, 0 }, // glCompressedTextureImage2DEXT
+	{ 43973, 152, 0, 0 }, // glCompressedTextureImage3DEXT
+	{ 44003, 159, 0, 0 }, // glCompressedTextureSubImage1D
+	{ 44033, 153, 0, 0 }, // glCompressedTextureSubImage1DEXT
+	{ 44066, 160, 0, 0 }, // glCompressedTextureSubImage2D
+	{ 44096, 154, 0, 0 }, // glCompressedTextureSubImage2DEXT
+	{ 44129, 161, 0, 0 }, // glCompressedTextureSubImage3D
+	{ 44159, 155, 0, 0 }, // glCompressedTextureSubImage3DEXT
+	{ 44192, 0, 0, 0 }, // glConservativeRasterParameterfNV
+	{ 44225, 4, 0, 0 }, // glConservativeRasterParameteriNV
+	{ 44258, 143, 0, 0 }, // glConvolutionFilter1D
+	{ 44280, 143, 0, 0 }, // glConvolutionFilter1DEXT
+	{ 44305, 162, 0, 0 }, // glConvolutionFilter2D
+	{ 44327, 162, 0, 0 }, // glConvolutionFilter2DEXT
+	{ 44352, 163, 0, 0 }, // glConvolutionParameterf
+	{ 44376, 163, 0, 0 }, // glConvolutionParameterfEXT
+	{ 44403, 144, 0, 0 }, // glConvolutionParameterfv
+	{ 44428, 144, 0, 0 }, // glConvolutionParameterfvEXT
+	{ 44456, 86, 0, 0 }, // glConvolutionParameteri
+	{ 44480, 86, 0, 0 }, // glConvolutionParameteriEXT
+	{ 44507, 145, 0, 0 }, // glConvolutionParameteriv
+	{ 44532, 145, 0, 0 }, // glConvolutionParameterivEXT
+	{ 44560, 86, 0, 0 }, // glConvolutionParameterxOES
+	{ 44587, 145, 0, 0 }, // glConvolutionParameterxvOES
+	{ 44615, 164, 0, 0 }, // glCopyBufferSubData
+	{ 44635, 165, 0, 0 }, // glCopyColorSubTable
+	{ 44655, 165, 0, 0 }, // glCopyColorSubTableEXT
+	{ 44678, 166, 0, 0 }, // glCopyColorTable
+	{ 44695, 166, 0, 0 }, // glCopyColorTableSGI
+	{ 44715, 166, 0, 0 }, // glCopyConvolutionFilter1D
+	{ 44741, 166, 0, 0 }, // glCopyConvolutionFilter1DEXT
+	{ 44770, 167, 0, 0 }, // glCopyConvolutionFilter2D
+	{ 44796, 167, 0, 0 }, // glCopyConvolutionFilter2DEXT
+	{ 44825, 168, 0, 0 }, // glCopyImageSubData
+	{ 44844, 168, 0, 0 }, // glCopyImageSubDataNV
+	{ 44865, 169, 0, 0 }, // glCopyMultiTexImage1DEXT
+	{ 44890, 170, 0, 0 }, // glCopyMultiTexImage2DEXT
+	{ 44915, 171, 0, 0 }, // glCopyMultiTexSubImage1DEXT
+	{ 44943, 172, 0, 0 }, // glCopyMultiTexSubImage2DEXT
+	{ 44971, 173, 0, 0 }, // glCopyMultiTexSubImage3DEXT
+	{ 44999, 164, 0, 0 }, // glCopyNamedBufferSubData
+	{ 45024, 10, 0, 0 }, // glCopyPathNV
+	{ 45037, 174, 0, 0 }, // glCopyPixels
+	{ 45050, 175, 0, 0 }, // glCopyTexImage1D
+	{ 45067, 175, 0, 0 }, // glCopyTexImage1DEXT
+	{ 45087, 176, 0, 0 }, // glCopyTexImage2D
+	{ 45104, 176, 0, 0 }, // glCopyTexImage2DEXT
+	{ 45124, 177, 0, 0 }, // glCopyTexSubImage1D
+	{ 45144, 177, 0, 0 }, // glCopyTexSubImage1DEXT
+	{ 45167, 178, 0, 0 }, // glCopyTexSubImage2D
+	{ 45187, 178, 0, 0 }, // glCopyTexSubImage2DEXT
+	{ 45210, 179, 0, 0 }, // glCopyTexSubImage3D
+	{ 45230, 179, 0, 0 }, // glCopyTexSubImage3DEXT
+	{ 45253, 169, 0, 0 }, // glCopyTextureImage1DEXT
+	{ 45277, 170, 0, 0 }, // glCopyTextureImage2DEXT
+	{ 45301, 177, 0, 0 }, // glCopyTextureSubImage1D
+	{ 45325, 171, 0, 0 }, // glCopyTextureSubImage1DEXT
+	{ 45352, 178, 0, 0 }, // glCopyTextureSubImage2D
+	{ 45376, 172, 0, 0 }, // glCopyTextureSubImage2DEXT
+	{ 45403, 179, 0, 0 }, // glCopyTextureSubImage3D
+	{ 45427, 173, 0, 0 }, // glCopyTextureSubImage3DEXT
+	{ 45454, 180, 0, 0 }, // glCoverFillPathInstancedNV
+	{ 45481, 10, 0, 0 }, // glCoverFillPathNV
+	{ 45499, 180, 0, 0 }, // glCoverStrokePathInstancedNV
+	{ 45528, 10, 0, 0 }, // glCoverStrokePathNV
+	{ 45548, 9, 0, 0 }, // glCoverageModulationNV
+	{ 45571, 181, 0, 0 }, // glCoverageModulationTableNV
+	{ 45599, 182, 0, 0 }, // glCreateBuffers
+	{ 45615, 182, 0, 0 }, // glCreateCommandListsNV
+	{ 45638, 182, 0, 0 }, // glCreateFramebuffers
+	{ 45659, 182, 0, 0 }, // glCreateMemoryObjectsEXT
+	{ 45684, 184, 0, 0 }, // glCreatePerfQueryINTEL
+	{ 45707, 185, 0, 0 }, // glCreateProgram
+	{ 45723, 185, 0, 0 }, // glCreateProgramObjectARB
+	{ 45748, 182, 0, 0 }, // glCreateProgramPipelines
+	{ 45773, 185, 0, 0 }, // glCreateProgressFenceNVX
+	{ 45798, 186, 0, 0 }, // glCreateQueries
+	{ 45814, 182, 0, 0 }, // glCreateRenderbuffers
+	{ 45836, 182, 0, 0 }, // glCreateSamplers
+	{ 45853, 42, 0, 0 }, // glCreateShader
+	{ 45868, 42, 0, 0 }, // glCreateShaderObjectARB
+	{ 45892, 187, 0, 0 }, // glCreateShaderProgramEXT
+	{ 45917, 188, 0, 0 }, // glCreateShaderProgramv
+	{ 45940, 182, 0, 0 }, // glCreateStatesNV
+	{ 45957, 189, 0, 0 }, // glCreateSyncFromCLeventARB
+	{ 45984, 186, 0, 0 }, // glCreateTextures
+	{ 46001, 182, 0, 0 }, // glCreateTransformFeedbacks
+	{ 46028, 182, 0, 0 }, // glCreateVertexArrays
+	{ 46049, 9, 0, 0 }, // glCullFace
+	{ 46060, 194, 0, 0 }, // glCullParameterdvEXT
+	{ 46081, 196, 0, 0 }, // glCullParameterfvEXT
+	{ 46102, 22, 0, 0 }, // glCurrentPaletteMatrixARB
+	{ 46128, 198, 0, 0 }, // glDebugMessageCallback
+	{ 46151, 201, 0, 0 }, // glDebugMessageCallbackAMD
+	{ 46177, 198, 0, 0 }, // glDebugMessageCallbackARB
+	{ 46203, 204, 0, 0 }, // glDebugMessageControl
+	{ 46225, 204, 0, 0 }, // glDebugMessageControlARB
+	{ 46250, 205, 0, 0 }, // glDebugMessageEnableAMD
+	{ 46274, 206, 0, 0 }, // glDebugMessageInsert
+	{ 46295, 207, 0, 0 }, // glDebugMessageInsertAMD
+	{ 46319, 206, 0, 0 }, // glDebugMessageInsertARB
+	{ 46343, 9, 0, 0 }, // glDeformSGIX
+	{ 46356, 208, 0, 0 }, // glDeformationMap3dSGIX
+	{ 46379, 209, 0, 0 }, // glDeformationMap3fSGIX
+	{ 46402, 4, 0, 0 }, // glDeleteAsyncMarkersSGIX
+	{ 46427, 210, 0, 0 }, // glDeleteBuffers
+	{ 46443, 210, 0, 0 }, // glDeleteBuffersARB
+	{ 46462, 210, 0, 0 }, // glDeleteCommandListsNV
+	{ 46485, 210, 0, 0 }, // glDeleteFencesAPPLE
+	{ 46505, 210, 0, 0 }, // glDeleteFencesNV
+	{ 46522, 9, 0, 0 }, // glDeleteFragmentShaderATI
+	{ 46548, 210, 0, 0 }, // glDeleteFramebuffers
+	{ 46569, 210, 0, 0 }, // glDeleteFramebuffersEXT
+	{ 46593, 4, 0, 0 }, // glDeleteLists
+	{ 46607, 210, 0, 0 }, // glDeleteMemoryObjectsEXT
+	{ 46632, 211, 0, 0 }, // glDeleteNamedStringARB
+	{ 46655, 212, 0, 0 }, // glDeleteNamesAMD
+	{ 46672, 9, 0, 0 }, // glDeleteObjectARB
+	{ 46690, 210, 0, 0 }, // glDeleteOcclusionQueriesNV
+	{ 46717, 4, 0, 0 }, // glDeletePathsNV
+	{ 46733, 182, 0, 0 }, // glDeletePerfMonitorsAMD
+	{ 46757, 9, 0, 0 }, // glDeletePerfQueryINTEL
+	{ 46780, 9, 0, 0 }, // glDeleteProgram
+	{ 46796, 210, 0, 0 }, // glDeleteProgramPipelines
+	{ 46821, 210, 0, 0 }, // glDeleteProgramsARB
+	{ 46841, 210, 0, 0 }, // glDeleteProgramsNV
+	{ 46860, 210, 0, 0 }, // glDeleteQueries
+	{ 46876, 210, 0, 0 }, // glDeleteQueriesARB
+	{ 46895, 213, 0, 0 }, // glDeleteQueryResourceTagNV
+	{ 46922, 210, 0, 0 }, // glDeleteRenderbuffers
+	{ 46944, 210, 0, 0 }, // glDeleteRenderbuffersEXT
+	{ 46969, 210, 0, 0 }, // glDeleteSamplers
+	{ 46986, 210, 0, 0 }, // glDeleteSemaphoresEXT
+	{ 47008, 9, 0, 0 }, // glDeleteShader
+	{ 47023, 210, 0, 0 }, // glDeleteStatesNV
+	{ 47040, 214, 0, 0 }, // glDeleteSync
+	{ 47053, 210, 0, 0 }, // glDeleteTextures
+	{ 47070, 210, 0, 0 }, // glDeleteTexturesEXT
+	{ 47090, 210, 0, 0 }, // glDeleteTransformFeedbacks
+	{ 47117, 210, 0, 0 }, // glDeleteTransformFeedbacksNV
+	{ 47146, 210, 0, 0 }, // glDeleteVertexArrays
+	{ 47167, 210, 0, 0 }, // glDeleteVertexArraysAPPLE
+	{ 47193, 9, 0, 0 }, // glDeleteVertexShaderEXT
+	{ 47217, 215, 0, 0 }, // glDepthBoundsEXT
+	{ 47234, 215, 0, 0 }, // glDepthBoundsdNV
+	{ 47251, 9, 0, 0 }, // glDepthFunc
+	{ 47263, 216, 0, 0 }, // glDepthMask
+	{ 47275, 215, 0, 0 }, // glDepthRange
+	{ 47288, 217, 0, 0 }, // glDepthRangeArraydvNV
+	{ 47310, 217, 0, 0 }, // glDepthRangeArrayv
+	{ 47329, 218, 0, 0 }, // glDepthRangeIndexed
+	{ 47349, 218, 0, 0 }, // glDepthRangeIndexeddNV
+	{ 47372, 215, 0, 0 }, // glDepthRangedNV
+	{ 47388, 219, 0, 0 }, // glDepthRangef
+	{ 47402, 219, 0, 0 }, // glDepthRangefOES
+	{ 47419, 220, 0, 0 }, // glDepthRangexOES
+	{ 47436, 10, 0, 0 }, // glDetachObjectARB
+	{ 47454, 10, 0, 0 }, // glDetachShader
+	{ 47469, 95, 0, 0 }, // glDetailTexFuncSGIS
+	{ 47489, 9, 0, 0 }, // glDisable
+	{ 47499, 9, 0, 0 }, // glDisableClientState
+	{ 47520, 10, 0, 0 }, // glDisableClientStateIndexedEXT
+	{ 47551, 10, 0, 0 }, // glDisableClientStateiEXT
+	{ 47576, 10, 0, 0 }, // glDisableIndexedEXT
+	{ 47596, 9, 0, 0 }, // glDisableVariantClientStateEXT
+	{ 47627, 10, 0, 0 }, // glDisableVertexArrayAttrib
+	{ 47654, 10, 0, 0 }, // glDisableVertexArrayAttribEXT
+	{ 47684, 10, 0, 0 }, // glDisableVertexArrayEXT
+	{ 47708, 10, 0, 0 }, // glDisableVertexAttribAPPLE
+	{ 47735, 9, 0, 0 }, // glDisableVertexAttribArray
+	{ 47762, 9, 0, 0 }, // glDisableVertexAttribArrayARB
+	{ 47792, 10, 0, 0 }, // glDisablei
+	{ 47803, 29, 0, 0 }, // glDispatchCompute
+	{ 47821, 14, 0, 0 }, // glDispatchComputeGroupSizeARB
+	{ 47851, 221, 0, 0 }, // glDispatchComputeIndirect
+	{ 47877, 222, 0, 0 }, // glDrawArrays
+	{ 47890, 222, 0, 0 }, // glDrawArraysEXT
+	{ 47906, 223, 0, 0 }, // glDrawArraysIndirect
+	{ 47927, 224, 0, 0 }, // glDrawArraysInstanced
+	{ 47949, 224, 0, 0 }, // glDrawArraysInstancedARB
+	{ 47974, 225, 0, 0 }, // glDrawArraysInstancedBaseInstance
+	{ 48008, 224, 0, 0 }, // glDrawArraysInstancedEXT
+	{ 48033, 9, 0, 0 }, // glDrawBuffer
+	{ 48046, 210, 0, 0 }, // glDrawBuffers
+	{ 48060, 210, 0, 0 }, // glDrawBuffersARB
+	{ 48077, 210, 0, 0 }, // glDrawBuffersATI
+	{ 48094, 226, 0, 0 }, // glDrawCommandsAddressNV
+	{ 48118, 227, 0, 0 }, // glDrawCommandsNV
+	{ 48135, 228, 0, 0 }, // glDrawCommandsStatesAddressNV
+	{ 48165, 229, 0, 0 }, // glDrawCommandsStatesNV
+	{ 48188, 222, 0, 0 }, // glDrawElementArrayAPPLE
+	{ 48212, 4, 0, 0 }, // glDrawElementArrayATI
+	{ 48234, 230, 0, 0 }, // glDrawElements
+	{ 48249, 231, 0, 0 }, // glDrawElementsBaseVertex
+	{ 48274, 232, 0, 0 }, // glDrawElementsIndirect
+	{ 48297, 231, 0, 0 }, // glDrawElementsInstanced
+	{ 48321, 231, 0, 0 }, // glDrawElementsInstancedARB
+	{ 48348, 233, 0, 0 }, // glDrawElementsInstancedBaseInstance
+	{ 48384, 234, 0, 0 }, // glDrawElementsInstancedBaseVertex
+	{ 48418, 235, 0, 0 }, // glDrawElementsInstancedBaseVertexBaseInstance
+	{ 48464, 231, 0, 0 }, // glDrawElementsInstancedEXT
+	{ 48491, 224, 0, 0 }, // glDrawMeshArraysSUN
+	{ 48511, 221, 0, 0 }, // glDrawMeshTasksIndirectNV
+	{ 48537, 10, 0, 0 }, // glDrawMeshTasksNV
+	{ 48555, 236, 0, 0 }, // glDrawPixels
+	{ 48568, 237, 0, 0 }, // glDrawRangeElementArrayAPPLE
+	{ 48597, 238, 0, 0 }, // glDrawRangeElementArrayATI
+	{ 48624, 239, 0, 0 }, // glDrawRangeElements
+	{ 48644, 240, 0, 0 }, // glDrawRangeElementsBaseVertex
+	{ 48674, 239, 0, 0 }, // glDrawRangeElementsEXT
+	{ 48697, 241, 0, 0 }, // glDrawTextureNV
+	{ 48713, 10, 0, 0 }, // glDrawTransformFeedback
+	{ 48737, 86, 0, 0 }, // glDrawTransformFeedbackInstanced
+	{ 48770, 10, 0, 0 }, // glDrawTransformFeedbackNV
+	{ 48796, 29, 0, 0 }, // glDrawTransformFeedbackStream
+	{ 48826, 238, 0, 0 }, // glDrawTransformFeedbackStreamInstanced
+	{ 48865, 242, 0, 0 }, // glDrawVkImageNV
+	{ 48881, 243, 0, 0 }, // glEGLImageTargetRenderbufferStorageOES
+	{ 48920, 244, 0, 0 }, // glEGLImageTargetTexStorageEXT
+	{ 48950, 243, 0, 0 }, // glEGLImageTargetTexture2DOES
+	{ 48979, 244, 0, 0 }, // glEGLImageTargetTextureStorageEXT
+	{ 49013, 216, 0, 0 }, // glEdgeFlag
+	{ 49024, 22, 0, 0 }, // glEdgeFlagFormatNV
+	{ 49043, 245, 0, 0 }, // glEdgeFlagPointer
+	{ 49061, 246, 0, 0 }, // glEdgeFlagPointerEXT
+	{ 49082, 247, 0, 0 }, // glEdgeFlagPointerListIBM
+	{ 49107, 119, 0, 0 }, // glEdgeFlagv
+	{ 49119, 223, 0, 0 }, // glElementPointerAPPLE
+	{ 49141, 223, 0, 0 }, // glElementPointerATI
+	{ 49161, 9, 0, 0 }, // glEnable
+	{ 49170, 9, 0, 0 }, // glEnableClientState
+	{ 49190, 10, 0, 0 }, // glEnableClientStateIndexedEXT
+	{ 49220, 10, 0, 0 }, // glEnableClientStateiEXT
+	{ 49244, 10, 0, 0 }, // glEnableIndexedEXT
+	{ 49263, 9, 0, 0 }, // glEnableVariantClientStateEXT
+	{ 49293, 10, 0, 0 }, // glEnableVertexArrayAttrib
+	{ 49319, 10, 0, 0 }, // glEnableVertexArrayAttribEXT
+	{ 49348, 10, 0, 0 }, // glEnableVertexArrayEXT
+	{ 49371, 10, 0, 0 }, // glEnableVertexAttribAPPLE
+	{ 49397, 9, 0, 0 }, // glEnableVertexAttribArray
+	{ 49423, 9, 0, 0 }, // glEnableVertexAttribArrayARB
+	{ 49452, 10, 0, 0 }, // glEnablei
+	{ 49462, 17, 0, 0 }, // glEnd
+	{ 49468, 17, 0, 0 }, // glEndConditionalRender
+	{ 49491, 17, 0, 0 }, // glEndConditionalRenderNV
+	{ 49516, 17, 0, 0 }, // glEndConditionalRenderNVX
+	{ 49542, 17, 0, 0 }, // glEndFragmentShaderATI
+	{ 49565, 17, 0, 0 }, // glEndList
+	{ 49575, 17, 0, 0 }, // glEndOcclusionQueryNV
+	{ 49597, 9, 0, 0 }, // glEndPerfMonitorAMD
+	{ 49617, 9, 0, 0 }, // glEndPerfQueryINTEL
+	{ 49637, 9, 0, 0 }, // glEndQuery
+	{ 49648, 9, 0, 0 }, // glEndQueryARB
+	{ 49662, 10, 0, 0 }, // glEndQueryIndexed
+	{ 49680, 17, 0, 0 }, // glEndTransformFeedback
+	{ 49703, 17, 0, 0 }, // glEndTransformFeedbackEXT
+	{ 49729, 17, 0, 0 }, // glEndTransformFeedbackNV
+	{ 49754, 17, 0, 0 }, // glEndVertexShaderEXT
+	{ 49775, 9, 0, 0 }, // glEndVideoCaptureNV
+	{ 49795, 97, 0, 0 }, // glEvalCoord1d
+	{ 49809, 56, 0, 0 }, // glEvalCoord1dv
+	{ 49824, 98, 0, 0 }, // glEvalCoord1f
+	{ 49838, 60, 0, 0 }, // glEvalCoord1fv
+	{ 49853, 22, 0, 0 }, // glEvalCoord1xOES
+	{ 49870, 64, 0, 0 }, // glEvalCoord1xvOES
+	{ 49888, 215, 0, 0 }, // glEvalCoord2d
+	{ 49902, 56, 0, 0 }, // glEvalCoord2dv
+	{ 49917, 219, 0, 0 }, // glEvalCoord2f
+	{ 49931, 60, 0, 0 }, // glEvalCoord2fv
+	{ 49946, 220, 0, 0 }, // glEvalCoord2xOES
+	{ 49963, 64, 0, 0 }, // glEvalCoord2xvOES
+	{ 49981, 10, 0, 0 }, // glEvalMapsNV
+	{ 49994, 222, 0, 0 }, // glEvalMesh1
+	{ 50006, 165, 0, 0 }, // glEvalMesh2
+	{ 50018, 22, 0, 0 }, // glEvalPoint1
+	{ 50031, 220, 0, 0 }, // glEvalPoint2
+	{ 50044, 17, 0, 0 }, // glEvaluateDepthValuesARB
+	{ 50069, 144, 0, 0 }, // glExecuteProgramNV
+	{ 50088, 29, 0, 0 }, // glExtractComponentEXT
+	{ 50110, 249, 0, 0 }, // glFeedbackBuffer
+	{ 50127, 250, 0, 0 }, // glFeedbackBufferxOES
+	{ 50148, 251, 0, 0 }, // glFenceSync
+	{ 50160, 79, 0, 0 }, // glFinalCombinerInputNV
+	{ 50183, 17, 0, 0 }, // glFinish
+	{ 50192, 252, 0, 0 }, // glFinishAsyncSGIX
+	{ 50210, 9, 0, 0 }, // glFinishFenceAPPLE
+	{ 50229, 9, 0, 0 }, // glFinishFenceNV
+	{ 50245, 4, 0, 0 }, // glFinishObjectAPPLE
+	{ 50265, 17, 0, 0 }, // glFinishTextureSUNX
+	{ 50285, 17, 0, 0 }, // glFlush
+	{ 50293, 253, 0, 0 }, // glFlushMappedBufferRange
+	{ 50318, 253, 0, 0 }, // glFlushMappedBufferRangeAPPLE
+	{ 50348, 253, 0, 0 }, // glFlushMappedNamedBufferRange
+	{ 50378, 253, 0, 0 }, // glFlushMappedNamedBufferRangeEXT
+	{ 50411, 9, 0, 0 }, // glFlushPixelDataRangeNV
+	{ 50435, 17, 0, 0 }, // glFlushRasterSGIX
+	{ 50453, 9, 0, 0 }, // glFlushStaticDataIBM
+	{ 50474, 254, 0, 0 }, // glFlushVertexArrayRangeAPPLE
+	{ 50503, 17, 0, 0 }, // glFlushVertexArrayRangeNV
+	{ 50529, 4, 0, 0 }, // glFogCoordFormatNV
+	{ 50548, 70, 0, 0 }, // glFogCoordPointer
+	{ 50566, 70, 0, 0 }, // glFogCoordPointerEXT
+	{ 50587, 255, 0, 0 }, // glFogCoordPointerListIBM
+	{ 50612, 97, 0, 0 }, // glFogCoordd
+	{ 50624, 97, 0, 0 }, // glFogCoorddEXT
+	{ 50639, 56, 0, 0 }, // glFogCoorddv
+	{ 50652, 56, 0, 0 }, // glFogCoorddvEXT
+	{ 50668, 98, 0, 0 }, // glFogCoordf
+	{ 50680, 98, 0, 0 }, // glFogCoordfEXT
+	{ 50695, 60, 0, 0 }, // glFogCoordfv
+	{ 50708, 60, 0, 0 }, // glFogCoordfvEXT
+	{ 50724, 256, 0, 0 }, // glFogCoordhNV
+	{ 50738, 115, 0, 0 }, // glFogCoordhvNV
+	{ 50753, 181, 0, 0 }, // glFogFuncSGIS
+	{ 50767, 0, 0, 0 }, // glFogf
+	{ 50774, 109, 0, 0 }, // glFogfv
+	{ 50782, 4, 0, 0 }, // glFogi
+	{ 50789, 110, 0, 0 }, // glFogiv
+	{ 50797, 4, 0, 0 }, // glFogxOES
+	{ 50807, 110, 0, 0 }, // glFogxvOES
+	{ 50818, 10, 0, 0 }, // glFragmentColorMaterialSGIX
+	{ 50846, 9, 0, 0 }, // glFragmentCoverageColorNV
+	{ 50872, 0, 0, 0 }, // glFragmentLightModelfSGIX
+	{ 50898, 109, 0, 0 }, // glFragmentLightModelfvSGIX
+	{ 50925, 4, 0, 0 }, // glFragmentLightModeliSGIX
+	{ 50951, 110, 0, 0 }, // glFragmentLightModelivSGIX
+	{ 50978, 163, 0, 0 }, // glFragmentLightfSGIX
+	{ 50999, 144, 0, 0 }, // glFragmentLightfvSGIX
+	{ 51021, 86, 0, 0 }, // glFragmentLightiSGIX
+	{ 51042, 145, 0, 0 }, // glFragmentLightivSGIX
+	{ 51064, 163, 0, 0 }, // glFragmentMaterialfSGIX
+	{ 51088, 144, 0, 0 }, // glFragmentMaterialfvSGIX
+	{ 51113, 86, 0, 0 }, // glFragmentMaterialiSGIX
+	{ 51137, 145, 0, 0 }, // glFragmentMaterialivSGIX
+	{ 51162, 17, 0, 0 }, // glFrameTerminatorGREMEDY
+	{ 51187, 22, 0, 0 }, // glFrameZoomSGIX
+	{ 51203, 10, 0, 0 }, // glFramebufferDrawBufferEXT
+	{ 51230, 40, 0, 0 }, // glFramebufferDrawBuffersEXT
+	{ 51258, 17, 0, 0 }, // glFramebufferFetchBarrierEXT
+	{ 51287, 86, 0, 0 }, // glFramebufferParameteri
+	{ 51311, 86, 0, 0 }, // glFramebufferParameteriMESA
+	{ 51339, 10, 0, 0 }, // glFramebufferReadBufferEXT
+	{ 51366, 79, 0, 0 }, // glFramebufferRenderbuffer
+	{ 51392, 79, 0, 0 }, // glFramebufferRenderbufferEXT
+	{ 51421, 100, 0, 0 }, // glFramebufferSampleLocationsfvARB
+	{ 51455, 100, 0, 0 }, // glFramebufferSampleLocationsfvNV
+	{ 51488, 257, 0, 0 }, // glFramebufferSamplePositionsfvAMD
+	{ 51522, 238, 0, 0 }, // glFramebufferTexture
+	{ 51543, 258, 0, 0 }, // glFramebufferTexture1D
+	{ 51566, 258, 0, 0 }, // glFramebufferTexture1DEXT
+	{ 51592, 258, 0, 0 }, // glFramebufferTexture2D
+	{ 51615, 258, 0, 0 }, // glFramebufferTexture2DEXT
+	{ 51641, 259, 0, 0 }, // glFramebufferTexture3D
+	{ 51664, 259, 0, 0 }, // glFramebufferTexture3DEXT
+	{ 51690, 238, 0, 0 }, // glFramebufferTextureARB
+	{ 51714, 238, 0, 0 }, // glFramebufferTextureEXT
+	{ 51738, 260, 0, 0 }, // glFramebufferTextureFaceARB
+	{ 51766, 260, 0, 0 }, // glFramebufferTextureFaceEXT
+	{ 51794, 237, 0, 0 }, // glFramebufferTextureLayer
+	{ 51820, 237, 0, 0 }, // glFramebufferTextureLayerARB
+	{ 51849, 237, 0, 0 }, // glFramebufferTextureLayerEXT
+	{ 51878, 261, 0, 0 }, // glFramebufferTextureMultiviewOVR
+	{ 51911, 9, 0, 0 }, // glFreeObjectBufferATI
+	{ 51933, 9, 0, 0 }, // glFrontFace
+	{ 51945, 262, 0, 0 }, // glFrustum
+	{ 51955, 111, 0, 0 }, // glFrustumfOES
+	{ 51969, 263, 0, 0 }, // glFrustumxOES
+	{ 51983, 264, 0, 0 }, // glGenAsyncMarkersSGIX
+	{ 52005, 182, 0, 0 }, // glGenBuffers
+	{ 52018, 182, 0, 0 }, // glGenBuffersARB
+	{ 52034, 182, 0, 0 }, // glGenFencesAPPLE
+	{ 52051, 182, 0, 0 }, // glGenFencesNV
+	{ 52065, 42, 0, 0 }, // glGenFragmentShadersATI
+	{ 52089, 182, 0, 0 }, // glGenFramebuffers
+	{ 52107, 182, 0, 0 }, // glGenFramebuffersEXT
+	{ 52128, 264, 0, 0 }, // glGenLists
+	{ 52139, 265, 0, 0 }, // glGenNamesAMD
+	{ 52153, 182, 0, 0 }, // glGenOcclusionQueriesNV
+	{ 52177, 264, 0, 0 }, // glGenPathsNV
+	{ 52190, 182, 0, 0 }, // glGenPerfMonitorsAMD
+	{ 52211, 182, 0, 0 }, // glGenProgramPipelines
+	{ 52233, 182, 0, 0 }, // glGenProgramsARB
+	{ 52250, 182, 0, 0 }, // glGenProgramsNV
+	{ 52266, 182, 0, 0 }, // glGenQueries
+	{ 52279, 182, 0, 0 }, // glGenQueriesARB
+	{ 52295, 266, 0, 0 }, // glGenQueryResourceTagNV
+	{ 52319, 182, 0, 0 }, // glGenRenderbuffers
+	{ 52338, 182, 0, 0 }, // glGenRenderbuffersEXT
+	{ 52360, 182, 0, 0 }, // glGenSamplers
+	{ 52374, 182, 0, 0 }, // glGenSemaphoresEXT
+	{ 52393, 268, 0, 0 }, // glGenSymbolsEXT
+	{ 52409, 182, 0, 0 }, // glGenTextures
+	{ 52423, 182, 0, 0 }, // glGenTexturesEXT
+	{ 52440, 182, 0, 0 }, // glGenTransformFeedbacks
+	{ 52464, 182, 0, 0 }, // glGenTransformFeedbacksNV
+	{ 52490, 182, 0, 0 }, // glGenVertexArrays
+	{ 52508, 182, 0, 0 }, // glGenVertexArraysAPPLE
+	{ 52531, 42, 0, 0 }, // glGenVertexShadersEXT
+	{ 52553, 9, 0, 0 }, // glGenerateMipmap
+	{ 52570, 9, 0, 0 }, // glGenerateMipmapEXT
+	{ 52590, 10, 0, 0 }, // glGenerateMultiTexMipmapEXT
+	{ 52618, 9, 0, 0 }, // glGenerateTextureMipmap
+	{ 52642, 10, 0, 0 }, // glGenerateTextureMipmapEXT
+	{ 52669, 269, 0, 0 }, // glGetActiveAtomicCounterBufferiv
+	{ 52702, 270, 0, 0 }, // glGetActiveAttrib
+	{ 52720, 270, 0, 0 }, // glGetActiveAttribARB
+	{ 52741, 273, 0, 0 }, // glGetActiveSubroutineName
+	{ 52767, 273, 0, 0 }, // glGetActiveSubroutineUniformName
+	{ 52800, 274, 0, 0 }, // glGetActiveSubroutineUniformiv
+	{ 52831, 270, 0, 0 }, // glGetActiveUniform
+	{ 52850, 270, 0, 0 }, // glGetActiveUniformARB
+	{ 52872, 275, 0, 0 }, // glGetActiveUniformBlockName
+	{ 52900, 269, 0, 0 }, // glGetActiveUniformBlockiv
+	{ 52926, 275, 0, 0 }, // glGetActiveUniformName
+	{ 52949, 276, 0, 0 }, // glGetActiveUniformsiv
+	{ 52971, 270, 0, 0 }, // glGetActiveVaryingNV
+	{ 52992, 277, 0, 0 }, // glGetArrayObjectfvATI
+	{ 53014, 278, 0, 0 }, // glGetArrayObjectivATI
+	{ 53036, 279, 0, 0 }, // glGetAttachedObjectsARB
+	{ 53060, 279, 0, 0 }, // glGetAttachedShaders
+	{ 53081, 280, 0, 0 }, // glGetAttribLocation
+	{ 53101, 280, 0, 0 }, // glGetAttribLocationARB
+	{ 53124, 281, 0, 0 }, // glGetBooleanIndexedvEXT
+	{ 53148, 281, 0, 0 }, // glGetBooleani_v
+	{ 53164, 282, 0, 0 }, // glGetBooleanv
+	{ 53178, 283, 0, 0 }, // glGetBufferParameteri64v
+	{ 53203, 278, 0, 0 }, // glGetBufferParameteriv
+	{ 53226, 278, 0, 0 }, // glGetBufferParameterivARB
+	{ 53252, 286, 0, 0 }, // glGetBufferParameterui64vNV
+	{ 53280, 288, 0, 0 }, // glGetBufferPointerv
+	{ 53300, 288, 0, 0 }, // glGetBufferPointervARB
+	{ 53323, 290, 0, 0 }, // glGetBufferSubData
+	{ 53342, 290, 0, 0 }, // glGetBufferSubDataARB
+	{ 53364, 194, 0, 0 }, // glGetClipPlane
+	{ 53379, 196, 0, 0 }, // glGetClipPlanefOES
+	{ 53398, 291, 0, 0 }, // glGetClipPlanexOES
+	{ 53417, 292, 0, 0 }, // glGetColorTable
+	{ 53433, 292, 0, 0 }, // glGetColorTableEXT
+	{ 53452, 277, 0, 0 }, // glGetColorTableParameterfv
+	{ 53479, 277, 0, 0 }, // glGetColorTableParameterfvEXT
+	{ 53509, 277, 0, 0 }, // glGetColorTableParameterfvSGI
+	{ 53539, 278, 0, 0 }, // glGetColorTableParameteriv
+	{ 53566, 278, 0, 0 }, // glGetColorTableParameterivEXT
+	{ 53596, 278, 0, 0 }, // glGetColorTableParameterivSGI
+	{ 53626, 292, 0, 0 }, // glGetColorTableSGI
+	{ 53645, 293, 0, 0 }, // glGetCombinerInputParameterfvNV
+	{ 53677, 274, 0, 0 }, // glGetCombinerInputParameterivNV
+	{ 53709, 294, 0, 0 }, // glGetCombinerOutputParameterfvNV
+	{ 53742, 269, 0, 0 }, // glGetCombinerOutputParameterivNV
+	{ 53775, 277, 0, 0 }, // glGetCombinerStageParameterfvNV
+	{ 53807, 41, 0, 0 }, // glGetCommandHeaderNV
+	{ 53828, 295, 0, 0 }, // glGetCompressedMultiTexImageEXT
+	{ 53860, 296, 0, 0 }, // glGetCompressedTexImage
+	{ 53884, 296, 0, 0 }, // glGetCompressedTexImageARB
+	{ 53911, 297, 0, 0 }, // glGetCompressedTextureImage
+	{ 53939, 295, 0, 0 }, // glGetCompressedTextureImageEXT
+	{ 53970, 298, 0, 0 }, // glGetCompressedTextureSubImage
+	{ 54001, 292, 0, 0 }, // glGetConvolutionFilter
+	{ 54024, 292, 0, 0 }, // glGetConvolutionFilterEXT
+	{ 54050, 277, 0, 0 }, // glGetConvolutionParameterfv
+	{ 54078, 277, 0, 0 }, // glGetConvolutionParameterfvEXT
+	{ 54109, 278, 0, 0 }, // glGetConvolutionParameteriv
+	{ 54137, 278, 0, 0 }, // glGetConvolutionParameterivEXT
+	{ 54168, 278, 0, 0 }, // glGetConvolutionParameterxvOES
+	{ 54199, 299, 0, 0 }, // glGetCoverageModulationTableNV
+	{ 54230, 300, 0, 0 }, // glGetDebugMessageLog
+	{ 54251, 301, 0, 0 }, // glGetDebugMessageLogAMD
+	{ 54275, 300, 0, 0 }, // glGetDebugMessageLogARB
+	{ 54299, 196, 0, 0 }, // glGetDetailTexFuncSGIS
+	{ 54322, 302, 0, 0 }, // glGetDoubleIndexedvEXT
+	{ 54345, 302, 0, 0 }, // glGetDoublei_v
+	{ 54360, 302, 0, 0 }, // glGetDoublei_vEXT
+	{ 54378, 194, 0, 0 }, // glGetDoublev
+	{ 54391, 185, 0, 0 }, // glGetError
+	{ 54402, 278, 0, 0 }, // glGetFenceivNV
+	{ 54417, 277, 0, 0 }, // glGetFinalCombinerInputParameterfvNV
+	{ 54454, 278, 0, 0 }, // glGetFinalCombinerInputParameterivNV
+	{ 54491, 303, 0, 0 }, // glGetFirstPerfQueryIdINTEL
+	{ 54518, 291, 0, 0 }, // glGetFixedvOES
+	{ 54533, 277, 0, 0 }, // glGetFloatIndexedvEXT
+	{ 54555, 277, 0, 0 }, // glGetFloati_v
+	{ 54569, 277, 0, 0 }, // glGetFloati_vEXT
+	{ 54586, 196, 0, 0 }, // glGetFloatv
+	{ 54598, 304, 0, 0 }, // glGetFogFuncSGIS
+	{ 54615, 280, 0, 0 }, // glGetFragDataIndex
+	{ 54634, 280, 0, 0 }, // glGetFragDataLocation
+	{ 54656, 280, 0, 0 }, // glGetFragDataLocationEXT
+	{ 54681, 277, 0, 0 }, // glGetFragmentLightfvSGIX
+	{ 54706, 278, 0, 0 }, // glGetFragmentLightivSGIX
+	{ 54731, 277, 0, 0 }, // glGetFragmentMaterialfvSGIX
+	{ 54759, 278, 0, 0 }, // glGetFragmentMaterialivSGIX
+	{ 54787, 269, 0, 0 }, // glGetFramebufferAttachmentParameteriv
+	{ 54825, 269, 0, 0 }, // glGetFramebufferAttachmentParameterivEXT
+	{ 54866, 305, 0, 0 }, // glGetFramebufferParameterfvAMD
+	{ 54897, 278, 0, 0 }, // glGetFramebufferParameteriv
+	{ 54925, 278, 0, 0 }, // glGetFramebufferParameterivEXT
+	{ 54956, 278, 0, 0 }, // glGetFramebufferParameterivMESA
+	{ 54988, 185, 0, 0 }, // glGetGraphicsResetStatus
+	{ 55013, 185, 0, 0 }, // glGetGraphicsResetStatusARB
+	{ 55041, 42, 0, 0 }, // glGetHandleARB
+	{ 55056, 306, 0, 0 }, // glGetHistogram
+	{ 55071, 306, 0, 0 }, // glGetHistogramEXT
+	{ 55089, 277, 0, 0 }, // glGetHistogramParameterfv
+	{ 55115, 277, 0, 0 }, // glGetHistogramParameterfvEXT
+	{ 55144, 278, 0, 0 }, // glGetHistogramParameteriv
+	{ 55170, 278, 0, 0 }, // glGetHistogramParameterivEXT
+	{ 55199, 278, 0, 0 }, // glGetHistogramParameterxvOES
+	{ 55228, 307, 0, 0 }, // glGetImageHandleARB
+	{ 55248, 307, 0, 0 }, // glGetImageHandleNV
+	{ 55267, 277, 0, 0 }, // glGetImageTransformParameterfvHP
+	{ 55300, 278, 0, 0 }, // glGetImageTransformParameterivHP
+	{ 55333, 308, 0, 0 }, // glGetInfoLogARB
+	{ 55349, 309, 0, 0 }, // glGetInstrumentsSGIX
+	{ 55370, 283, 0, 0 }, // glGetInteger64i_v
+	{ 55388, 310, 0, 0 }, // glGetInteger64v
+	{ 55404, 278, 0, 0 }, // glGetIntegerIndexedvEXT
+	{ 55428, 278, 0, 0 }, // glGetIntegeri_v
+	{ 55444, 286, 0, 0 }, // glGetIntegerui64i_vNV
+	{ 55466, 311, 0, 0 }, // glGetIntegerui64vNV
+	{ 55486, 291, 0, 0 }, // glGetIntegerv
+	{ 55500, 312, 0, 0 }, // glGetInternalformatSampleivNV
+	{ 55530, 313, 0, 0 }, // glGetInternalformati64v
+	{ 55554, 314, 0, 0 }, // glGetInternalformativ
+	{ 55576, 281, 0, 0 }, // glGetInvariantBooleanvEXT
+	{ 55602, 277, 0, 0 }, // glGetInvariantFloatvEXT
+	{ 55626, 278, 0, 0 }, // glGetInvariantIntegervEXT
+	{ 55652, 277, 0, 0 }, // glGetLightfv
+	{ 55665, 278, 0, 0 }, // glGetLightiv
+	{ 55678, 278, 0, 0 }, // glGetLightxOES
+	{ 55693, 277, 0, 0 }, // glGetListParameterfvSGIX
+	{ 55718, 278, 0, 0 }, // glGetListParameterivSGIX
+	{ 55743, 281, 0, 0 }, // glGetLocalConstantBooleanvEXT
+	{ 55773, 277, 0, 0 }, // glGetLocalConstantFloatvEXT
+	{ 55801, 278, 0, 0 }, // glGetLocalConstantIntegervEXT
+	{ 55831, 294, 0, 0 }, // glGetMapAttribParameterfvNV
+	{ 55859, 269, 0, 0 }, // glGetMapAttribParameterivNV
+	{ 55887, 315, 0, 0 }, // glGetMapControlPointsNV
+	{ 55911, 277, 0, 0 }, // glGetMapParameterfvNV
+	{ 55933, 278, 0, 0 }, // glGetMapParameterivNV
+	{ 55955, 302, 0, 0 }, // glGetMapdv
+	{ 55966, 277, 0, 0 }, // glGetMapfv
+	{ 55977, 278, 0, 0 }, // glGetMapiv
+	{ 55988, 278, 0, 0 }, // glGetMapxvOES
+	{ 56002, 277, 0, 0 }, // glGetMaterialfv
+	{ 56018, 278, 0, 0 }, // glGetMaterialiv
+	{ 56034, 86, 0, 0 }, // glGetMaterialxOES
+	{ 56052, 316, 0, 0 }, // glGetMemoryObjectDetachedResourcesuivNV
+	{ 56092, 278, 0, 0 }, // glGetMemoryObjectParameterivEXT
+	{ 56124, 306, 0, 0 }, // glGetMinmax
+	{ 56136, 306, 0, 0 }, // glGetMinmaxEXT
+	{ 56151, 277, 0, 0 }, // glGetMinmaxParameterfv
+	{ 56174, 277, 0, 0 }, // glGetMinmaxParameterfvEXT
+	{ 56200, 278, 0, 0 }, // glGetMinmaxParameteriv
+	{ 56223, 278, 0, 0 }, // glGetMinmaxParameterivEXT
+	{ 56249, 294, 0, 0 }, // glGetMultiTexEnvfvEXT
+	{ 56271, 269, 0, 0 }, // glGetMultiTexEnvivEXT
+	{ 56293, 317, 0, 0 }, // glGetMultiTexGendvEXT
+	{ 56315, 294, 0, 0 }, // glGetMultiTexGenfvEXT
+	{ 56337, 269, 0, 0 }, // glGetMultiTexGenivEXT
+	{ 56359, 318, 0, 0 }, // glGetMultiTexImageEXT
+	{ 56381, 319, 0, 0 }, // glGetMultiTexLevelParameterfvEXT
+	{ 56414, 320, 0, 0 }, // glGetMultiTexLevelParameterivEXT
+	{ 56447, 269, 0, 0 }, // glGetMultiTexParameterIivEXT
+	{ 56476, 321, 0, 0 }, // glGetMultiTexParameterIuivEXT
+	{ 56506, 294, 0, 0 }, // glGetMultiTexParameterfvEXT
+	{ 56534, 269, 0, 0 }, // glGetMultiTexParameterivEXT
+	{ 56562, 277, 0, 0 }, // glGetMultisamplefv
+	{ 56581, 277, 0, 0 }, // glGetMultisamplefvNV
+	{ 56602, 283, 0, 0 }, // glGetNamedBufferParameteri64v
+	{ 56632, 278, 0, 0 }, // glGetNamedBufferParameteriv
+	{ 56660, 278, 0, 0 }, // glGetNamedBufferParameterivEXT
+	{ 56691, 286, 0, 0 }, // glGetNamedBufferParameterui64vNV
+	{ 56724, 288, 0, 0 }, // glGetNamedBufferPointerv
+	{ 56749, 288, 0, 0 }, // glGetNamedBufferPointervEXT
+	{ 56777, 290, 0, 0 }, // glGetNamedBufferSubData
+	{ 56801, 290, 0, 0 }, // glGetNamedBufferSubDataEXT
+	{ 56828, 269, 0, 0 }, // glGetNamedFramebufferAttachmentParameteriv
+	{ 56871, 269, 0, 0 }, // glGetNamedFramebufferAttachmentParameterivEXT
+	{ 56917, 305, 0, 0 }, // glGetNamedFramebufferParameterfvAMD
+	{ 56953, 278, 0, 0 }, // glGetNamedFramebufferParameteriv
+	{ 56986, 278, 0, 0 }, // glGetNamedFramebufferParameterivEXT
+	{ 57022, 269, 0, 0 }, // glGetNamedProgramLocalParameterIivEXT
+	{ 57060, 321, 0, 0 }, // glGetNamedProgramLocalParameterIuivEXT
+	{ 57099, 317, 0, 0 }, // glGetNamedProgramLocalParameterdvEXT
+	{ 57136, 294, 0, 0 }, // glGetNamedProgramLocalParameterfvEXT
+	{ 57173, 292, 0, 0 }, // glGetNamedProgramStringEXT
+	{ 57200, 269, 0, 0 }, // glGetNamedProgramivEXT
+	{ 57223, 278, 0, 0 }, // glGetNamedRenderbufferParameteriv
+	{ 57257, 278, 0, 0 }, // glGetNamedRenderbufferParameterivEXT
+	{ 57294, 322, 0, 0 }, // glGetNamedStringARB
+	{ 57314, 323, 0, 0 }, // glGetNamedStringivARB
+	{ 57336, 184, 0, 0 }, // glGetNextPerfQueryIdINTEL
+	{ 57362, 277, 0, 0 }, // glGetObjectBufferfvATI
+	{ 57385, 278, 0, 0 }, // glGetObjectBufferivATI
+	{ 57408, 275, 0, 0 }, // glGetObjectLabel
+	{ 57425, 275, 0, 0 }, // glGetObjectLabelEXT
+	{ 57445, 277, 0, 0 }, // glGetObjectParameterfvARB
+	{ 57471, 269, 0, 0 }, // glGetObjectParameterivAPPLE
+	{ 57499, 278, 0, 0 }, // glGetObjectParameterivARB
+	{ 57525, 324, 0, 0 }, // glGetObjectPtrLabel
+	{ 57545, 278, 0, 0 }, // glGetOcclusionQueryivNV
+	{ 57569, 265, 0, 0 }, // glGetOcclusionQueryuivNV
+	{ 57594, 277, 0, 0 }, // glGetPathColorGenfvNV
+	{ 57616, 278, 0, 0 }, // glGetPathColorGenivNV
+	{ 57638, 282, 0, 0 }, // glGetPathCommandsNV
+	{ 57658, 196, 0, 0 }, // glGetPathCoordsNV
+	{ 57676, 196, 0, 0 }, // glGetPathDashArrayNV
+	{ 57697, 325, 0, 0 }, // glGetPathLengthNV
+	{ 57715, 326, 0, 0 }, // glGetPathMetricRangeNV
+	{ 57738, 327, 0, 0 }, // glGetPathMetricsNV
+	{ 57757, 277, 0, 0 }, // glGetPathParameterfvNV
+	{ 57780, 278, 0, 0 }, // glGetPathParameterivNV
+	{ 57803, 328, 0, 0 }, // glGetPathSpacingNV
+	{ 57822, 277, 0, 0 }, // glGetPathTexGenfvNV
+	{ 57842, 278, 0, 0 }, // glGetPathTexGenivNV
+	{ 57862, 329, 0, 0 }, // glGetPerfCounterInfoINTEL
+	{ 57888, 330, 0, 0 }, // glGetPerfMonitorCounterDataAMD
+	{ 57919, 292, 0, 0 }, // glGetPerfMonitorCounterInfoAMD
+	{ 57950, 275, 0, 0 }, // glGetPerfMonitorCounterStringAMD
+	{ 57983, 331, 0, 0 }, // glGetPerfMonitorCountersAMD
+	{ 58011, 308, 0, 0 }, // glGetPerfMonitorGroupStringAMD
+	{ 58042, 332, 0, 0 }, // glGetPerfMonitorGroupsAMD
+	{ 58068, 333, 0, 0 }, // glGetPerfQueryDataINTEL
+	{ 58092, 334, 0, 0 }, // glGetPerfQueryIdByNameINTEL
+	{ 58120, 335, 0, 0 }, // glGetPerfQueryInfoINTEL
+	{ 58144, 196, 0, 0 }, // glGetPixelMapfv
+	{ 58160, 184, 0, 0 }, // glGetPixelMapuiv
+	{ 58177, 336, 0, 0 }, // glGetPixelMapusv
+	{ 58194, 338, 0, 0 }, // glGetPixelMapxv
+	{ 58210, 196, 0, 0 }, // glGetPixelTexGenParameterfvSGIS
+	{ 58242, 291, 0, 0 }, // glGetPixelTexGenParameterivSGIS
+	{ 58274, 277, 0, 0 }, // glGetPixelTransformParameterfvEXT
+	{ 58308, 278, 0, 0 }, // glGetPixelTransformParameterivEXT
+	{ 58342, 288, 0, 0 }, // glGetPointerIndexedvEXT
+	{ 58366, 288, 0, 0 }, // glGetPointeri_vEXT
+	{ 58385, 339, 0, 0 }, // glGetPointerv
+	{ 58399, 339, 0, 0 }, // glGetPointervEXT
+	{ 58416, 340, 0, 0 }, // glGetPolygonStipple
+	{ 58436, 341, 0, 0 }, // glGetProgramBinary
+	{ 58455, 278, 0, 0 }, // glGetProgramEnvParameterIivNV
+	{ 58485, 265, 0, 0 }, // glGetProgramEnvParameterIuivNV
+	{ 58516, 302, 0, 0 }, // glGetProgramEnvParameterdvARB
+	{ 58546, 277, 0, 0 }, // glGetProgramEnvParameterfvARB
+	{ 58576, 308, 0, 0 }, // glGetProgramInfoLog
+	{ 58596, 269, 0, 0 }, // glGetProgramInterfaceiv
+	{ 58620, 278, 0, 0 }, // glGetProgramLocalParameterIivNV
+	{ 58652, 265, 0, 0 }, // glGetProgramLocalParameterIuivNV
+	{ 58685, 302, 0, 0 }, // glGetProgramLocalParameterdvARB
+	{ 58717, 277, 0, 0 }, // glGetProgramLocalParameterfvARB
+	{ 58749, 342, 0, 0 }, // glGetProgramNamedParameterdvNV
+	{ 58780, 343, 0, 0 }, // glGetProgramNamedParameterfvNV
+	{ 58811, 317, 0, 0 }, // glGetProgramParameterdvNV
+	{ 58837, 294, 0, 0 }, // glGetProgramParameterfvNV
+	{ 58863, 308, 0, 0 }, // glGetProgramPipelineInfoLog
+	{ 58891, 278, 0, 0 }, // glGetProgramPipelineiv
+	{ 58914, 344, 0, 0 }, // glGetProgramResourceIndex
+	{ 58940, 345, 0, 0 }, // glGetProgramResourceLocation
+	{ 58969, 345, 0, 0 }, // glGetProgramResourceLocationIndex
+	{ 59003, 273, 0, 0 }, // glGetProgramResourceName
+	{ 59028, 346, 0, 0 }, // glGetProgramResourcefvNV
+	{ 59053, 347, 0, 0 }, // glGetProgramResourceiv
+	{ 59076, 269, 0, 0 }, // glGetProgramStageiv
+	{ 59096, 348, 0, 0 }, // glGetProgramStringARB
+	{ 59118, 281, 0, 0 }, // glGetProgramStringNV
+	{ 59139, 265, 0, 0 }, // glGetProgramSubroutineParameteruivNV
+	{ 59176, 278, 0, 0 }, // glGetProgramiv
+	{ 59191, 278, 0, 0 }, // glGetProgramivARB
+	{ 59209, 278, 0, 0 }, // glGetProgramivNV
+	{ 59226, 31, 0, 0 }, // glGetQueryBufferObjecti64v
+	{ 59253, 31, 0, 0 }, // glGetQueryBufferObjectiv
+	{ 59278, 31, 0, 0 }, // glGetQueryBufferObjectui64v
+	{ 59306, 31, 0, 0 }, // glGetQueryBufferObjectuiv
+	{ 59332, 269, 0, 0 }, // glGetQueryIndexediv
+	{ 59352, 283, 0, 0 }, // glGetQueryObjecti64v
+	{ 59373, 283, 0, 0 }, // glGetQueryObjecti64vEXT
+	{ 59397, 278, 0, 0 }, // glGetQueryObjectiv
+	{ 59416, 278, 0, 0 }, // glGetQueryObjectivARB
+	{ 59438, 286, 0, 0 }, // glGetQueryObjectui64v
+	{ 59460, 286, 0, 0 }, // glGetQueryObjectui64vEXT
+	{ 59485, 265, 0, 0 }, // glGetQueryObjectuiv
+	{ 59505, 265, 0, 0 }, // glGetQueryObjectuivARB
+	{ 59528, 278, 0, 0 }, // glGetQueryiv
+	{ 59541, 278, 0, 0 }, // glGetQueryivARB
+	{ 59557, 278, 0, 0 }, // glGetRenderbufferParameteriv
+	{ 59586, 278, 0, 0 }, // glGetRenderbufferParameterivEXT
+	{ 59618, 278, 0, 0 }, // glGetSamplerParameterIiv
+	{ 59643, 265, 0, 0 }, // glGetSamplerParameterIuiv
+	{ 59669, 277, 0, 0 }, // glGetSamplerParameterfv
+	{ 59693, 278, 0, 0 }, // glGetSamplerParameteriv
+	{ 59717, 286, 0, 0 }, // glGetSemaphoreParameterui64vEXT
+	{ 59749, 349, 0, 0 }, // glGetSeparableFilter
+	{ 59770, 349, 0, 0 }, // glGetSeparableFilterEXT
+	{ 59794, 308, 0, 0 }, // glGetShaderInfoLog
+	{ 59813, 350, 0, 0 }, // glGetShaderPrecisionFormat
+	{ 59840, 308, 0, 0 }, // glGetShaderSource
+	{ 59858, 308, 0, 0 }, // glGetShaderSourceARB
+	{ 59879, 278, 0, 0 }, // glGetShaderiv
+	{ 59893, 265, 0, 0 }, // glGetShadingRateImagePaletteNV
+	{ 59924, 269, 0, 0 }, // glGetShadingRateSampleLocationivNV
+	{ 59959, 196, 0, 0 }, // glGetSharpenTexFuncSGIS
+	{ 59983, 351, 0, 0 }, // glGetStageIndexNV
+	{ 60001, 352, 0, 0 }, // glGetString
+	{ 60013, 353, 0, 0 }, // glGetStringi
+	{ 60026, 344, 0, 0 }, // glGetSubroutineIndex
+	{ 60047, 345, 0, 0 }, // glGetSubroutineUniformLocation
+	{ 60078, 354, 0, 0 }, // glGetSynciv
+	{ 60090, 196, 0, 0 }, // glGetTexBumpParameterfvATI
+	{ 60117, 291, 0, 0 }, // glGetTexBumpParameterivATI
+	{ 60144, 277, 0, 0 }, // glGetTexEnvfv
+	{ 60158, 278, 0, 0 }, // glGetTexEnviv
+	{ 60172, 278, 0, 0 }, // glGetTexEnvxvOES
+	{ 60189, 277, 0, 0 }, // glGetTexFilterFuncSGIS
+	{ 60212, 302, 0, 0 }, // glGetTexGendv
+	{ 60226, 277, 0, 0 }, // glGetTexGenfv
+	{ 60240, 278, 0, 0 }, // glGetTexGeniv
+	{ 60254, 278, 0, 0 }, // glGetTexGenxvOES
+	{ 60271, 355, 0, 0 }, // glGetTexImage
+	{ 60285, 356, 0, 0 }, // glGetTexLevelParameterfv
+	{ 60310, 357, 0, 0 }, // glGetTexLevelParameteriv
+	{ 60335, 357, 0, 0 }, // glGetTexLevelParameterxvOES
+	{ 60363, 278, 0, 0 }, // glGetTexParameterIiv
+	{ 60384, 278, 0, 0 }, // glGetTexParameterIivEXT
+	{ 60408, 265, 0, 0 }, // glGetTexParameterIuiv
+	{ 60430, 265, 0, 0 }, // glGetTexParameterIuivEXT
+	{ 60455, 288, 0, 0 }, // glGetTexParameterPointervAPPLE
+	{ 60486, 277, 0, 0 }, // glGetTexParameterfv
+	{ 60506, 278, 0, 0 }, // glGetTexParameteriv
+	{ 60526, 278, 0, 0 }, // glGetTexParameterxvOES
+	{ 60549, 358, 0, 0 }, // glGetTextureHandleARB
+	{ 60571, 358, 0, 0 }, // glGetTextureHandleNV
+	{ 60592, 359, 0, 0 }, // glGetTextureImage
+	{ 60610, 318, 0, 0 }, // glGetTextureImageEXT
+	{ 60631, 356, 0, 0 }, // glGetTextureLevelParameterfv
+	{ 60660, 319, 0, 0 }, // glGetTextureLevelParameterfvEXT
+	{ 60692, 357, 0, 0 }, // glGetTextureLevelParameteriv
+	{ 60721, 320, 0, 0 }, // glGetTextureLevelParameterivEXT
+	{ 60753, 278, 0, 0 }, // glGetTextureParameterIiv
+	{ 60778, 269, 0, 0 }, // glGetTextureParameterIivEXT
+	{ 60806, 265, 0, 0 }, // glGetTextureParameterIuiv
+	{ 60832, 321, 0, 0 }, // glGetTextureParameterIuivEXT
+	{ 60861, 277, 0, 0 }, // glGetTextureParameterfv
+	{ 60885, 294, 0, 0 }, // glGetTextureParameterfvEXT
+	{ 60912, 278, 0, 0 }, // glGetTextureParameteriv
+	{ 60936, 269, 0, 0 }, // glGetTextureParameterivEXT
+	{ 60963, 360, 0, 0 }, // glGetTextureSamplerHandleARB
+	{ 60992, 360, 0, 0 }, // glGetTextureSamplerHandleNV
+	{ 61020, 361, 0, 0 }, // glGetTextureSubImage
+	{ 61041, 269, 0, 0 }, // glGetTrackMatrixivNV
+	{ 61062, 270, 0, 0 }, // glGetTransformFeedbackVarying
+	{ 61092, 270, 0, 0 }, // glGetTransformFeedbackVaryingEXT
+	{ 61125, 278, 0, 0 }, // glGetTransformFeedbackVaryingNV
+	{ 61157, 362, 0, 0 }, // glGetTransformFeedbacki64_v
+	{ 61185, 269, 0, 0 }, // glGetTransformFeedbacki_v
+	{ 61211, 278, 0, 0 }, // glGetTransformFeedbackiv
+	{ 61236, 187, 0, 0 }, // glGetUniformBlockIndex
+	{ 61259, 363, 0, 0 }, // glGetUniformBufferSizeEXT
+	{ 61285, 364, 0, 0 }, // glGetUniformIndices
+	{ 61305, 280, 0, 0 }, // glGetUniformLocation
+	{ 61326, 280, 0, 0 }, // glGetUniformLocationARB
+	{ 61350, 365, 0, 0 }, // glGetUniformOffsetEXT
+	{ 61372, 186, 0, 0 }, // glGetUniformSubroutineuiv
+	{ 61398, 366, 0, 0 }, // glGetUniformdv
+	{ 61413, 367, 0, 0 }, // glGetUniformfv
+	{ 61428, 367, 0, 0 }, // glGetUniformfvARB
+	{ 61446, 368, 0, 0 }, // glGetUniformi64vARB
+	{ 61466, 368, 0, 0 }, // glGetUniformi64vNV
+	{ 61485, 338, 0, 0 }, // glGetUniformiv
+	{ 61500, 338, 0, 0 }, // glGetUniformivARB
+	{ 61518, 369, 0, 0 }, // glGetUniformui64vARB
+	{ 61539, 369, 0, 0 }, // glGetUniformui64vNV
+	{ 61559, 186, 0, 0 }, // glGetUniformuiv
+	{ 61575, 186, 0, 0 }, // glGetUniformuivEXT
+	{ 61594, 281, 0, 0 }, // glGetUnsignedBytei_vEXT
+	{ 61618, 282, 0, 0 }, // glGetUnsignedBytevEXT
+	{ 61640, 277, 0, 0 }, // glGetVariantArrayObjectfvATI
+	{ 61669, 278, 0, 0 }, // glGetVariantArrayObjectivATI
+	{ 61698, 281, 0, 0 }, // glGetVariantBooleanvEXT
+	{ 61722, 277, 0, 0 }, // glGetVariantFloatvEXT
+	{ 61744, 278, 0, 0 }, // glGetVariantIntegervEXT
+	{ 61768, 288, 0, 0 }, // glGetVariantPointervEXT
+	{ 61792, 280, 0, 0 }, // glGetVaryingLocationNV
+	{ 61815, 362, 0, 0 }, // glGetVertexArrayIndexed64iv
+	{ 61843, 269, 0, 0 }, // glGetVertexArrayIndexediv
+	{ 61869, 269, 0, 0 }, // glGetVertexArrayIntegeri_vEXT
+	{ 61899, 278, 0, 0 }, // glGetVertexArrayIntegervEXT
+	{ 61927, 370, 0, 0 }, // glGetVertexArrayPointeri_vEXT
+	{ 61957, 288, 0, 0 }, // glGetVertexArrayPointervEXT
+	{ 61985, 278, 0, 0 }, // glGetVertexArrayiv
+	{ 62004, 277, 0, 0 }, // glGetVertexAttribArrayObjectfvATI
+	{ 62038, 278, 0, 0 }, // glGetVertexAttribArrayObjectivATI
+	{ 62072, 278, 0, 0 }, // glGetVertexAttribIiv
+	{ 62093, 278, 0, 0 }, // glGetVertexAttribIivEXT
+	{ 62117, 265, 0, 0 }, // glGetVertexAttribIuiv
+	{ 62139, 265, 0, 0 }, // glGetVertexAttribIuivEXT
+	{ 62164, 302, 0, 0 }, // glGetVertexAttribLdv
+	{ 62185, 302, 0, 0 }, // glGetVertexAttribLdvEXT
+	{ 62209, 283, 0, 0 }, // glGetVertexAttribLi64vNV
+	{ 62234, 286, 0, 0 }, // glGetVertexAttribLui64vARB
+	{ 62261, 286, 0, 0 }, // glGetVertexAttribLui64vNV
+	{ 62287, 288, 0, 0 }, // glGetVertexAttribPointerv
+	{ 62313, 288, 0, 0 }, // glGetVertexAttribPointervARB
+	{ 62342, 288, 0, 0 }, // glGetVertexAttribPointervNV
+	{ 62370, 302, 0, 0 }, // glGetVertexAttribdv
+	{ 62390, 302, 0, 0 }, // glGetVertexAttribdvARB
+	{ 62413, 302, 0, 0 }, // glGetVertexAttribdvNV
+	{ 62435, 277, 0, 0 }, // glGetVertexAttribfv
+	{ 62455, 277, 0, 0 }, // glGetVertexAttribfvARB
+	{ 62478, 277, 0, 0 }, // glGetVertexAttribfvNV
+	{ 62500, 278, 0, 0 }, // glGetVertexAttribiv
+	{ 62520, 278, 0, 0 }, // glGetVertexAttribivARB
+	{ 62543, 278, 0, 0 }, // glGetVertexAttribivNV
+	{ 62565, 317, 0, 0 }, // glGetVideoCaptureStreamdvNV
+	{ 62593, 294, 0, 0 }, // glGetVideoCaptureStreamfvNV
+	{ 62621, 269, 0, 0 }, // glGetVideoCaptureStreamivNV
+	{ 62649, 278, 0, 0 }, // glGetVideoCaptureivNV
+	{ 62671, 283, 0, 0 }, // glGetVideoi64vNV
+	{ 62688, 278, 0, 0 }, // glGetVideoivNV
+	{ 62703, 286, 0, 0 }, // glGetVideoui64vNV
+	{ 62721, 265, 0, 0 }, // glGetVideouivNV
+	{ 62737, 371, 0, 0 }, // glGetVkProcAddrNV
+	{ 62755, 373, 0, 0 }, // glGetnColorTable
+	{ 62772, 373, 0, 0 }, // glGetnColorTableARB
+	{ 62792, 297, 0, 0 }, // glGetnCompressedTexImage
+	{ 62817, 297, 0, 0 }, // glGetnCompressedTexImageARB
+	{ 62845, 373, 0, 0 }, // glGetnConvolutionFilter
+	{ 62869, 373, 0, 0 }, // glGetnConvolutionFilterARB
+	{ 62896, 374, 0, 0 }, // glGetnHistogram
+	{ 62912, 374, 0, 0 }, // glGetnHistogramARB
+	{ 62931, 375, 0, 0 }, // glGetnMapdv
+	{ 62943, 375, 0, 0 }, // glGetnMapdvARB
+	{ 62958, 376, 0, 0 }, // glGetnMapfv
+	{ 62970, 376, 0, 0 }, // glGetnMapfvARB
+	{ 62985, 377, 0, 0 }, // glGetnMapiv
+	{ 62997, 377, 0, 0 }, // glGetnMapivARB
+	{ 63012, 374, 0, 0 }, // glGetnMinmax
+	{ 63025, 374, 0, 0 }, // glGetnMinmaxARB
+	{ 63041, 367, 0, 0 }, // glGetnPixelMapfv
+	{ 63058, 367, 0, 0 }, // glGetnPixelMapfvARB
+	{ 63078, 186, 0, 0 }, // glGetnPixelMapuiv
+	{ 63096, 186, 0, 0 }, // glGetnPixelMapuivARB
+	{ 63117, 378, 0, 0 }, // glGetnPixelMapusv
+	{ 63135, 378, 0, 0 }, // glGetnPixelMapusvARB
+	{ 63156, 379, 0, 0 }, // glGetnPolygonStipple
+	{ 63177, 379, 0, 0 }, // glGetnPolygonStippleARB
+	{ 63201, 380, 0, 0 }, // glGetnSeparableFilter
+	{ 63223, 380, 0, 0 }, // glGetnSeparableFilterARB
+	{ 63248, 359, 0, 0 }, // glGetnTexImage
+	{ 63263, 359, 0, 0 }, // glGetnTexImageARB
+	{ 63281, 381, 0, 0 }, // glGetnUniformdv
+	{ 63297, 381, 0, 0 }, // glGetnUniformdvARB
+	{ 63316, 382, 0, 0 }, // glGetnUniformfv
+	{ 63332, 382, 0, 0 }, // glGetnUniformfvARB
+	{ 63351, 383, 0, 0 }, // glGetnUniformi64vARB
+	{ 63372, 384, 0, 0 }, // glGetnUniformiv
+	{ 63388, 384, 0, 0 }, // glGetnUniformivARB
+	{ 63407, 385, 0, 0 }, // glGetnUniformui64vARB
+	{ 63429, 386, 0, 0 }, // glGetnUniformuiv
+	{ 63446, 386, 0, 0 }, // glGetnUniformuivARB
+	{ 63466, 387, 0, 0 }, // glGlobalAlphaFactorbSUN
+	{ 63490, 97, 0, 0 }, // glGlobalAlphaFactordSUN
+	{ 63514, 98, 0, 0 }, // glGlobalAlphaFactorfSUN
+	{ 63538, 22, 0, 0 }, // glGlobalAlphaFactoriSUN
+	{ 63562, 388, 0, 0 }, // glGlobalAlphaFactorsSUN
+	{ 63586, 216, 0, 0 }, // glGlobalAlphaFactorubSUN
+	{ 63611, 9, 0, 0 }, // glGlobalAlphaFactoruiSUN
+	{ 63636, 256, 0, 0 }, // glGlobalAlphaFactorusSUN
+	{ 63661, 10, 0, 0 }, // glHint
+	{ 63668, 4, 0, 0 }, // glHintPGI
+	{ 63678, 389, 0, 0 }, // glHistogram
+	{ 63690, 389, 0, 0 }, // glHistogramEXT
+	{ 63705, 223, 0, 0 }, // glIglooInterfaceSGIX
+	{ 63726, 163, 0, 0 }, // glImageTransformParameterfHP
+	{ 63755, 144, 0, 0 }, // glImageTransformParameterfvHP
+	{ 63785, 86, 0, 0 }, // glImageTransformParameteriHP
+	{ 63814, 145, 0, 0 }, // glImageTransformParameterivHP
+	{ 63844, 390, 0, 0 }, // glImportMemoryFdEXT
+	{ 63864, 391, 0, 0 }, // glImportMemoryWin32HandleEXT
+	{ 63893, 392, 0, 0 }, // glImportMemoryWin32NameEXT
+	{ 63920, 86, 0, 0 }, // glImportSemaphoreFdEXT
+	{ 63943, 348, 0, 0 }, // glImportSemaphoreWin32HandleEXT
+	{ 63975, 232, 0, 0 }, // glImportSemaphoreWin32NameEXT
+	{ 64005, 393, 0, 0 }, // glImportSyncEXT
+	{ 64021, 4, 0, 0 }, // glIndexFormatNV
+	{ 64037, 0, 0, 0 }, // glIndexFuncEXT
+	{ 64052, 9, 0, 0 }, // glIndexMask
+	{ 64064, 10, 0, 0 }, // glIndexMaterialEXT
+	{ 64083, 70, 0, 0 }, // glIndexPointer
+	{ 64098, 394, 0, 0 }, // glIndexPointerEXT
+	{ 64116, 255, 0, 0 }, // glIndexPointerListIBM
+	{ 64138, 97, 0, 0 }, // glIndexd
+	{ 64147, 56, 0, 0 }, // glIndexdv
+	{ 64157, 98, 0, 0 }, // glIndexf
+	{ 64166, 60, 0, 0 }, // glIndexfv
+	{ 64176, 22, 0, 0 }, // glIndexi
+	{ 64185, 64, 0, 0 }, // glIndexiv
+	{ 64195, 388, 0, 0 }, // glIndexs
+	{ 64204, 67, 0, 0 }, // glIndexsv
+	{ 64214, 216, 0, 0 }, // glIndexub
+	{ 64224, 119, 0, 0 }, // glIndexubv
+	{ 64235, 22, 0, 0 }, // glIndexxOES
+	{ 64247, 64, 0, 0 }, // glIndexxvOES
+	{ 64260, 17, 0, 0 }, // glInitNames
+	{ 64272, 29, 0, 0 }, // glInsertComponentEXT
+	{ 64293, 211, 0, 0 }, // glInsertEventMarkerEXT
+	{ 64316, 266, 0, 0 }, // glInstrumentsBufferSGIX
+	{ 64340, 70, 0, 0 }, // glInterleavedArrays
+	{ 64360, 395, 0, 0 }, // glInterpolatePathsNV
+	{ 64381, 9, 0, 0 }, // glInvalidateBufferData
+	{ 64404, 253, 0, 0 }, // glInvalidateBufferSubData
+	{ 64430, 40, 0, 0 }, // glInvalidateFramebuffer
+	{ 64454, 40, 0, 0 }, // glInvalidateNamedFramebufferData
+	{ 64487, 396, 0, 0 }, // glInvalidateNamedFramebufferSubData
+	{ 64523, 396, 0, 0 }, // glInvalidateSubFramebuffer
+	{ 64550, 4, 0, 0 }, // glInvalidateTexImage
+	{ 64571, 178, 0, 0 }, // glInvalidateTexSubImage
+	{ 64595, 397, 0, 0 }, // glIsAsyncMarkerSGIX
+	{ 64615, 397, 0, 0 }, // glIsBuffer
+	{ 64626, 397, 0, 0 }, // glIsBufferARB
+	{ 64640, 397, 0, 0 }, // glIsBufferResidentNV
+	{ 64661, 397, 0, 0 }, // glIsCommandListNV
+	{ 64679, 397, 0, 0 }, // glIsEnabled
+	{ 64691, 398, 0, 0 }, // glIsEnabledIndexedEXT
+	{ 64713, 398, 0, 0 }, // glIsEnabledi
+	{ 64726, 397, 0, 0 }, // glIsFenceAPPLE
+	{ 64741, 397, 0, 0 }, // glIsFenceNV
+	{ 64753, 397, 0, 0 }, // glIsFramebuffer
+	{ 64769, 397, 0, 0 }, // glIsFramebufferEXT
+	{ 64788, 399, 0, 0 }, // glIsImageHandleResidentARB
+	{ 64815, 399, 0, 0 }, // glIsImageHandleResidentNV
+	{ 64841, 397, 0, 0 }, // glIsList
+	{ 64850, 397, 0, 0 }, // glIsMemoryObjectEXT
+	{ 64870, 398, 0, 0 }, // glIsNameAMD
+	{ 64882, 397, 0, 0 }, // glIsNamedBufferResidentNV
+	{ 64908, 400, 0, 0 }, // glIsNamedStringARB
+	{ 64927, 397, 0, 0 }, // glIsObjectBufferATI
+	{ 64947, 397, 0, 0 }, // glIsOcclusionQueryNV
+	{ 64968, 397, 0, 0 }, // glIsPathNV
+	{ 64979, 401, 0, 0 }, // glIsPointInFillPathNV
+	{ 65001, 402, 0, 0 }, // glIsPointInStrokePathNV
+	{ 65025, 397, 0, 0 }, // glIsProgram
+	{ 65037, 397, 0, 0 }, // glIsProgramARB
+	{ 65052, 397, 0, 0 }, // glIsProgramNV
+	{ 65066, 397, 0, 0 }, // glIsProgramPipeline
+	{ 65086, 397, 0, 0 }, // glIsQuery
+	{ 65096, 397, 0, 0 }, // glIsQueryARB
+	{ 65109, 397, 0, 0 }, // glIsRenderbuffer
+	{ 65126, 397, 0, 0 }, // glIsRenderbufferEXT
+	{ 65146, 397, 0, 0 }, // glIsSampler
+	{ 65158, 397, 0, 0 }, // glIsSemaphoreEXT
+	{ 65175, 397, 0, 0 }, // glIsShader
+	{ 65186, 397, 0, 0 }, // glIsStateNV
+	{ 65198, 403, 0, 0 }, // glIsSync
+	{ 65207, 397, 0, 0 }, // glIsTexture
+	{ 65219, 397, 0, 0 }, // glIsTextureEXT
+	{ 65234, 399, 0, 0 }, // glIsTextureHandleResidentARB
+	{ 65263, 399, 0, 0 }, // glIsTextureHandleResidentNV
+	{ 65291, 397, 0, 0 }, // glIsTransformFeedback
+	{ 65313, 397, 0, 0 }, // glIsTransformFeedbackNV
+	{ 65337, 398, 0, 0 }, // glIsVariantEnabledEXT
+	{ 65359, 397, 0, 0 }, // glIsVertexArray
+	{ 65375, 397, 0, 0 }, // glIsVertexArrayAPPLE
+	{ 65396, 398, 0, 0 }, // glIsVertexAttribEnabledAPPLE
+	{ 65425, 404, 0, 0 }, // glLGPUCopyImageSubDataNVX
+	{ 65451, 17, 0, 0 }, // glLGPUInterlockNVX
+	{ 65470, 405, 0, 0 }, // glLGPUNamedBufferSubDataNVX
+	{ 65498, 406, 0, 0 }, // glLabelObjectEXT
+	{ 65515, 4, 0, 0 }, // glLightEnviSGIX
+	{ 65531, 0, 0, 0 }, // glLightModelf
+	{ 65545, 109, 0, 0 }, // glLightModelfv
+	{ 65560, 4, 0, 0 }, // glLightModeli
+	{ 65574, 110, 0, 0 }, // glLightModeliv
+	{ 65589, 4, 0, 0 }, // glLightModelxOES
+	{ 65606, 110, 0, 0 }, // glLightModelxvOES
+	{ 65624, 163, 0, 0 }, // glLightf
+	{ 65633, 144, 0, 0 }, // glLightfv
+	{ 65643, 86, 0, 0 }, // glLighti
+	{ 65652, 145, 0, 0 }, // glLightiv
+	{ 65662, 86, 0, 0 }, // glLightxOES
+	{ 65674, 145, 0, 0 }, // glLightxvOES
+	{ 65687, 407, 0, 0 }, // glLineStipple
+	{ 65701, 98, 0, 0 }, // glLineWidth
+	{ 65713, 22, 0, 0 }, // glLineWidthxOES
+	{ 65729, 9, 0, 0 }, // glLinkProgram
+	{ 65743, 9, 0, 0 }, // glLinkProgramARB
+	{ 65760, 9, 0, 0 }, // glListBase
+	{ 65771, 408, 0, 0 }, // glListDrawCommandsStatesClientNV
+	{ 65804, 163, 0, 0 }, // glListParameterfSGIX
+	{ 65825, 144, 0, 0 }, // glListParameterfvSGIX
+	{ 65847, 86, 0, 0 }, // glListParameteriSGIX
+	{ 65868, 145, 0, 0 }, // glListParameterivSGIX
+	{ 65890, 17, 0, 0 }, // glLoadIdentity
+	{ 65905, 9, 0, 0 }, // glLoadIdentityDeformationMapSGIX
+	{ 65938, 56, 0, 0 }, // glLoadMatrixd
+	{ 65952, 60, 0, 0 }, // glLoadMatrixf
+	{ 65966, 64, 0, 0 }, // glLoadMatrixxOES
+	{ 65983, 9, 0, 0 }, // glLoadName
+	{ 65994, 409, 0, 0 }, // glLoadProgramNV
+	{ 66010, 56, 0, 0 }, // glLoadTransposeMatrixd
+	{ 66033, 56, 0, 0 }, // glLoadTransposeMatrixdARB
+	{ 66059, 60, 0, 0 }, // glLoadTransposeMatrixf
+	{ 66082, 60, 0, 0 }, // glLoadTransposeMatrixfARB
+	{ 66108, 64, 0, 0 }, // glLoadTransposeMatrixxOES
+	{ 66134, 220, 0, 0 }, // glLockArraysEXT
+	{ 66150, 9, 0, 0 }, // glLogicOp
+	{ 66160, 9, 0, 0 }, // glMakeBufferNonResidentNV
+	{ 66186, 10, 0, 0 }, // glMakeBufferResidentNV
+	{ 66209, 410, 0, 0 }, // glMakeImageHandleNonResidentARB
+	{ 66241, 410, 0, 0 }, // glMakeImageHandleNonResidentNV
+	{ 66272, 411, 0, 0 }, // glMakeImageHandleResidentARB
+	{ 66301, 411, 0, 0 }, // glMakeImageHandleResidentNV
+	{ 66329, 9, 0, 0 }, // glMakeNamedBufferNonResidentNV
+	{ 66360, 10, 0, 0 }, // glMakeNamedBufferResidentNV
+	{ 66388, 410, 0, 0 }, // glMakeTextureHandleNonResidentARB
+	{ 66422, 410, 0, 0 }, // glMakeTextureHandleNonResidentNV
+	{ 66455, 410, 0, 0 }, // glMakeTextureHandleResidentARB
+	{ 66486, 410, 0, 0 }, // glMakeTextureHandleResidentNV
+	{ 66516, 412, 0, 0 }, // glMap1d
+	{ 66524, 413, 0, 0 }, // glMap1f
+	{ 66532, 177, 0, 0 }, // glMap1xOES
+	{ 66543, 414, 0, 0 }, // glMap2d
+	{ 66551, 415, 0, 0 }, // glMap2f
+	{ 66559, 416, 0, 0 }, // glMap2xOES
+	{ 66570, 417, 0, 0 }, // glMapBuffer
+	{ 66582, 417, 0, 0 }, // glMapBufferARB
+	{ 66597, 418, 0, 0 }, // glMapBufferRange
+	{ 66614, 419, 0, 0 }, // glMapControlPointsNV
+	{ 66635, 420, 0, 0 }, // glMapGrid1d
+	{ 66647, 421, 0, 0 }, // glMapGrid1f
+	{ 66659, 63, 0, 0 }, // glMapGrid1xOES
+	{ 66674, 422, 0, 0 }, // glMapGrid2d
+	{ 66686, 423, 0, 0 }, // glMapGrid2f
+	{ 66698, 424, 0, 0 }, // glMapGrid2xOES
+	{ 66713, 417, 0, 0 }, // glMapNamedBuffer
+	{ 66730, 417, 0, 0 }, // glMapNamedBufferEXT
+	{ 66750, 418, 0, 0 }, // glMapNamedBufferRange
+	{ 66772, 418, 0, 0 }, // glMapNamedBufferRangeEXT
+	{ 66797, 425, 0, 0 }, // glMapObjectBufferATI
+	{ 66818, 144, 0, 0 }, // glMapParameterfvNV
+	{ 66837, 145, 0, 0 }, // glMapParameterivNV
+	{ 66856, 426, 0, 0 }, // glMapTexture2DINTEL
+	{ 66876, 427, 0, 0 }, // glMapVertexAttrib1dAPPLE
+	{ 66901, 428, 0, 0 }, // glMapVertexAttrib1fAPPLE
+	{ 66926, 429, 0, 0 }, // glMapVertexAttrib2dAPPLE
+	{ 66951, 430, 0, 0 }, // glMapVertexAttrib2fAPPLE
+	{ 66976, 163, 0, 0 }, // glMaterialf
+	{ 66988, 144, 0, 0 }, // glMaterialfv
+	{ 67001, 86, 0, 0 }, // glMateriali
+	{ 67013, 145, 0, 0 }, // glMaterialiv
+	{ 67026, 86, 0, 0 }, // glMaterialxOES
+	{ 67041, 145, 0, 0 }, // glMaterialxvOES
+	{ 67057, 431, 0, 0 }, // glMatrixFrustumEXT
+	{ 67076, 137, 0, 0 }, // glMatrixIndexPointerARB
+	{ 67100, 432, 0, 0 }, // glMatrixIndexubvARB
+	{ 67120, 210, 0, 0 }, // glMatrixIndexuivARB
+	{ 67140, 433, 0, 0 }, // glMatrixIndexusvARB
+	{ 67160, 109, 0, 0 }, // glMatrixLoad3x2fNV
+	{ 67179, 109, 0, 0 }, // glMatrixLoad3x3fNV
+	{ 67198, 9, 0, 0 }, // glMatrixLoadIdentityEXT
+	{ 67222, 109, 0, 0 }, // glMatrixLoadTranspose3x3fNV
+	{ 67250, 108, 0, 0 }, // glMatrixLoadTransposedEXT
+	{ 67276, 109, 0, 0 }, // glMatrixLoadTransposefEXT
+	{ 67302, 108, 0, 0 }, // glMatrixLoaddEXT
+	{ 67319, 109, 0, 0 }, // glMatrixLoadfEXT
+	{ 67336, 9, 0, 0 }, // glMatrixMode
+	{ 67349, 109, 0, 0 }, // glMatrixMult3x2fNV
+	{ 67368, 109, 0, 0 }, // glMatrixMult3x3fNV
+	{ 67387, 109, 0, 0 }, // glMatrixMultTranspose3x3fNV
+	{ 67415, 108, 0, 0 }, // glMatrixMultTransposedEXT
+	{ 67441, 109, 0, 0 }, // glMatrixMultTransposefEXT
+	{ 67467, 108, 0, 0 }, // glMatrixMultdEXT
+	{ 67484, 109, 0, 0 }, // glMatrixMultfEXT
+	{ 67501, 431, 0, 0 }, // glMatrixOrthoEXT
+	{ 67518, 9, 0, 0 }, // glMatrixPopEXT
+	{ 67533, 9, 0, 0 }, // glMatrixPushEXT
+	{ 67549, 434, 0, 0 }, // glMatrixRotatedEXT
+	{ 67568, 435, 0, 0 }, // glMatrixRotatefEXT
+	{ 67587, 436, 0, 0 }, // glMatrixScaledEXT
+	{ 67605, 437, 0, 0 }, // glMatrixScalefEXT
+	{ 67623, 436, 0, 0 }, // glMatrixTranslatedEXT
+	{ 67645, 437, 0, 0 }, // glMatrixTranslatefEXT
+	{ 67667, 9, 0, 0 }, // glMaxShaderCompilerThreadsARB
+	{ 67697, 9, 0, 0 }, // glMaxShaderCompilerThreadsKHR
+	{ 67727, 9, 0, 0 }, // glMemoryBarrier
+	{ 67743, 9, 0, 0 }, // glMemoryBarrierByRegion
+	{ 67767, 9, 0, 0 }, // glMemoryBarrierEXT
+	{ 67786, 145, 0, 0 }, // glMemoryObjectParameterivEXT
+	{ 67815, 98, 0, 0 }, // glMinSampleShading
+	{ 67834, 98, 0, 0 }, // glMinSampleShadingARB
+	{ 67856, 438, 0, 0 }, // glMinmax
+	{ 67865, 438, 0, 0 }, // glMinmaxEXT
+	{ 67877, 56, 0, 0 }, // glMultMatrixd
+	{ 67891, 60, 0, 0 }, // glMultMatrixf
+	{ 67905, 64, 0, 0 }, // glMultMatrixxOES
+	{ 67922, 56, 0, 0 }, // glMultTransposeMatrixd
+	{ 67945, 56, 0, 0 }, // glMultTransposeMatrixdARB
+	{ 67971, 60, 0, 0 }, // glMultTransposeMatrixf
+	{ 67994, 60, 0, 0 }, // glMultTransposeMatrixfARB
+	{ 68020, 64, 0, 0 }, // glMultTransposeMatrixxOES
+	{ 68046, 439, 0, 0 }, // glMultiDrawArrays
+	{ 68064, 439, 0, 0 }, // glMultiDrawArraysEXT
+	{ 68085, 440, 0, 0 }, // glMultiDrawArraysIndirect
+	{ 68111, 440, 0, 0 }, // glMultiDrawArraysIndirectAMD
+	{ 68140, 441, 0, 0 }, // glMultiDrawArraysIndirectBindlessCountNV
+	{ 68181, 442, 0, 0 }, // glMultiDrawArraysIndirectBindlessNV
+	{ 68217, 443, 0, 0 }, // glMultiDrawArraysIndirectCount
+	{ 68248, 443, 0, 0 }, // glMultiDrawArraysIndirectCountARB
+	{ 68282, 439, 0, 0 }, // glMultiDrawElementArrayAPPLE
+	{ 68311, 444, 0, 0 }, // glMultiDrawElements
+	{ 68331, 447, 0, 0 }, // glMultiDrawElementsBaseVertex
+	{ 68361, 444, 0, 0 }, // glMultiDrawElementsEXT
+	{ 68384, 448, 0, 0 }, // glMultiDrawElementsIndirect
+	{ 68412, 448, 0, 0 }, // glMultiDrawElementsIndirectAMD
+	{ 68443, 449, 0, 0 }, // glMultiDrawElementsIndirectBindlessCountNV
+	{ 68486, 450, 0, 0 }, // glMultiDrawElementsIndirectBindlessNV
+	{ 68524, 451, 0, 0 }, // glMultiDrawElementsIndirectCount
+	{ 68557, 451, 0, 0 }, // glMultiDrawElementsIndirectCountARB
+	{ 68593, 452, 0, 0 }, // glMultiDrawMeshTasksIndirectCountNV
+	{ 68629, 453, 0, 0 }, // glMultiDrawMeshTasksIndirectNV
+	{ 68660, 454, 0, 0 }, // glMultiDrawRangeElementArrayAPPLE
+	{ 68694, 455, 0, 0 }, // glMultiModeDrawArraysIBM
+	{ 68719, 456, 0, 0 }, // glMultiModeDrawElementsIBM
+	{ 68746, 79, 0, 0 }, // glMultiTexBufferEXT
+	{ 68766, 457, 0, 0 }, // glMultiTexCoord1bOES
+	{ 68787, 458, 0, 0 }, // glMultiTexCoord1bvOES
+	{ 68809, 459, 0, 0 }, // glMultiTexCoord1d
+	{ 68827, 459, 0, 0 }, // glMultiTexCoord1dARB
+	{ 68848, 108, 0, 0 }, // glMultiTexCoord1dv
+	{ 68867, 108, 0, 0 }, // glMultiTexCoord1dvARB
+	{ 68889, 0, 0, 0 }, // glMultiTexCoord1f
+	{ 68907, 0, 0, 0 }, // glMultiTexCoord1fARB
+	{ 68928, 109, 0, 0 }, // glMultiTexCoord1fv
+	{ 68947, 109, 0, 0 }, // glMultiTexCoord1fvARB
+	{ 68969, 460, 0, 0 }, // glMultiTexCoord1hNV
+	{ 68989, 461, 0, 0 }, // glMultiTexCoord1hvNV
+	{ 69010, 4, 0, 0 }, // glMultiTexCoord1i
+	{ 69028, 4, 0, 0 }, // glMultiTexCoord1iARB
+	{ 69049, 110, 0, 0 }, // glMultiTexCoord1iv
+	{ 69068, 110, 0, 0 }, // glMultiTexCoord1ivARB
+	{ 69090, 462, 0, 0 }, // glMultiTexCoord1s
+	{ 69108, 462, 0, 0 }, // glMultiTexCoord1sARB
+	{ 69129, 463, 0, 0 }, // glMultiTexCoord1sv
+	{ 69148, 463, 0, 0 }, // glMultiTexCoord1svARB
+	{ 69170, 4, 0, 0 }, // glMultiTexCoord1xOES
+	{ 69191, 110, 0, 0 }, // glMultiTexCoord1xvOES
+	{ 69213, 464, 0, 0 }, // glMultiTexCoord2bOES
+	{ 69234, 458, 0, 0 }, // glMultiTexCoord2bvOES
+	{ 69256, 218, 0, 0 }, // glMultiTexCoord2d
+	{ 69274, 218, 0, 0 }, // glMultiTexCoord2dARB
+	{ 69295, 108, 0, 0 }, // glMultiTexCoord2dv
+	{ 69314, 108, 0, 0 }, // glMultiTexCoord2dvARB
+	{ 69336, 465, 0, 0 }, // glMultiTexCoord2f
+	{ 69354, 465, 0, 0 }, // glMultiTexCoord2fARB
+	{ 69375, 109, 0, 0 }, // glMultiTexCoord2fv
+	{ 69394, 109, 0, 0 }, // glMultiTexCoord2fvARB
+	{ 69416, 466, 0, 0 }, // glMultiTexCoord2hNV
+	{ 69436, 461, 0, 0 }, // glMultiTexCoord2hvNV
+	{ 69457, 222, 0, 0 }, // glMultiTexCoord2i
+	{ 69475, 222, 0, 0 }, // glMultiTexCoord2iARB
+	{ 69496, 110, 0, 0 }, // glMultiTexCoord2iv
+	{ 69515, 110, 0, 0 }, // glMultiTexCoord2ivARB
+	{ 69537, 467, 0, 0 }, // glMultiTexCoord2s
+	{ 69555, 467, 0, 0 }, // glMultiTexCoord2sARB
+	{ 69576, 463, 0, 0 }, // glMultiTexCoord2sv
+	{ 69595, 463, 0, 0 }, // glMultiTexCoord2svARB
+	{ 69617, 222, 0, 0 }, // glMultiTexCoord2xOES
+	{ 69638, 110, 0, 0 }, // glMultiTexCoord2xvOES
+	{ 69660, 468, 0, 0 }, // glMultiTexCoord3bOES
+	{ 69681, 458, 0, 0 }, // glMultiTexCoord3bvOES
+	{ 69703, 436, 0, 0 }, // glMultiTexCoord3d
+	{ 69721, 436, 0, 0 }, // glMultiTexCoord3dARB
+	{ 69742, 108, 0, 0 }, // glMultiTexCoord3dv
+	{ 69761, 108, 0, 0 }, // glMultiTexCoord3dvARB
+	{ 69783, 437, 0, 0 }, // glMultiTexCoord3f
+	{ 69801, 437, 0, 0 }, // glMultiTexCoord3fARB
+	{ 69822, 109, 0, 0 }, // glMultiTexCoord3fv
+	{ 69841, 109, 0, 0 }, // glMultiTexCoord3fvARB
+	{ 69863, 469, 0, 0 }, // glMultiTexCoord3hNV
+	{ 69883, 461, 0, 0 }, // glMultiTexCoord3hvNV
+	{ 69904, 224, 0, 0 }, // glMultiTexCoord3i
+	{ 69922, 224, 0, 0 }, // glMultiTexCoord3iARB
+	{ 69943, 110, 0, 0 }, // glMultiTexCoord3iv
+	{ 69962, 110, 0, 0 }, // glMultiTexCoord3ivARB
+	{ 69984, 470, 0, 0 }, // glMultiTexCoord3s
+	{ 70002, 470, 0, 0 }, // glMultiTexCoord3sARB
+	{ 70023, 463, 0, 0 }, // glMultiTexCoord3sv
+	{ 70042, 463, 0, 0 }, // glMultiTexCoord3svARB
+	{ 70064, 224, 0, 0 }, // glMultiTexCoord3xOES
+	{ 70085, 110, 0, 0 }, // glMultiTexCoord3xvOES
+	{ 70107, 471, 0, 0 }, // glMultiTexCoord4bOES
+	{ 70128, 458, 0, 0 }, // glMultiTexCoord4bvOES
+	{ 70150, 434, 0, 0 }, // glMultiTexCoord4d
+	{ 70168, 434, 0, 0 }, // glMultiTexCoord4dARB
+	{ 70189, 108, 0, 0 }, // glMultiTexCoord4dv
+	{ 70208, 108, 0, 0 }, // glMultiTexCoord4dvARB
+	{ 70230, 435, 0, 0 }, // glMultiTexCoord4f
+	{ 70248, 435, 0, 0 }, // glMultiTexCoord4fARB
+	{ 70269, 109, 0, 0 }, // glMultiTexCoord4fv
+	{ 70288, 109, 0, 0 }, // glMultiTexCoord4fvARB
+	{ 70310, 472, 0, 0 }, // glMultiTexCoord4hNV
+	{ 70330, 461, 0, 0 }, // glMultiTexCoord4hvNV
+	{ 70351, 165, 0, 0 }, // glMultiTexCoord4i
+	{ 70369, 165, 0, 0 }, // glMultiTexCoord4iARB
+	{ 70390, 110, 0, 0 }, // glMultiTexCoord4iv
+	{ 70409, 110, 0, 0 }, // glMultiTexCoord4ivARB
+	{ 70431, 473, 0, 0 }, // glMultiTexCoord4s
+	{ 70449, 473, 0, 0 }, // glMultiTexCoord4sARB
+	{ 70470, 463, 0, 0 }, // glMultiTexCoord4sv
+	{ 70489, 463, 0, 0 }, // glMultiTexCoord4svARB
+	{ 70511, 165, 0, 0 }, // glMultiTexCoord4xOES
+	{ 70532, 110, 0, 0 }, // glMultiTexCoord4xvOES
+	{ 70554, 29, 0, 0 }, // glMultiTexCoordP1ui
+	{ 70574, 212, 0, 0 }, // glMultiTexCoordP1uiv
+	{ 70595, 29, 0, 0 }, // glMultiTexCoordP2ui
+	{ 70615, 212, 0, 0 }, // glMultiTexCoordP2uiv
+	{ 70636, 29, 0, 0 }, // glMultiTexCoordP3ui
+	{ 70656, 212, 0, 0 }, // glMultiTexCoordP3uiv
+	{ 70677, 29, 0, 0 }, // glMultiTexCoordP4ui
+	{ 70697, 212, 0, 0 }, // glMultiTexCoordP4uiv
+	{ 70718, 474, 0, 0 }, // glMultiTexCoordPointerEXT
+	{ 70744, 395, 0, 0 }, // glMultiTexEnvfEXT
+	{ 70762, 257, 0, 0 }, // glMultiTexEnvfvEXT
+	{ 70781, 238, 0, 0 }, // glMultiTexEnviEXT
+	{ 70799, 475, 0, 0 }, // glMultiTexEnvivEXT
+	{ 70818, 476, 0, 0 }, // glMultiTexGendEXT
+	{ 70836, 477, 0, 0 }, // glMultiTexGendvEXT
+	{ 70855, 395, 0, 0 }, // glMultiTexGenfEXT
+	{ 70873, 257, 0, 0 }, // glMultiTexGenfvEXT
+	{ 70892, 238, 0, 0 }, // glMultiTexGeniEXT
+	{ 70910, 475, 0, 0 }, // glMultiTexGenivEXT
+	{ 70929, 478, 0, 0 }, // glMultiTexImage1DEXT
+	{ 70950, 479, 0, 0 }, // glMultiTexImage2DEXT
+	{ 70971, 480, 0, 0 }, // glMultiTexImage3DEXT
+	{ 70992, 475, 0, 0 }, // glMultiTexParameterIivEXT
+	{ 71018, 481, 0, 0 }, // glMultiTexParameterIuivEXT
+	{ 71045, 395, 0, 0 }, // glMultiTexParameterfEXT
+	{ 71069, 257, 0, 0 }, // glMultiTexParameterfvEXT
+	{ 71094, 238, 0, 0 }, // glMultiTexParameteriEXT
+	{ 71118, 475, 0, 0 }, // glMultiTexParameterivEXT
+	{ 71143, 29, 0, 0 }, // glMultiTexRenderbufferEXT
+	{ 71169, 482, 0, 0 }, // glMultiTexSubImage1DEXT
+	{ 71193, 479, 0, 0 }, // glMultiTexSubImage2DEXT
+	{ 71217, 483, 0, 0 }, // glMultiTexSubImage3DEXT
+	{ 71241, 17, 0, 0 }, // glMulticastBarrierNV
+	{ 71262, 81, 0, 0 }, // glMulticastBlitFramebufferNV
+	{ 71291, 405, 0, 0 }, // glMulticastBufferSubDataNV
+	{ 71318, 484, 0, 0 }, // glMulticastCopyBufferSubDataNV
+	{ 71349, 404, 0, 0 }, // glMulticastCopyImageSubDataNV
+	{ 71379, 485, 0, 0 }, // glMulticastFramebufferSampleLocationsfvNV
+	{ 71421, 362, 0, 0 }, // glMulticastGetQueryObjecti64vNV
+	{ 71453, 269, 0, 0 }, // glMulticastGetQueryObjectivNV
+	{ 71483, 486, 0, 0 }, // glMulticastGetQueryObjectui64vNV
+	{ 71516, 321, 0, 0 }, // glMulticastGetQueryObjectuivNV
+	{ 71547, 101, 0, 0 }, // glMulticastScissorArrayvNVX
+	{ 71575, 100, 0, 0 }, // glMulticastViewportArrayvNVX
+	{ 71604, 487, 0, 0 }, // glMulticastViewportPositionWScaleNVX
+	{ 71641, 10, 0, 0 }, // glMulticastWaitSyncNV
+	{ 71663, 83, 0, 0 }, // glNamedBufferAttachMemoryNV
+	{ 71691, 84, 0, 0 }, // glNamedBufferData
+	{ 71709, 84, 0, 0 }, // glNamedBufferDataEXT
+	{ 71730, 85, 0, 0 }, // glNamedBufferPageCommitmentARB
+	{ 71761, 85, 0, 0 }, // glNamedBufferPageCommitmentEXT
+	{ 71792, 84, 0, 0 }, // glNamedBufferStorage
+	{ 71813, 84, 0, 0 }, // glNamedBufferStorageEXT
+	{ 71837, 87, 0, 0 }, // glNamedBufferStorageExternalEXT
+	{ 71869, 89, 0, 0 }, // glNamedBufferStorageMemEXT
+	{ 71896, 90, 0, 0 }, // glNamedBufferSubData
+	{ 71917, 90, 0, 0 }, // glNamedBufferSubDataEXT
+	{ 71941, 164, 0, 0 }, // glNamedCopyBufferSubDataEXT
+	{ 71969, 10, 0, 0 }, // glNamedFramebufferDrawBuffer
+	{ 71998, 40, 0, 0 }, // glNamedFramebufferDrawBuffers
+	{ 72028, 86, 0, 0 }, // glNamedFramebufferParameteri
+	{ 72057, 86, 0, 0 }, // glNamedFramebufferParameteriEXT
+	{ 72089, 10, 0, 0 }, // glNamedFramebufferReadBuffer
+	{ 72118, 79, 0, 0 }, // glNamedFramebufferRenderbuffer
+	{ 72149, 79, 0, 0 }, // glNamedFramebufferRenderbufferEXT
+	{ 72183, 100, 0, 0 }, // glNamedFramebufferSampleLocationsfvARB
+	{ 72222, 100, 0, 0 }, // glNamedFramebufferSampleLocationsfvNV
+	{ 72260, 257, 0, 0 }, // glNamedFramebufferSamplePositionsfvAMD
+	{ 72299, 238, 0, 0 }, // glNamedFramebufferTexture
+	{ 72325, 258, 0, 0 }, // glNamedFramebufferTexture1DEXT
+	{ 72356, 258, 0, 0 }, // glNamedFramebufferTexture2DEXT
+	{ 72387, 259, 0, 0 }, // glNamedFramebufferTexture3DEXT
+	{ 72418, 238, 0, 0 }, // glNamedFramebufferTextureEXT
+	{ 72447, 260, 0, 0 }, // glNamedFramebufferTextureFaceEXT
+	{ 72480, 237, 0, 0 }, // glNamedFramebufferTextureLayer
+	{ 72511, 237, 0, 0 }, // glNamedFramebufferTextureLayerEXT
+	{ 72545, 488, 0, 0 }, // glNamedProgramLocalParameter4dEXT
+	{ 72579, 477, 0, 0 }, // glNamedProgramLocalParameter4dvEXT
+	{ 72614, 489, 0, 0 }, // glNamedProgramLocalParameter4fEXT
+	{ 72648, 257, 0, 0 }, // glNamedProgramLocalParameter4fvEXT
+	{ 72683, 490, 0, 0 }, // glNamedProgramLocalParameterI4iEXT
+	{ 72718, 475, 0, 0 }, // glNamedProgramLocalParameterI4ivEXT
+	{ 72754, 132, 0, 0 }, // glNamedProgramLocalParameterI4uiEXT
+	{ 72790, 481, 0, 0 }, // glNamedProgramLocalParameterI4uivEXT
+	{ 72827, 485, 0, 0 }, // glNamedProgramLocalParameters4fvEXT
+	{ 72863, 491, 0, 0 }, // glNamedProgramLocalParametersI4ivEXT
+	{ 72900, 492, 0, 0 }, // glNamedProgramLocalParametersI4uivEXT
+	{ 72938, 493, 0, 0 }, // glNamedProgramStringEXT
+	{ 72962, 494, 0, 0 }, // glNamedRenderbufferStorage
+	{ 72989, 494, 0, 0 }, // glNamedRenderbufferStorageEXT
+	{ 73019, 495, 0, 0 }, // glNamedRenderbufferStorageMultisample
+	{ 73057, 496, 0, 0 }, // glNamedRenderbufferStorageMultisampleAdvancedAMD
+	{ 73106, 496, 0, 0 }, // glNamedRenderbufferStorageMultisampleCoverageEXT
+	{ 73155, 495, 0, 0 }, // glNamedRenderbufferStorageMultisampleEXT
+	{ 73196, 497, 0, 0 }, // glNamedStringARB
+	{ 73213, 10, 0, 0 }, // glNewList
+	{ 73223, 498, 0, 0 }, // glNewObjectBufferATI
+	{ 73244, 49, 0, 0 }, // glNormal3b
+	{ 73255, 51, 0, 0 }, // glNormal3bv
+	{ 73267, 54, 0, 0 }, // glNormal3d
+	{ 73278, 56, 0, 0 }, // glNormal3dv
+	{ 73290, 59, 0, 0 }, // glNormal3f
+	{ 73301, 111, 0, 0 }, // glNormal3fVertex3fSUN
+	{ 73323, 112, 0, 0 }, // glNormal3fVertex3fvSUN
+	{ 73346, 60, 0, 0 }, // glNormal3fv
+	{ 73358, 113, 0, 0 }, // glNormal3hNV
+	{ 73371, 115, 0, 0 }, // glNormal3hvNV
+	{ 73385, 63, 0, 0 }, // glNormal3i
+	{ 73396, 64, 0, 0 }, // glNormal3iv
+	{ 73408, 65, 0, 0 }, // glNormal3s
+	{ 73419, 67, 0, 0 }, // glNormal3sv
+	{ 73431, 63, 0, 0 }, // glNormal3xOES
+	{ 73445, 64, 0, 0 }, // glNormal3xvOES
+	{ 73460, 4, 0, 0 }, // glNormalFormatNV
+	{ 73477, 10, 0, 0 }, // glNormalP3ui
+	{ 73490, 136, 0, 0 }, // glNormalP3uiv
+	{ 73504, 70, 0, 0 }, // glNormalPointer
+	{ 73520, 394, 0, 0 }, // glNormalPointerEXT
+	{ 73539, 255, 0, 0 }, // glNormalPointerListIBM
+	{ 73562, 499, 0, 0 }, // glNormalPointervINTEL
+	{ 73584, 468, 0, 0 }, // glNormalStream3bATI
+	{ 73604, 458, 0, 0 }, // glNormalStream3bvATI
+	{ 73625, 436, 0, 0 }, // glNormalStream3dATI
+	{ 73645, 108, 0, 0 }, // glNormalStream3dvATI
+	{ 73666, 437, 0, 0 }, // glNormalStream3fATI
+	{ 73686, 109, 0, 0 }, // glNormalStream3fvATI
+	{ 73707, 224, 0, 0 }, // glNormalStream3iATI
+	{ 73727, 110, 0, 0 }, // glNormalStream3ivATI
+	{ 73748, 470, 0, 0 }, // glNormalStream3sATI
+	{ 73768, 463, 0, 0 }, // glNormalStream3svATI
+	{ 73789, 406, 0, 0 }, // glObjectLabel
+	{ 73803, 500, 0, 0 }, // glObjectPtrLabel
+	{ 73820, 43, 0, 0 }, // glObjectPurgeableAPPLE
+	{ 73843, 43, 0, 0 }, // glObjectUnpurgeableAPPLE
+	{ 73868, 262, 0, 0 }, // glOrtho
+	{ 73876, 111, 0, 0 }, // glOrthofOES
+	{ 73888, 263, 0, 0 }, // glOrthoxOES
+	{ 73900, 0, 0, 0 }, // glPNTrianglesfATI
+	{ 73918, 4, 0, 0 }, // glPNTrianglesiATI
+	{ 73936, 29, 0, 0 }, // glPassTexCoordATI
+	{ 73954, 98, 0, 0 }, // glPassThrough
+	{ 73968, 22, 0, 0 }, // glPassThroughxOES
+	{ 73986, 109, 0, 0 }, // glPatchParameterfv
+	{ 74005, 4, 0, 0 }, // glPatchParameteri
+	{ 74023, 257, 0, 0 }, // glPathColorGenNV
+	{ 74040, 501, 0, 0 }, // glPathCommandsNV
+	{ 74057, 230, 0, 0 }, // glPathCoordsNV
+	{ 74072, 9, 0, 0 }, // glPathCoverDepthFuncNV
+	{ 74095, 95, 0, 0 }, // glPathDashArrayNV
+	{ 74113, 9, 0, 0 }, // glPathFogGenNV
+	{ 74128, 502, 0, 0 }, // glPathGlyphIndexArrayNV
+	{ 74152, 503, 0, 0 }, // glPathGlyphIndexRangeNV
+	{ 74176, 504, 0, 0 }, // glPathGlyphRangeNV
+	{ 74195, 505, 0, 0 }, // glPathGlyphsNV
+	{ 74210, 506, 0, 0 }, // glPathMemoryGlyphIndexArrayNV
+	{ 74240, 163, 0, 0 }, // glPathParameterfNV
+	{ 74259, 144, 0, 0 }, // glPathParameterfvNV
+	{ 74279, 86, 0, 0 }, // glPathParameteriNV
+	{ 74298, 145, 0, 0 }, // glPathParameterivNV
+	{ 74318, 219, 0, 0 }, // glPathStencilDepthOffsetNV
+	{ 74345, 507, 0, 0 }, // glPathStencilFuncNV
+	{ 74365, 508, 0, 0 }, // glPathStringNV
+	{ 74380, 509, 0, 0 }, // glPathSubCommandsNV
+	{ 74400, 510, 0, 0 }, // glPathSubCoordsNV
+	{ 74418, 100, 0, 0 }, // glPathTexGenNV
+	{ 74433, 17, 0, 0 }, // glPauseTransformFeedback
+	{ 74458, 17, 0, 0 }, // glPauseTransformFeedbackNV
+	{ 74485, 70, 0, 0 }, // glPixelDataRangeNV
+	{ 74504, 95, 0, 0 }, // glPixelMapfv
+	{ 74517, 40, 0, 0 }, // glPixelMapuiv
+	{ 74531, 511, 0, 0 }, // glPixelMapusv
+	{ 74545, 96, 0, 0 }, // glPixelMapx
+	{ 74557, 0, 0, 0 }, // glPixelStoref
+	{ 74571, 4, 0, 0 }, // glPixelStorei
+	{ 74585, 4, 0, 0 }, // glPixelStorex
+	{ 74599, 0, 0, 0 }, // glPixelTexGenParameterfSGIS
+	{ 74627, 109, 0, 0 }, // glPixelTexGenParameterfvSGIS
+	{ 74656, 4, 0, 0 }, // glPixelTexGenParameteriSGIS
+	{ 74684, 110, 0, 0 }, // glPixelTexGenParameterivSGIS
+	{ 74713, 9, 0, 0 }, // glPixelTexGenSGIX
+	{ 74731, 0, 0, 0 }, // glPixelTransferf
+	{ 74748, 4, 0, 0 }, // glPixelTransferi
+	{ 74765, 4, 0, 0 }, // glPixelTransferxOES
+	{ 74785, 163, 0, 0 }, // glPixelTransformParameterfEXT
+	{ 74815, 144, 0, 0 }, // glPixelTransformParameterfvEXT
+	{ 74846, 86, 0, 0 }, // glPixelTransformParameteriEXT
+	{ 74876, 145, 0, 0 }, // glPixelTransformParameterivEXT
+	{ 74907, 219, 0, 0 }, // glPixelZoom
+	{ 74919, 220, 0, 0 }, // glPixelZoomxOES
+	{ 74935, 512, 0, 0 }, // glPointAlongPathNV
+	{ 74954, 0, 0, 0 }, // glPointParameterf
+	{ 74972, 0, 0, 0 }, // glPointParameterfARB
+	{ 74993, 0, 0, 0 }, // glPointParameterfEXT
+	{ 75014, 0, 0, 0 }, // glPointParameterfSGIS
+	{ 75036, 109, 0, 0 }, // glPointParameterfv
+	{ 75055, 109, 0, 0 }, // glPointParameterfvARB
+	{ 75077, 109, 0, 0 }, // glPointParameterfvEXT
+	{ 75099, 109, 0, 0 }, // glPointParameterfvSGIS
+	{ 75122, 4, 0, 0 }, // glPointParameteri
+	{ 75140, 4, 0, 0 }, // glPointParameteriNV
+	{ 75160, 110, 0, 0 }, // glPointParameteriv
+	{ 75179, 110, 0, 0 }, // glPointParameterivNV
+	{ 75200, 110, 0, 0 }, // glPointParameterxvOES
+	{ 75222, 98, 0, 0 }, // glPointSize
+	{ 75234, 22, 0, 0 }, // glPointSizexOES
+	{ 75250, 252, 0, 0 }, // glPollAsyncSGIX
+	{ 75266, 513, 0, 0 }, // glPollInstrumentsSGIX
+	{ 75288, 10, 0, 0 }, // glPolygonMode
+	{ 75302, 219, 0, 0 }, // glPolygonOffset
+	{ 75318, 59, 0, 0 }, // glPolygonOffsetClamp
+	{ 75339, 59, 0, 0 }, // glPolygonOffsetClampEXT
+	{ 75363, 219, 0, 0 }, // glPolygonOffsetEXT
+	{ 75382, 220, 0, 0 }, // glPolygonOffsetxOES
+	{ 75402, 119, 0, 0 }, // glPolygonStipple
+	{ 75419, 17, 0, 0 }, // glPopAttrib
+	{ 75431, 17, 0, 0 }, // glPopClientAttrib
+	{ 75449, 17, 0, 0 }, // glPopDebugGroup
+	{ 75465, 17, 0, 0 }, // glPopGroupMarkerEXT
+	{ 75485, 17, 0, 0 }, // glPopMatrix
+	{ 75497, 17, 0, 0 }, // glPopName
+	{ 75507, 514, 0, 0 }, // glPresentFrameDualFillNV
+	{ 75532, 515, 0, 0 }, // glPresentFrameKeyedNV
+	{ 75554, 516, 0, 0 }, // glPrimitiveBoundingBoxARB
+	{ 75580, 9, 0, 0 }, // glPrimitiveRestartIndex
+	{ 75604, 9, 0, 0 }, // glPrimitiveRestartIndexNV
+	{ 75630, 17, 0, 0 }, // glPrimitiveRestartNV
+	{ 75651, 517, 0, 0 }, // glPrioritizeTextures
+	{ 75672, 517, 0, 0 }, // glPrioritizeTexturesEXT
+	{ 75696, 518, 0, 0 }, // glPrioritizeTexturesxOES
+	{ 75721, 519, 0, 0 }, // glProgramBinary
+	{ 75737, 491, 0, 0 }, // glProgramBufferParametersIivNV
+	{ 75768, 492, 0, 0 }, // glProgramBufferParametersIuivNV
+	{ 75800, 485, 0, 0 }, // glProgramBufferParametersfvNV
+	{ 75830, 520, 0, 0 }, // glProgramEnvParameter4dARB
+	{ 75857, 521, 0, 0 }, // glProgramEnvParameter4dvARB
+	{ 75885, 522, 0, 0 }, // glProgramEnvParameter4fARB
+	{ 75912, 144, 0, 0 }, // glProgramEnvParameter4fvARB
+	{ 75940, 167, 0, 0 }, // glProgramEnvParameterI4iNV
+	{ 75967, 145, 0, 0 }, // glProgramEnvParameterI4ivNV
+	{ 75995, 14, 0, 0 }, // glProgramEnvParameterI4uiNV
+	{ 76023, 212, 0, 0 }, // glProgramEnvParameterI4uivNV
+	{ 76052, 100, 0, 0 }, // glProgramEnvParameters4fvEXT
+	{ 76081, 101, 0, 0 }, // glProgramEnvParametersI4ivNV
+	{ 76110, 33, 0, 0 }, // glProgramEnvParametersI4uivNV
+	{ 76140, 520, 0, 0 }, // glProgramLocalParameter4dARB
+	{ 76169, 521, 0, 0 }, // glProgramLocalParameter4dvARB
+	{ 76199, 522, 0, 0 }, // glProgramLocalParameter4fARB
+	{ 76228, 144, 0, 0 }, // glProgramLocalParameter4fvARB
+	{ 76258, 167, 0, 0 }, // glProgramLocalParameterI4iNV
+	{ 76287, 145, 0, 0 }, // glProgramLocalParameterI4ivNV
+	{ 76317, 14, 0, 0 }, // glProgramLocalParameterI4uiNV
+	{ 76347, 212, 0, 0 }, // glProgramLocalParameterI4uivNV
+	{ 76378, 100, 0, 0 }, // glProgramLocalParameters4fvEXT
+	{ 76409, 101, 0, 0 }, // glProgramLocalParametersI4ivNV
+	{ 76440, 33, 0, 0 }, // glProgramLocalParametersI4uivNV
+	{ 76472, 523, 0, 0 }, // glProgramNamedParameter4dNV
+	{ 76500, 524, 0, 0 }, // glProgramNamedParameter4dvNV
+	{ 76529, 525, 0, 0 }, // glProgramNamedParameter4fNV
+	{ 76557, 526, 0, 0 }, // glProgramNamedParameter4fvNV
+	{ 76586, 520, 0, 0 }, // glProgramParameter4dNV
+	{ 76609, 521, 0, 0 }, // glProgramParameter4dvNV
+	{ 76633, 522, 0, 0 }, // glProgramParameter4fNV
+	{ 76656, 144, 0, 0 }, // glProgramParameter4fvNV
+	{ 76680, 86, 0, 0 }, // glProgramParameteri
+	{ 76700, 86, 0, 0 }, // glProgramParameteriARB
+	{ 76723, 86, 0, 0 }, // glProgramParameteriEXT
+	{ 76746, 527, 0, 0 }, // glProgramParameters4dvNV
+	{ 76771, 100, 0, 0 }, // glProgramParameters4fvNV
+	{ 76796, 528, 0, 0 }, // glProgramPathFragmentInputGenNV
+	{ 76828, 508, 0, 0 }, // glProgramStringARB
+	{ 76847, 40, 0, 0 }, // glProgramSubroutineParametersuivNV
+	{ 76882, 529, 0, 0 }, // glProgramUniform1d
+	{ 76901, 529, 0, 0 }, // glProgramUniform1dEXT
+	{ 76923, 530, 0, 0 }, // glProgramUniform1dv
+	{ 76943, 530, 0, 0 }, // glProgramUniform1dvEXT
+	{ 76966, 531, 0, 0 }, // glProgramUniform1f
+	{ 76985, 531, 0, 0 }, // glProgramUniform1fEXT
+	{ 77007, 532, 0, 0 }, // glProgramUniform1fv
+	{ 77027, 532, 0, 0 }, // glProgramUniform1fvEXT
+	{ 77050, 222, 0, 0 }, // glProgramUniform1i
+	{ 77069, 533, 0, 0 }, // glProgramUniform1i64ARB
+	{ 77093, 533, 0, 0 }, // glProgramUniform1i64NV
+	{ 77116, 534, 0, 0 }, // glProgramUniform1i64vARB
+	{ 77141, 534, 0, 0 }, // glProgramUniform1i64vNV
+	{ 77165, 222, 0, 0 }, // glProgramUniform1iEXT
+	{ 77187, 537, 0, 0 }, // glProgramUniform1iv
+	{ 77207, 537, 0, 0 }, // glProgramUniform1ivEXT
+	{ 77230, 507, 0, 0 }, // glProgramUniform1ui
+	{ 77250, 538, 0, 0 }, // glProgramUniform1ui64ARB
+	{ 77275, 538, 0, 0 }, // glProgramUniform1ui64NV
+	{ 77299, 539, 0, 0 }, // glProgramUniform1ui64vARB
+	{ 77325, 539, 0, 0 }, // glProgramUniform1ui64vNV
+	{ 77350, 507, 0, 0 }, // glProgramUniform1uiEXT
+	{ 77373, 540, 0, 0 }, // glProgramUniform1uiv
+	{ 77394, 540, 0, 0 }, // glProgramUniform1uivEXT
+	{ 77418, 541, 0, 0 }, // glProgramUniform2d
+	{ 77437, 541, 0, 0 }, // glProgramUniform2dEXT
+	{ 77459, 530, 0, 0 }, // glProgramUniform2dv
+	{ 77479, 530, 0, 0 }, // glProgramUniform2dvEXT
+	{ 77502, 542, 0, 0 }, // glProgramUniform2f
+	{ 77521, 542, 0, 0 }, // glProgramUniform2fEXT
+	{ 77543, 532, 0, 0 }, // glProgramUniform2fv
+	{ 77563, 532, 0, 0 }, // glProgramUniform2fvEXT
+	{ 77586, 224, 0, 0 }, // glProgramUniform2i
+	{ 77605, 543, 0, 0 }, // glProgramUniform2i64ARB
+	{ 77629, 543, 0, 0 }, // glProgramUniform2i64NV
+	{ 77652, 534, 0, 0 }, // glProgramUniform2i64vARB
+	{ 77677, 534, 0, 0 }, // glProgramUniform2i64vNV
+	{ 77701, 224, 0, 0 }, // glProgramUniform2iEXT
+	{ 77723, 537, 0, 0 }, // glProgramUniform2iv
+	{ 77743, 537, 0, 0 }, // glProgramUniform2ivEXT
+	{ 77766, 544, 0, 0 }, // glProgramUniform2ui
+	{ 77786, 545, 0, 0 }, // glProgramUniform2ui64ARB
+	{ 77811, 545, 0, 0 }, // glProgramUniform2ui64NV
+	{ 77835, 539, 0, 0 }, // glProgramUniform2ui64vARB
+	{ 77861, 539, 0, 0 }, // glProgramUniform2ui64vNV
+	{ 77886, 544, 0, 0 }, // glProgramUniform2uiEXT
+	{ 77909, 540, 0, 0 }, // glProgramUniform2uiv
+	{ 77930, 540, 0, 0 }, // glProgramUniform2uivEXT
+	{ 77954, 546, 0, 0 }, // glProgramUniform3d
+	{ 77973, 546, 0, 0 }, // glProgramUniform3dEXT
+	{ 77995, 530, 0, 0 }, // glProgramUniform3dv
+	{ 78015, 530, 0, 0 }, // glProgramUniform3dvEXT
+	{ 78038, 547, 0, 0 }, // glProgramUniform3f
+	{ 78057, 547, 0, 0 }, // glProgramUniform3fEXT
+	{ 78079, 532, 0, 0 }, // glProgramUniform3fv
+	{ 78099, 532, 0, 0 }, // glProgramUniform3fvEXT
+	{ 78122, 165, 0, 0 }, // glProgramUniform3i
+	{ 78141, 548, 0, 0 }, // glProgramUniform3i64ARB
+	{ 78165, 548, 0, 0 }, // glProgramUniform3i64NV
+	{ 78188, 534, 0, 0 }, // glProgramUniform3i64vARB
+	{ 78213, 534, 0, 0 }, // glProgramUniform3i64vNV
+	{ 78237, 165, 0, 0 }, // glProgramUniform3iEXT
+	{ 78259, 537, 0, 0 }, // glProgramUniform3iv
+	{ 78279, 537, 0, 0 }, // glProgramUniform3ivEXT
+	{ 78302, 549, 0, 0 }, // glProgramUniform3ui
+	{ 78322, 550, 0, 0 }, // glProgramUniform3ui64ARB
+	{ 78347, 550, 0, 0 }, // glProgramUniform3ui64NV
+	{ 78371, 539, 0, 0 }, // glProgramUniform3ui64vARB
+	{ 78397, 539, 0, 0 }, // glProgramUniform3ui64vNV
+	{ 78422, 549, 0, 0 }, // glProgramUniform3uiEXT
+	{ 78445, 540, 0, 0 }, // glProgramUniform3uiv
+	{ 78466, 540, 0, 0 }, // glProgramUniform3uivEXT
+	{ 78490, 551, 0, 0 }, // glProgramUniform4d
+	{ 78509, 551, 0, 0 }, // glProgramUniform4dEXT
+	{ 78531, 530, 0, 0 }, // glProgramUniform4dv
+	{ 78551, 530, 0, 0 }, // glProgramUniform4dvEXT
+	{ 78574, 552, 0, 0 }, // glProgramUniform4f
+	{ 78593, 552, 0, 0 }, // glProgramUniform4fEXT
+	{ 78615, 532, 0, 0 }, // glProgramUniform4fv
+	{ 78635, 532, 0, 0 }, // glProgramUniform4fvEXT
+	{ 78658, 177, 0, 0 }, // glProgramUniform4i
+	{ 78677, 553, 0, 0 }, // glProgramUniform4i64ARB
+	{ 78701, 553, 0, 0 }, // glProgramUniform4i64NV
+	{ 78724, 534, 0, 0 }, // glProgramUniform4i64vARB
+	{ 78749, 534, 0, 0 }, // glProgramUniform4i64vNV
+	{ 78773, 177, 0, 0 }, // glProgramUniform4iEXT
+	{ 78795, 537, 0, 0 }, // glProgramUniform4iv
+	{ 78815, 537, 0, 0 }, // glProgramUniform4ivEXT
+	{ 78838, 554, 0, 0 }, // glProgramUniform4ui
+	{ 78858, 555, 0, 0 }, // glProgramUniform4ui64ARB
+	{ 78883, 555, 0, 0 }, // glProgramUniform4ui64NV
+	{ 78907, 539, 0, 0 }, // glProgramUniform4ui64vARB
+	{ 78933, 539, 0, 0 }, // glProgramUniform4ui64vNV
+	{ 78958, 554, 0, 0 }, // glProgramUniform4uiEXT
+	{ 78981, 540, 0, 0 }, // glProgramUniform4uiv
+	{ 79002, 540, 0, 0 }, // glProgramUniform4uivEXT
+	{ 79026, 538, 0, 0 }, // glProgramUniformHandleui64ARB
+	{ 79056, 538, 0, 0 }, // glProgramUniformHandleui64NV
+	{ 79085, 539, 0, 0 }, // glProgramUniformHandleui64vARB
+	{ 79116, 539, 0, 0 }, // glProgramUniformHandleui64vNV
+	{ 79146, 556, 0, 0 }, // glProgramUniformMatrix2dv
+	{ 79172, 556, 0, 0 }, // glProgramUniformMatrix2dvEXT
+	{ 79201, 557, 0, 0 }, // glProgramUniformMatrix2fv
+	{ 79227, 557, 0, 0 }, // glProgramUniformMatrix2fvEXT
+	{ 79256, 556, 0, 0 }, // glProgramUniformMatrix2x3dv
+	{ 79284, 556, 0, 0 }, // glProgramUniformMatrix2x3dvEXT
+	{ 79315, 557, 0, 0 }, // glProgramUniformMatrix2x3fv
+	{ 79343, 557, 0, 0 }, // glProgramUniformMatrix2x3fvEXT
+	{ 79374, 556, 0, 0 }, // glProgramUniformMatrix2x4dv
+	{ 79402, 556, 0, 0 }, // glProgramUniformMatrix2x4dvEXT
+	{ 79433, 557, 0, 0 }, // glProgramUniformMatrix2x4fv
+	{ 79461, 557, 0, 0 }, // glProgramUniformMatrix2x4fvEXT
+	{ 79492, 556, 0, 0 }, // glProgramUniformMatrix3dv
+	{ 79518, 556, 0, 0 }, // glProgramUniformMatrix3dvEXT
+	{ 79547, 557, 0, 0 }, // glProgramUniformMatrix3fv
+	{ 79573, 557, 0, 0 }, // glProgramUniformMatrix3fvEXT
+	{ 79602, 556, 0, 0 }, // glProgramUniformMatrix3x2dv
+	{ 79630, 556, 0, 0 }, // glProgramUniformMatrix3x2dvEXT
+	{ 79661, 557, 0, 0 }, // glProgramUniformMatrix3x2fv
+	{ 79689, 557, 0, 0 }, // glProgramUniformMatrix3x2fvEXT
+	{ 79720, 556, 0, 0 }, // glProgramUniformMatrix3x4dv
+	{ 79748, 556, 0, 0 }, // glProgramUniformMatrix3x4dvEXT
+	{ 79779, 557, 0, 0 }, // glProgramUniformMatrix3x4fv
+	{ 79807, 557, 0, 0 }, // glProgramUniformMatrix3x4fvEXT
+	{ 79838, 556, 0, 0 }, // glProgramUniformMatrix4dv
+	{ 79864, 556, 0, 0 }, // glProgramUniformMatrix4dvEXT
+	{ 79893, 557, 0, 0 }, // glProgramUniformMatrix4fv
+	{ 79919, 557, 0, 0 }, // glProgramUniformMatrix4fvEXT
+	{ 79948, 556, 0, 0 }, // glProgramUniformMatrix4x2dv
+	{ 79976, 556, 0, 0 }, // glProgramUniformMatrix4x2dvEXT
+	{ 80007, 557, 0, 0 }, // glProgramUniformMatrix4x2fv
+	{ 80035, 557, 0, 0 }, // glProgramUniformMatrix4x2fvEXT
+	{ 80066, 556, 0, 0 }, // glProgramUniformMatrix4x3dv
+	{ 80094, 556, 0, 0 }, // glProgramUniformMatrix4x3dvEXT
+	{ 80125, 557, 0, 0 }, // glProgramUniformMatrix4x3fv
+	{ 80153, 557, 0, 0 }, // glProgramUniformMatrix4x3fvEXT
+	{ 80184, 538, 0, 0 }, // glProgramUniformui64NV
+	{ 80207, 539, 0, 0 }, // glProgramUniformui64vNV
+	{ 80231, 4, 0, 0 }, // glProgramVertexLimitNV
+	{ 80254, 9, 0, 0 }, // glProvokingVertex
+	{ 80272, 9, 0, 0 }, // glProvokingVertexEXT
+	{ 80293, 9, 0, 0 }, // glPushAttrib
+	{ 80306, 9, 0, 0 }, // glPushClientAttrib
+	{ 80325, 9, 0, 0 }, // glPushClientAttribDefaultEXT
+	{ 80354, 406, 0, 0 }, // glPushDebugGroup
+	{ 80371, 211, 0, 0 }, // glPushGroupMarkerEXT
+	{ 80392, 17, 0, 0 }, // glPushMatrix
+	{ 80405, 9, 0, 0 }, // glPushName
+	{ 80416, 10, 0, 0 }, // glQueryCounter
+	{ 80431, 558, 0, 0 }, // glQueryMatrixxOES
+	{ 80449, 79, 0, 0 }, // glQueryObjectParameteruiAMD
+	{ 80477, 559, 0, 0 }, // glQueryResourceNV
+	{ 80495, 211, 0, 0 }, // glQueryResourceTagNV
+	{ 80516, 215, 0, 0 }, // glRasterPos2d
+	{ 80530, 56, 0, 0 }, // glRasterPos2dv
+	{ 80545, 219, 0, 0 }, // glRasterPos2f
+	{ 80559, 60, 0, 0 }, // glRasterPos2fv
+	{ 80574, 220, 0, 0 }, // glRasterPos2i
+	{ 80588, 64, 0, 0 }, // glRasterPos2iv
+	{ 80603, 560, 0, 0 }, // glRasterPos2s
+	{ 80617, 67, 0, 0 }, // glRasterPos2sv
+	{ 80632, 220, 0, 0 }, // glRasterPos2xOES
+	{ 80649, 64, 0, 0 }, // glRasterPos2xvOES
+	{ 80667, 54, 0, 0 }, // glRasterPos3d
+	{ 80681, 56, 0, 0 }, // glRasterPos3dv
+	{ 80696, 59, 0, 0 }, // glRasterPos3f
+	{ 80710, 60, 0, 0 }, // glRasterPos3fv
+	{ 80725, 63, 0, 0 }, // glRasterPos3i
+	{ 80739, 64, 0, 0 }, // glRasterPos3iv
+	{ 80754, 65, 0, 0 }, // glRasterPos3s
+	{ 80768, 67, 0, 0 }, // glRasterPos3sv
+	{ 80783, 63, 0, 0 }, // glRasterPos3xOES
+	{ 80800, 64, 0, 0 }, // glRasterPos3xvOES
+	{ 80818, 122, 0, 0 }, // glRasterPos4d
+	{ 80832, 56, 0, 0 }, // glRasterPos4dv
+	{ 80847, 77, 0, 0 }, // glRasterPos4f
+	{ 80861, 60, 0, 0 }, // glRasterPos4fv
+	{ 80876, 78, 0, 0 }, // glRasterPos4i
+	{ 80890, 64, 0, 0 }, // glRasterPos4iv
+	{ 80905, 126, 0, 0 }, // glRasterPos4s
+	{ 80919, 67, 0, 0 }, // glRasterPos4sv
+	{ 80934, 78, 0, 0 }, // glRasterPos4xOES
+	{ 80951, 64, 0, 0 }, // glRasterPos4xvOES
+	{ 80969, 561, 0, 0 }, // glRasterSamplesEXT
+	{ 80988, 9, 0, 0 }, // glReadBuffer
+	{ 81001, 22, 0, 0 }, // glReadInstrumentsSGIX
+	{ 81023, 562, 0, 0 }, // glReadPixels
+	{ 81036, 563, 0, 0 }, // glReadnPixels
+	{ 81050, 563, 0, 0 }, // glReadnPixelsARB
+	{ 81067, 122, 0, 0 }, // glRectd
+	{ 81075, 564, 0, 0 }, // glRectdv
+	{ 81084, 77, 0, 0 }, // glRectf
+	{ 81092, 112, 0, 0 }, // glRectfv
+	{ 81101, 78, 0, 0 }, // glRecti
+	{ 81109, 565, 0, 0 }, // glRectiv
+	{ 81118, 126, 0, 0 }, // glRects
+	{ 81126, 566, 0, 0 }, // glRectsv
+	{ 81135, 78, 0, 0 }, // glRectxOES
+	{ 81146, 565, 0, 0 }, // glRectxvOES
+	{ 81158, 56, 0, 0 }, // glReferencePlaneSGIX
+	{ 81179, 567, 0, 0 }, // glReleaseKeyedMutexWin32EXT
+	{ 81207, 17, 0, 0 }, // glReleaseShaderCompiler
+	{ 81231, 9, 0, 0 }, // glRenderGpuMaskNV
+	{ 81249, 568, 0, 0 }, // glRenderMode
+	{ 81262, 494, 0, 0 }, // glRenderbufferStorage
+	{ 81284, 494, 0, 0 }, // glRenderbufferStorageEXT
+	{ 81309, 495, 0, 0 }, // glRenderbufferStorageMultisample
+	{ 81342, 496, 0, 0 }, // glRenderbufferStorageMultisampleAdvancedAMD
+	{ 81386, 496, 0, 0 }, // glRenderbufferStorageMultisampleCoverageNV
+	{ 81429, 495, 0, 0 }, // glRenderbufferStorageMultisampleEXT
+	{ 81465, 569, 0, 0 }, // glReplacementCodePointerSUN
+	{ 81493, 216, 0, 0 }, // glReplacementCodeubSUN
+	{ 81516, 119, 0, 0 }, // glReplacementCodeubvSUN
+	{ 81540, 570, 0, 0 }, // glReplacementCodeuiColor3fVertex3fSUN
+	{ 81578, 571, 0, 0 }, // glReplacementCodeuiColor3fVertex3fvSUN
+	{ 81617, 572, 0, 0 }, // glReplacementCodeuiColor4fNormal3fVertex3fSUN
+	{ 81663, 573, 0, 0 }, // glReplacementCodeuiColor4fNormal3fVertex3fvSUN
+	{ 81710, 574, 0, 0 }, // glReplacementCodeuiColor4ubVertex3fSUN
+	{ 81749, 575, 0, 0 }, // glReplacementCodeuiColor4ubVertex3fvSUN
+	{ 81789, 570, 0, 0 }, // glReplacementCodeuiNormal3fVertex3fSUN
+	{ 81828, 571, 0, 0 }, // glReplacementCodeuiNormal3fVertex3fvSUN
+	{ 81868, 9, 0, 0 }, // glReplacementCodeuiSUN
+	{ 81891, 576, 0, 0 }, // glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN
+	{ 81947, 577, 0, 0 }, // glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN
+	{ 82004, 578, 0, 0 }, // glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN
+	{ 82053, 573, 0, 0 }, // glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN
+	{ 82103, 579, 0, 0 }, // glReplacementCodeuiTexCoord2fVertex3fSUN
+	{ 82144, 571, 0, 0 }, // glReplacementCodeuiTexCoord2fVertex3fvSUN
+	{ 82186, 437, 0, 0 }, // glReplacementCodeuiVertex3fSUN
+	{ 82217, 580, 0, 0 }, // glReplacementCodeuiVertex3fvSUN
+	{ 82249, 120, 0, 0 }, // glReplacementCodeuivSUN
+	{ 82273, 256, 0, 0 }, // glReplacementCodeusSUN
+	{ 82296, 115, 0, 0 }, // glReplacementCodeusvSUN
+	{ 82320, 210, 0, 0 }, // glRequestResidentProgramsNV
+	{ 82348, 9, 0, 0 }, // glResetHistogram
+	{ 82365, 9, 0, 0 }, // glResetHistogramEXT
+	{ 82385, 10, 0, 0 }, // glResetMemoryObjectParameterNV
+	{ 82416, 9, 0, 0 }, // glResetMinmax
+	{ 82430, 9, 0, 0 }, // glResetMinmaxEXT
+	{ 82447, 17, 0, 0 }, // glResizeBuffersMESA
+	{ 82467, 17, 0, 0 }, // glResolveDepthValuesNV
+	{ 82490, 17, 0, 0 }, // glResumeTransformFeedback
+	{ 82516, 17, 0, 0 }, // glResumeTransformFeedbackNV
+	{ 82544, 122, 0, 0 }, // glRotated
+	{ 82554, 77, 0, 0 }, // glRotatef
+	{ 82564, 78, 0, 0 }, // glRotatexOES
+	{ 82577, 581, 0, 0 }, // glSampleCoverage
+	{ 82594, 581, 0, 0 }, // glSampleCoverageARB
+	{ 82614, 29, 0, 0 }, // glSampleMapATI
+	{ 82629, 581, 0, 0 }, // glSampleMaskEXT
+	{ 82645, 10, 0, 0 }, // glSampleMaskIndexedNV
+	{ 82667, 581, 0, 0 }, // glSampleMaskSGIS
+	{ 82684, 10, 0, 0 }, // glSampleMaski
+	{ 82698, 9, 0, 0 }, // glSamplePatternEXT
+	{ 82717, 9, 0, 0 }, // glSamplePatternSGIS
+	{ 82737, 145, 0, 0 }, // glSamplerParameterIiv
+	{ 82759, 212, 0, 0 }, // glSamplerParameterIuiv
+	{ 82782, 163, 0, 0 }, // glSamplerParameterf
+	{ 82802, 144, 0, 0 }, // glSamplerParameterfv
+	{ 82823, 86, 0, 0 }, // glSamplerParameteri
+	{ 82843, 145, 0, 0 }, // glSamplerParameteriv
+	{ 82864, 54, 0, 0 }, // glScaled
+	{ 82873, 59, 0, 0 }, // glScalef
+	{ 82882, 63, 0, 0 }, // glScalexOES
+	{ 82894, 78, 0, 0 }, // glScissor
+	{ 82904, 96, 0, 0 }, // glScissorArrayv
+	{ 82920, 96, 0, 0 }, // glScissorExclusiveArrayvNV
+	{ 82947, 78, 0, 0 }, // glScissorExclusiveNV
+	{ 82968, 165, 0, 0 }, // glScissorIndexed
+	{ 82985, 110, 0, 0 }, // glScissorIndexedv
+	{ 83003, 49, 0, 0 }, // glSecondaryColor3b
+	{ 83022, 49, 0, 0 }, // glSecondaryColor3bEXT
+	{ 83044, 51, 0, 0 }, // glSecondaryColor3bv
+	{ 83064, 51, 0, 0 }, // glSecondaryColor3bvEXT
+	{ 83087, 54, 0, 0 }, // glSecondaryColor3d
+	{ 83106, 54, 0, 0 }, // glSecondaryColor3dEXT
+	{ 83128, 56, 0, 0 }, // glSecondaryColor3dv
+	{ 83148, 56, 0, 0 }, // glSecondaryColor3dvEXT
+	{ 83171, 59, 0, 0 }, // glSecondaryColor3f
+	{ 83190, 59, 0, 0 }, // glSecondaryColor3fEXT
+	{ 83212, 60, 0, 0 }, // glSecondaryColor3fv
+	{ 83232, 60, 0, 0 }, // glSecondaryColor3fvEXT
+	{ 83255, 113, 0, 0 }, // glSecondaryColor3hNV
+	{ 83276, 115, 0, 0 }, // glSecondaryColor3hvNV
+	{ 83298, 63, 0, 0 }, // glSecondaryColor3i
+	{ 83317, 63, 0, 0 }, // glSecondaryColor3iEXT
+	{ 83339, 64, 0, 0 }, // glSecondaryColor3iv
+	{ 83359, 64, 0, 0 }, // glSecondaryColor3ivEXT
+	{ 83382, 65, 0, 0 }, // glSecondaryColor3s
+	{ 83401, 65, 0, 0 }, // glSecondaryColor3sEXT
+	{ 83423, 67, 0, 0 }, // glSecondaryColor3sv
+	{ 83443, 67, 0, 0 }, // glSecondaryColor3svEXT
+	{ 83466, 118, 0, 0 }, // glSecondaryColor3ub
+	{ 83486, 118, 0, 0 }, // glSecondaryColor3ubEXT
+	{ 83509, 119, 0, 0 }, // glSecondaryColor3ubv
+	{ 83530, 119, 0, 0 }, // glSecondaryColor3ubvEXT
+	{ 83554, 29, 0, 0 }, // glSecondaryColor3ui
+	{ 83574, 29, 0, 0 }, // glSecondaryColor3uiEXT
+	{ 83597, 120, 0, 0 }, // glSecondaryColor3uiv
+	{ 83618, 120, 0, 0 }, // glSecondaryColor3uivEXT
+	{ 83642, 113, 0, 0 }, // glSecondaryColor3us
+	{ 83662, 113, 0, 0 }, // glSecondaryColor3usEXT
+	{ 83685, 115, 0, 0 }, // glSecondaryColor3usv
+	{ 83706, 115, 0, 0 }, // glSecondaryColor3usvEXT
+	{ 83730, 131, 0, 0 }, // glSecondaryColorFormatNV
+	{ 83755, 10, 0, 0 }, // glSecondaryColorP3ui
+	{ 83776, 136, 0, 0 }, // glSecondaryColorP3uiv
+	{ 83798, 137, 0, 0 }, // glSecondaryColorPointer
+	{ 83822, 137, 0, 0 }, // glSecondaryColorPointerEXT
+	{ 83849, 139, 0, 0 }, // glSecondaryColorPointerListIBM
+	{ 83880, 182, 0, 0 }, // glSelectBuffer
+	{ 83895, 582, 0, 0 }, // glSelectPerfMonitorCountersAMD
+	{ 83926, 583, 0, 0 }, // glSemaphoreParameterui64vEXT
+	{ 83955, 584, 0, 0 }, // glSeparableFilter2D
+	{ 83975, 584, 0, 0 }, // glSeparableFilter2DEXT
+	{ 83998, 9, 0, 0 }, // glSetFenceAPPLE
+	{ 84014, 10, 0, 0 }, // glSetFenceNV
+	{ 84027, 109, 0, 0 }, // glSetFragmentShaderConstantATI
+	{ 84058, 232, 0, 0 }, // glSetInvariantEXT
+	{ 84076, 232, 0, 0 }, // glSetLocalConstantEXT
+	{ 84098, 144, 0, 0 }, // glSetMultisamplefvAMD
+	{ 84120, 9, 0, 0 }, // glShadeModel
+	{ 84133, 585, 0, 0 }, // glShaderBinary
+	{ 84148, 29, 0, 0 }, // glShaderOp1EXT
+	{ 84163, 79, 0, 0 }, // glShaderOp2EXT
+	{ 84178, 48, 0, 0 }, // glShaderOp3EXT
+	{ 84193, 147, 0, 0 }, // glShaderSource
+	{ 84208, 586, 0, 0 }, // glShaderSourceARB
+	{ 84226, 29, 0, 0 }, // glShaderStorageBlockBinding
+	{ 84254, 216, 0, 0 }, // glShadingRateImageBarrierNV
+	{ 84282, 33, 0, 0 }, // glShadingRateImagePaletteNV
+	{ 84310, 145, 0, 0 }, // glShadingRateSampleOrderCustomNV
+	{ 84343, 9, 0, 0 }, // glShadingRateSampleOrderNV
+	{ 84370, 95, 0, 0 }, // glSharpenTexFuncSGIS
+	{ 84391, 588, 0, 0 }, // glSignalSemaphoreEXT
+	{ 84412, 589, 0, 0 }, // glSignalSemaphoreui64NVX
+	{ 84437, 410, 0, 0 }, // glSignalVkFenceNV
+	{ 84455, 410, 0, 0 }, // glSignalVkSemaphoreNV
+	{ 84477, 590, 0, 0 }, // glSpecializeShader
+	{ 84496, 590, 0, 0 }, // glSpecializeShaderARB
+	{ 84518, 0, 0, 0 }, // glSpriteParameterfSGIX
+	{ 84541, 109, 0, 0 }, // glSpriteParameterfvSGIX
+	{ 84565, 4, 0, 0 }, // glSpriteParameteriSGIX
+	{ 84588, 110, 0, 0 }, // glSpriteParameterivSGIX
+	{ 84612, 17, 0, 0 }, // glStartInstrumentsSGIX
+	{ 84635, 10, 0, 0 }, // glStateCaptureNV
+	{ 84652, 591, 0, 0 }, // glStencilClearTagEXT
+	{ 84673, 592, 0, 0 }, // glStencilFillPathInstancedNV
+	{ 84702, 29, 0, 0 }, // glStencilFillPathNV
+	{ 84722, 507, 0, 0 }, // glStencilFunc
+	{ 84736, 593, 0, 0 }, // glStencilFuncSeparate
+	{ 84758, 593, 0, 0 }, // glStencilFuncSeparateATI
+	{ 84783, 9, 0, 0 }, // glStencilMask
+	{ 84797, 10, 0, 0 }, // glStencilMaskSeparate
+	{ 84819, 29, 0, 0 }, // glStencilOp
+	{ 84831, 79, 0, 0 }, // glStencilOpSeparate
+	{ 84851, 79, 0, 0 }, // glStencilOpSeparateATI
+	{ 84874, 10, 0, 0 }, // glStencilOpValueAMD
+	{ 84894, 594, 0, 0 }, // glStencilStrokePathInstancedNV
+	{ 84925, 507, 0, 0 }, // glStencilStrokePathNV
+	{ 84947, 595, 0, 0 }, // glStencilThenCoverFillPathInstancedNV
+	{ 84985, 79, 0, 0 }, // glStencilThenCoverFillPathNV
+	{ 85014, 596, 0, 0 }, // glStencilThenCoverStrokePathInstancedNV
+	{ 85054, 544, 0, 0 }, // glStencilThenCoverStrokePathNV
+	{ 85085, 22, 0, 0 }, // glStopInstrumentsSGIX
+	{ 85107, 245, 0, 0 }, // glStringMarkerGREMEDY
+	{ 85129, 10, 0, 0 }, // glSubpixelPrecisionBiasNV
+	{ 85155, 14, 0, 0 }, // glSwizzleEXT
+	{ 85168, 9, 0, 0 }, // glSyncTextureINTEL
+	{ 85187, 17, 0, 0 }, // glTagSampleBufferSGIX
+	{ 85209, 49, 0, 0 }, // glTangent3bEXT
+	{ 85224, 51, 0, 0 }, // glTangent3bvEXT
+	{ 85240, 54, 0, 0 }, // glTangent3dEXT
+	{ 85255, 56, 0, 0 }, // glTangent3dvEXT
+	{ 85271, 59, 0, 0 }, // glTangent3fEXT
+	{ 85286, 60, 0, 0 }, // glTangent3fvEXT
+	{ 85302, 63, 0, 0 }, // glTangent3iEXT
+	{ 85317, 64, 0, 0 }, // glTangent3ivEXT
+	{ 85333, 65, 0, 0 }, // glTangent3sEXT
+	{ 85348, 67, 0, 0 }, // glTangent3svEXT
+	{ 85364, 70, 0, 0 }, // glTangentPointerEXT
+	{ 85384, 9, 0, 0 }, // glTbufferMask3DFX
+	{ 85402, 98, 0, 0 }, // glTessellationFactorAMD
+	{ 85426, 9, 0, 0 }, // glTessellationModeAMD
+	{ 85448, 397, 0, 0 }, // glTestFenceAPPLE
+	{ 85465, 397, 0, 0 }, // glTestFenceNV
+	{ 85479, 398, 0, 0 }, // glTestObjectAPPLE
+	{ 85497, 83, 0, 0 }, // glTexAttachMemoryNV
+	{ 85517, 29, 0, 0 }, // glTexBuffer
+	{ 85529, 29, 0, 0 }, // glTexBufferARB
+	{ 85544, 29, 0, 0 }, // glTexBufferEXT
+	{ 85559, 32, 0, 0 }, // glTexBufferRange
+	{ 85576, 109, 0, 0 }, // glTexBumpParameterfvATI
+	{ 85600, 110, 0, 0 }, // glTexBumpParameterivATI
+	{ 85624, 387, 0, 0 }, // glTexCoord1bOES
+	{ 85640, 51, 0, 0 }, // glTexCoord1bvOES
+	{ 85657, 97, 0, 0 }, // glTexCoord1d
+	{ 85670, 56, 0, 0 }, // glTexCoord1dv
+	{ 85684, 98, 0, 0 }, // glTexCoord1f
+	{ 85697, 60, 0, 0 }, // glTexCoord1fv
+	{ 85711, 256, 0, 0 }, // glTexCoord1hNV
+	{ 85726, 115, 0, 0 }, // glTexCoord1hvNV
+	{ 85742, 22, 0, 0 }, // glTexCoord1i
+	{ 85755, 64, 0, 0 }, // glTexCoord1iv
+	{ 85769, 388, 0, 0 }, // glTexCoord1s
+	{ 85782, 67, 0, 0 }, // glTexCoord1sv
+	{ 85796, 22, 0, 0 }, // glTexCoord1xOES
+	{ 85812, 64, 0, 0 }, // glTexCoord1xvOES
+	{ 85829, 597, 0, 0 }, // glTexCoord2bOES
+	{ 85845, 51, 0, 0 }, // glTexCoord2bvOES
+	{ 85862, 215, 0, 0 }, // glTexCoord2d
+	{ 85875, 56, 0, 0 }, // glTexCoord2dv
+	{ 85889, 219, 0, 0 }, // glTexCoord2f
+	{ 85902, 516, 0, 0 }, // glTexCoord2fColor3fVertex3fSUN
+	{ 85933, 124, 0, 0 }, // glTexCoord2fColor3fVertex3fvSUN
+	{ 85965, 598, 0, 0 }, // glTexCoord2fColor4fNormal3fVertex3fSUN
+	{ 86004, 599, 0, 0 }, // glTexCoord2fColor4fNormal3fVertex3fvSUN
+	{ 86044, 600, 0, 0 }, // glTexCoord2fColor4ubVertex3fSUN
+	{ 86076, 601, 0, 0 }, // glTexCoord2fColor4ubVertex3fvSUN
+	{ 86109, 516, 0, 0 }, // glTexCoord2fNormal3fVertex3fSUN
+	{ 86141, 124, 0, 0 }, // glTexCoord2fNormal3fVertex3fvSUN
+	{ 86174, 602, 0, 0 }, // glTexCoord2fVertex3fSUN
+	{ 86198, 112, 0, 0 }, // glTexCoord2fVertex3fvSUN
+	{ 86223, 60, 0, 0 }, // glTexCoord2fv
+	{ 86237, 603, 0, 0 }, // glTexCoord2hNV
+	{ 86252, 115, 0, 0 }, // glTexCoord2hvNV
+	{ 86268, 220, 0, 0 }, // glTexCoord2i
+	{ 86281, 64, 0, 0 }, // glTexCoord2iv
+	{ 86295, 560, 0, 0 }, // glTexCoord2s
+	{ 86308, 67, 0, 0 }, // glTexCoord2sv
+	{ 86322, 220, 0, 0 }, // glTexCoord2xOES
+	{ 86338, 64, 0, 0 }, // glTexCoord2xvOES
+	{ 86355, 49, 0, 0 }, // glTexCoord3bOES
+	{ 86371, 51, 0, 0 }, // glTexCoord3bvOES
+	{ 86388, 54, 0, 0 }, // glTexCoord3d
+	{ 86401, 56, 0, 0 }, // glTexCoord3dv
+	{ 86415, 59, 0, 0 }, // glTexCoord3f
+	{ 86428, 60, 0, 0 }, // glTexCoord3fv
+	{ 86442, 113, 0, 0 }, // glTexCoord3hNV
+	{ 86457, 115, 0, 0 }, // glTexCoord3hvNV
+	{ 86473, 63, 0, 0 }, // glTexCoord3i
+	{ 86486, 64, 0, 0 }, // glTexCoord3iv
+	{ 86500, 65, 0, 0 }, // glTexCoord3s
+	{ 86513, 67, 0, 0 }, // glTexCoord3sv
+	{ 86527, 63, 0, 0 }, // glTexCoord3xOES
+	{ 86543, 64, 0, 0 }, // glTexCoord3xvOES
+	{ 86560, 121, 0, 0 }, // glTexCoord4bOES
+	{ 86576, 51, 0, 0 }, // glTexCoord4bvOES
+	{ 86593, 122, 0, 0 }, // glTexCoord4d
+	{ 86606, 56, 0, 0 }, // glTexCoord4dv
+	{ 86620, 77, 0, 0 }, // glTexCoord4f
+	{ 86633, 604, 0, 0 }, // glTexCoord4fColor4fNormal3fVertex4fSUN
+	{ 86672, 599, 0, 0 }, // glTexCoord4fColor4fNormal3fVertex4fvSUN
+	{ 86712, 516, 0, 0 }, // glTexCoord4fVertex4fSUN
+	{ 86736, 112, 0, 0 }, // glTexCoord4fVertex4fvSUN
+	{ 86761, 60, 0, 0 }, // glTexCoord4fv
+	{ 86775, 125, 0, 0 }, // glTexCoord4hNV
+	{ 86790, 115, 0, 0 }, // glTexCoord4hvNV
+	{ 86806, 78, 0, 0 }, // glTexCoord4i
+	{ 86819, 64, 0, 0 }, // glTexCoord4iv
+	{ 86833, 126, 0, 0 }, // glTexCoord4s
+	{ 86846, 67, 0, 0 }, // glTexCoord4sv
+	{ 86860, 78, 0, 0 }, // glTexCoord4xOES
+	{ 86876, 64, 0, 0 }, // glTexCoord4xvOES
+	{ 86893, 131, 0, 0 }, // glTexCoordFormatNV
+	{ 86912, 10, 0, 0 }, // glTexCoordP1ui
+	{ 86927, 136, 0, 0 }, // glTexCoordP1uiv
+	{ 86943, 10, 0, 0 }, // glTexCoordP2ui
+	{ 86958, 136, 0, 0 }, // glTexCoordP2uiv
+	{ 86974, 10, 0, 0 }, // glTexCoordP3ui
+	{ 86989, 136, 0, 0 }, // glTexCoordP3uiv
+	{ 87005, 10, 0, 0 }, // glTexCoordP4ui
+	{ 87020, 136, 0, 0 }, // glTexCoordP4uiv
+	{ 87036, 137, 0, 0 }, // glTexCoordPointer
+	{ 87054, 138, 0, 0 }, // glTexCoordPointerEXT
+	{ 87075, 139, 0, 0 }, // glTexCoordPointerListIBM
+	{ 87100, 141, 0, 0 }, // glTexCoordPointervINTEL
+	{ 87124, 163, 0, 0 }, // glTexEnvf
+	{ 87134, 144, 0, 0 }, // glTexEnvfv
+	{ 87145, 86, 0, 0 }, // glTexEnvi
+	{ 87155, 145, 0, 0 }, // glTexEnviv
+	{ 87166, 86, 0, 0 }, // glTexEnvxOES
+	{ 87179, 145, 0, 0 }, // glTexEnvxvOES
+	{ 87193, 100, 0, 0 }, // glTexFilterFuncSGIS
+	{ 87213, 605, 0, 0 }, // glTexGend
+	{ 87223, 521, 0, 0 }, // glTexGendv
+	{ 87234, 163, 0, 0 }, // glTexGenf
+	{ 87244, 144, 0, 0 }, // glTexGenfv
+	{ 87255, 86, 0, 0 }, // glTexGeni
+	{ 87265, 145, 0, 0 }, // glTexGeniv
+	{ 87276, 86, 0, 0 }, // glTexGenxOES
+	{ 87289, 145, 0, 0 }, // glTexGenxvOES
+	{ 87303, 606, 0, 0 }, // glTexImage1D
+	{ 87316, 607, 0, 0 }, // glTexImage2D
+	{ 87329, 608, 0, 0 }, // glTexImage2DMultisample
+	{ 87353, 609, 0, 0 }, // glTexImage2DMultisampleCoverageNV
+	{ 87387, 610, 0, 0 }, // glTexImage3D
+	{ 87400, 611, 0, 0 }, // glTexImage3DEXT
+	{ 87416, 612, 0, 0 }, // glTexImage3DMultisample
+	{ 87440, 613, 0, 0 }, // glTexImage3DMultisampleCoverageNV
+	{ 87474, 614, 0, 0 }, // glTexImage4DSGIS
+	{ 87491, 615, 0, 0 }, // glTexPageCommitmentARB
+	{ 87514, 145, 0, 0 }, // glTexParameterIiv
+	{ 87532, 145, 0, 0 }, // glTexParameterIivEXT
+	{ 87553, 212, 0, 0 }, // glTexParameterIuiv
+	{ 87572, 212, 0, 0 }, // glTexParameterIuivEXT
+	{ 87594, 163, 0, 0 }, // glTexParameterf
+	{ 87610, 144, 0, 0 }, // glTexParameterfv
+	{ 87627, 86, 0, 0 }, // glTexParameteri
+	{ 87643, 145, 0, 0 }, // glTexParameteriv
+	{ 87660, 86, 0, 0 }, // glTexParameterxOES
+	{ 87679, 145, 0, 0 }, // glTexParameterxvOES
+	{ 87699, 10, 0, 0 }, // glTexRenderbufferNV
+	{ 87719, 616, 0, 0 }, // glTexStorage1D
+	{ 87734, 616, 0, 0 }, // glTexStorage1DEXT
+	{ 87752, 495, 0, 0 }, // glTexStorage2D
+	{ 87767, 495, 0, 0 }, // glTexStorage2DEXT
+	{ 87785, 608, 0, 0 }, // glTexStorage2DMultisample
+	{ 87811, 617, 0, 0 }, // glTexStorage3D
+	{ 87826, 617, 0, 0 }, // glTexStorage3DEXT
+	{ 87844, 612, 0, 0 }, // glTexStorage3DMultisample
+	{ 87870, 618, 0, 0 }, // glTexStorageMem1DEXT
+	{ 87891, 619, 0, 0 }, // glTexStorageMem2DEXT
+	{ 87912, 620, 0, 0 }, // glTexStorageMem2DMultisampleEXT
+	{ 87944, 621, 0, 0 }, // glTexStorageMem3DEXT
+	{ 87965, 622, 0, 0 }, // glTexStorageMem3DMultisampleEXT
+	{ 87997, 623, 0, 0 }, // glTexStorageSparseAMD
+	{ 88019, 624, 0, 0 }, // glTexSubImage1D
+	{ 88035, 624, 0, 0 }, // glTexSubImage1DEXT
+	{ 88054, 607, 0, 0 }, // glTexSubImage2D
+	{ 88070, 607, 0, 0 }, // glTexSubImage2DEXT
+	{ 88089, 103, 0, 0 }, // glTexSubImage3D
+	{ 88105, 103, 0, 0 }, // glTexSubImage3DEXT
+	{ 88124, 625, 0, 0 }, // glTexSubImage4DSGIS
+	{ 88144, 83, 0, 0 }, // glTextureAttachMemoryNV
+	{ 88168, 17, 0, 0 }, // glTextureBarrier
+	{ 88185, 17, 0, 0 }, // glTextureBarrierNV
+	{ 88204, 29, 0, 0 }, // glTextureBuffer
+	{ 88220, 79, 0, 0 }, // glTextureBufferEXT
+	{ 88239, 32, 0, 0 }, // glTextureBufferRange
+	{ 88260, 626, 0, 0 }, // glTextureBufferRangeEXT
+	{ 88284, 127, 0, 0 }, // glTextureColorMaskSGIS
+	{ 88307, 478, 0, 0 }, // glTextureImage1DEXT
+	{ 88327, 479, 0, 0 }, // glTextureImage2DEXT
+	{ 88347, 627, 0, 0 }, // glTextureImage2DMultisampleCoverageNV
+	{ 88385, 628, 0, 0 }, // glTextureImage2DMultisampleNV
+	{ 88415, 480, 0, 0 }, // glTextureImage3DEXT
+	{ 88435, 629, 0, 0 }, // glTextureImage3DMultisampleCoverageNV
+	{ 88473, 627, 0, 0 }, // glTextureImage3DMultisampleNV
+	{ 88503, 9, 0, 0 }, // glTextureLightEXT
+	{ 88521, 10, 0, 0 }, // glTextureMaterialEXT
+	{ 88542, 9, 0, 0 }, // glTextureNormalEXT
+	{ 88561, 615, 0, 0 }, // glTexturePageCommitmentEXT
+	{ 88588, 145, 0, 0 }, // glTextureParameterIiv
+	{ 88610, 475, 0, 0 }, // glTextureParameterIivEXT
+	{ 88635, 212, 0, 0 }, // glTextureParameterIuiv
+	{ 88658, 481, 0, 0 }, // glTextureParameterIuivEXT
+	{ 88684, 163, 0, 0 }, // glTextureParameterf
+	{ 88704, 395, 0, 0 }, // glTextureParameterfEXT
+	{ 88727, 144, 0, 0 }, // glTextureParameterfv
+	{ 88748, 257, 0, 0 }, // glTextureParameterfvEXT
+	{ 88772, 86, 0, 0 }, // glTextureParameteri
+	{ 88792, 238, 0, 0 }, // glTextureParameteriEXT
+	{ 88815, 145, 0, 0 }, // glTextureParameteriv
+	{ 88836, 475, 0, 0 }, // glTextureParameterivEXT
+	{ 88860, 70, 0, 0 }, // glTextureRangeAPPLE
+	{ 88880, 29, 0, 0 }, // glTextureRenderbufferEXT
+	{ 88905, 616, 0, 0 }, // glTextureStorage1D
+	{ 88924, 630, 0, 0 }, // glTextureStorage1DEXT
+	{ 88946, 495, 0, 0 }, // glTextureStorage2D
+	{ 88965, 631, 0, 0 }, // glTextureStorage2DEXT
+	{ 88987, 608, 0, 0 }, // glTextureStorage2DMultisample
+	{ 89017, 632, 0, 0 }, // glTextureStorage2DMultisampleEXT
+	{ 89050, 617, 0, 0 }, // glTextureStorage3D
+	{ 89069, 633, 0, 0 }, // glTextureStorage3DEXT
+	{ 89091, 612, 0, 0 }, // glTextureStorage3DMultisample
+	{ 89121, 634, 0, 0 }, // glTextureStorage3DMultisampleEXT
+	{ 89154, 618, 0, 0 }, // glTextureStorageMem1DEXT
+	{ 89179, 619, 0, 0 }, // glTextureStorageMem2DEXT
+	{ 89204, 620, 0, 0 }, // glTextureStorageMem2DMultisampleEXT
+	{ 89240, 621, 0, 0 }, // glTextureStorageMem3DEXT
+	{ 89265, 622, 0, 0 }, // glTextureStorageMem3DMultisampleEXT
+	{ 89301, 635, 0, 0 }, // glTextureStorageSparseAMD
+	{ 89327, 624, 0, 0 }, // glTextureSubImage1D
+	{ 89347, 482, 0, 0 }, // glTextureSubImage1DEXT
+	{ 89370, 607, 0, 0 }, // glTextureSubImage2D
+	{ 89390, 479, 0, 0 }, // glTextureSubImage2DEXT
+	{ 89413, 103, 0, 0 }, // glTextureSubImage3D
+	{ 89433, 483, 0, 0 }, // glTextureSubImage3DEXT
+	{ 89456, 636, 0, 0 }, // glTextureView
+	{ 89470, 79, 0, 0 }, // glTrackMatrixNV
+	{ 89486, 637, 0, 0 }, // glTransformFeedbackAttribsNV
+	{ 89515, 29, 0, 0 }, // glTransformFeedbackBufferBase
+	{ 89545, 32, 0, 0 }, // glTransformFeedbackBufferRange
+	{ 89576, 638, 0, 0 }, // glTransformFeedbackStreamAttribsNV
+	{ 89611, 639, 0, 0 }, // glTransformFeedbackVaryings
+	{ 89639, 639, 0, 0 }, // glTransformFeedbackVaryingsEXT
+	{ 89670, 640, 0, 0 }, // glTransformFeedbackVaryingsNV
+	{ 89700, 257, 0, 0 }, // glTransformPathNV
+	{ 89718, 54, 0, 0 }, // glTranslated
+	{ 89731, 59, 0, 0 }, // glTranslatef
+	{ 89744, 63, 0, 0 }, // glTranslatexOES
+	{ 89760, 641, 0, 0 }, // glUniform1d
+	{ 89772, 642, 0, 0 }, // glUniform1dv
+	{ 89785, 643, 0, 0 }, // glUniform1f
+	{ 89797, 643, 0, 0 }, // glUniform1fARB
+	{ 89812, 644, 0, 0 }, // glUniform1fv
+	{ 89825, 644, 0, 0 }, // glUniform1fvARB
+	{ 89841, 220, 0, 0 }, // glUniform1i
+	{ 89853, 645, 0, 0 }, // glUniform1i64ARB
+	{ 89870, 645, 0, 0 }, // glUniform1i64NV
+	{ 89886, 646, 0, 0 }, // glUniform1i64vARB
+	{ 89904, 646, 0, 0 }, // glUniform1i64vNV
+	{ 89921, 220, 0, 0 }, // glUniform1iARB
+	{ 89936, 647, 0, 0 }, // glUniform1iv
+	{ 89949, 647, 0, 0 }, // glUniform1ivARB
+	{ 89965, 591, 0, 0 }, // glUniform1ui
+	{ 89978, 648, 0, 0 }, // glUniform1ui64ARB
+	{ 89996, 648, 0, 0 }, // glUniform1ui64NV
+	{ 90013, 649, 0, 0 }, // glUniform1ui64vARB
+	{ 90032, 649, 0, 0 }, // glUniform1ui64vNV
+	{ 90050, 591, 0, 0 }, // glUniform1uiEXT
+	{ 90066, 650, 0, 0 }, // glUniform1uiv
+	{ 90080, 650, 0, 0 }, // glUniform1uivEXT
+	{ 90097, 420, 0, 0 }, // glUniform2d
+	{ 90109, 642, 0, 0 }, // glUniform2dv
+	{ 90122, 421, 0, 0 }, // glUniform2f
+	{ 90134, 421, 0, 0 }, // glUniform2fARB
+	{ 90149, 644, 0, 0 }, // glUniform2fv
+	{ 90162, 644, 0, 0 }, // glUniform2fvARB
+	{ 90178, 63, 0, 0 }, // glUniform2i
+	{ 90190, 651, 0, 0 }, // glUniform2i64ARB
+	{ 90207, 651, 0, 0 }, // glUniform2i64NV
+	{ 90223, 646, 0, 0 }, // glUniform2i64vARB
+	{ 90241, 646, 0, 0 }, // glUniform2i64vNV
+	{ 90258, 63, 0, 0 }, // glUniform2iARB
+	{ 90273, 647, 0, 0 }, // glUniform2iv
+	{ 90286, 647, 0, 0 }, // glUniform2ivARB
+	{ 90302, 652, 0, 0 }, // glUniform2ui
+	{ 90315, 653, 0, 0 }, // glUniform2ui64ARB
+	{ 90333, 653, 0, 0 }, // glUniform2ui64NV
+	{ 90350, 649, 0, 0 }, // glUniform2ui64vARB
+	{ 90369, 649, 0, 0 }, // glUniform2ui64vNV
+	{ 90387, 652, 0, 0 }, // glUniform2uiEXT
+	{ 90403, 650, 0, 0 }, // glUniform2uiv
+	{ 90417, 650, 0, 0 }, // glUniform2uivEXT
+	{ 90434, 654, 0, 0 }, // glUniform3d
+	{ 90446, 642, 0, 0 }, // glUniform3dv
+	{ 90459, 655, 0, 0 }, // glUniform3f
+	{ 90471, 655, 0, 0 }, // glUniform3fARB
+	{ 90486, 644, 0, 0 }, // glUniform3fv
+	{ 90499, 644, 0, 0 }, // glUniform3fvARB
+	{ 90515, 78, 0, 0 }, // glUniform3i
+	{ 90527, 656, 0, 0 }, // glUniform3i64ARB
+	{ 90544, 656, 0, 0 }, // glUniform3i64NV
+	{ 90560, 646, 0, 0 }, // glUniform3i64vARB
+	{ 90578, 646, 0, 0 }, // glUniform3i64vNV
+	{ 90595, 78, 0, 0 }, // glUniform3iARB
+	{ 90610, 647, 0, 0 }, // glUniform3iv
+	{ 90623, 647, 0, 0 }, // glUniform3ivARB
+	{ 90639, 657, 0, 0 }, // glUniform3ui
+	{ 90652, 658, 0, 0 }, // glUniform3ui64ARB
+	{ 90670, 658, 0, 0 }, // glUniform3ui64NV
+	{ 90687, 649, 0, 0 }, // glUniform3ui64vARB
+	{ 90706, 649, 0, 0 }, // glUniform3ui64vNV
+	{ 90724, 657, 0, 0 }, // glUniform3uiEXT
+	{ 90740, 650, 0, 0 }, // glUniform3uiv
+	{ 90754, 650, 0, 0 }, // glUniform3uivEXT
+	{ 90771, 659, 0, 0 }, // glUniform4d
+	{ 90783, 642, 0, 0 }, // glUniform4dv
+	{ 90796, 660, 0, 0 }, // glUniform4f
+	{ 90808, 660, 0, 0 }, // glUniform4fARB
+	{ 90823, 644, 0, 0 }, // glUniform4fv
+	{ 90836, 644, 0, 0 }, // glUniform4fvARB
+	{ 90852, 424, 0, 0 }, // glUniform4i
+	{ 90864, 661, 0, 0 }, // glUniform4i64ARB
+	{ 90881, 661, 0, 0 }, // glUniform4i64NV
+	{ 90897, 646, 0, 0 }, // glUniform4i64vARB
+	{ 90915, 646, 0, 0 }, // glUniform4i64vNV
+	{ 90932, 424, 0, 0 }, // glUniform4iARB
+	{ 90947, 647, 0, 0 }, // glUniform4iv
+	{ 90960, 647, 0, 0 }, // glUniform4ivARB
+	{ 90976, 662, 0, 0 }, // glUniform4ui
+	{ 90989, 663, 0, 0 }, // glUniform4ui64ARB
+	{ 91007, 663, 0, 0 }, // glUniform4ui64NV
+	{ 91024, 649, 0, 0 }, // glUniform4ui64vARB
+	{ 91043, 649, 0, 0 }, // glUniform4ui64vNV
+	{ 91061, 662, 0, 0 }, // glUniform4uiEXT
+	{ 91077, 650, 0, 0 }, // glUniform4uiv
+	{ 91091, 650, 0, 0 }, // glUniform4uivEXT
+	{ 91108, 29, 0, 0 }, // glUniformBlockBinding
+	{ 91130, 507, 0, 0 }, // glUniformBufferEXT
+	{ 91149, 648, 0, 0 }, // glUniformHandleui64ARB
+	{ 91172, 648, 0, 0 }, // glUniformHandleui64NV
+	{ 91194, 649, 0, 0 }, // glUniformHandleui64vARB
+	{ 91218, 649, 0, 0 }, // glUniformHandleui64vNV
+	{ 91241, 664, 0, 0 }, // glUniformMatrix2dv
+	{ 91260, 665, 0, 0 }, // glUniformMatrix2fv
+	{ 91279, 665, 0, 0 }, // glUniformMatrix2fvARB
+	{ 91301, 664, 0, 0 }, // glUniformMatrix2x3dv
+	{ 91322, 665, 0, 0 }, // glUniformMatrix2x3fv
+	{ 91343, 664, 0, 0 }, // glUniformMatrix2x4dv
+	{ 91364, 665, 0, 0 }, // glUniformMatrix2x4fv
+	{ 91385, 664, 0, 0 }, // glUniformMatrix3dv
+	{ 91404, 665, 0, 0 }, // glUniformMatrix3fv
+	{ 91423, 665, 0, 0 }, // glUniformMatrix3fvARB
+	{ 91445, 664, 0, 0 }, // glUniformMatrix3x2dv
+	{ 91466, 665, 0, 0 }, // glUniformMatrix3x2fv
+	{ 91487, 664, 0, 0 }, // glUniformMatrix3x4dv
+	{ 91508, 665, 0, 0 }, // glUniformMatrix3x4fv
+	{ 91529, 664, 0, 0 }, // glUniformMatrix4dv
+	{ 91548, 665, 0, 0 }, // glUniformMatrix4fv
+	{ 91567, 665, 0, 0 }, // glUniformMatrix4fvARB
+	{ 91589, 664, 0, 0 }, // glUniformMatrix4x2dv
+	{ 91610, 665, 0, 0 }, // glUniformMatrix4x2fv
+	{ 91631, 664, 0, 0 }, // glUniformMatrix4x3dv
+	{ 91652, 665, 0, 0 }, // glUniformMatrix4x3fv
+	{ 91673, 40, 0, 0 }, // glUniformSubroutinesuiv
+	{ 91697, 648, 0, 0 }, // glUniformui64NV
+	{ 91713, 649, 0, 0 }, // glUniformui64vNV
+	{ 91730, 17, 0, 0 }, // glUnlockArraysEXT
+	{ 91748, 397, 0, 0 }, // glUnmapBuffer
+	{ 91762, 397, 0, 0 }, // glUnmapBufferARB
+	{ 91779, 397, 0, 0 }, // glUnmapNamedBuffer
+	{ 91798, 397, 0, 0 }, // glUnmapNamedBufferEXT
+	{ 91820, 9, 0, 0 }, // glUnmapObjectBufferATI
+	{ 91843, 4, 0, 0 }, // glUnmapTexture2DINTEL
+	{ 91865, 666, 0, 0 }, // glUpdateObjectBufferATI
+	{ 91889, 9, 0, 0 }, // glUploadGpuMaskNVX
+	{ 91908, 9, 0, 0 }, // glUseProgram
+	{ 91921, 9, 0, 0 }, // glUseProgramObjectARB
+	{ 91943, 29, 0, 0 }, // glUseProgramStages
+	{ 91962, 10, 0, 0 }, // glUseShaderProgramEXT
+	{ 91984, 17, 0, 0 }, // glVDPAUFiniNV
+	{ 91998, 667, 0, 0 }, // glVDPAUGetSurfaceivNV
+	{ 92020, 668, 0, 0 }, // glVDPAUInitNV
+	{ 92034, 669, 0, 0 }, // glVDPAUIsSurfaceNV
+	{ 92053, 670, 0, 0 }, // glVDPAUMapSurfacesNV
+	{ 92074, 671, 0, 0 }, // glVDPAURegisterOutputSurfaceNV
+	{ 92105, 671, 0, 0 }, // glVDPAURegisterVideoSurfaceNV
+	{ 92135, 672, 0, 0 }, // glVDPAURegisterVideoSurfaceWithPictureStructureNV
+	{ 92185, 673, 0, 0 }, // glVDPAUSurfaceAccessNV
+	{ 92208, 670, 0, 0 }, // glVDPAUUnmapSurfacesNV
+	{ 92231, 221, 0, 0 }, // glVDPAUUnregisterSurfaceNV
+	{ 92258, 9, 0, 0 }, // glValidateProgram
+	{ 92276, 9, 0, 0 }, // glValidateProgramARB
+	{ 92297, 9, 0, 0 }, // glValidateProgramPipeline
+	{ 92323, 674, 0, 0 }, // glVariantArrayObjectATI
+	{ 92347, 675, 0, 0 }, // glVariantPointerEXT
+	{ 92367, 458, 0, 0 }, // glVariantbvEXT
+	{ 92382, 108, 0, 0 }, // glVariantdvEXT
+	{ 92397, 109, 0, 0 }, // glVariantfvEXT
+	{ 92412, 110, 0, 0 }, // glVariantivEXT
+	{ 92427, 463, 0, 0 }, // glVariantsvEXT
+	{ 92442, 676, 0, 0 }, // glVariantubvEXT
+	{ 92458, 136, 0, 0 }, // glVariantuivEXT
+	{ 92474, 461, 0, 0 }, // glVariantusvEXT
+	{ 92490, 597, 0, 0 }, // glVertex2bOES
+	{ 92504, 51, 0, 0 }, // glVertex2bvOES
+	{ 92519, 215, 0, 0 }, // glVertex2d
+	{ 92530, 56, 0, 0 }, // glVertex2dv
+	{ 92542, 219, 0, 0 }, // glVertex2f
+	{ 92553, 60, 0, 0 }, // glVertex2fv
+	{ 92565, 603, 0, 0 }, // glVertex2hNV
+	{ 92578, 115, 0, 0 }, // glVertex2hvNV
+	{ 92592, 220, 0, 0 }, // glVertex2i
+	{ 92603, 64, 0, 0 }, // glVertex2iv
+	{ 92615, 560, 0, 0 }, // glVertex2s
+	{ 92626, 67, 0, 0 }, // glVertex2sv
+	{ 92638, 22, 0, 0 }, // glVertex2xOES
+	{ 92652, 64, 0, 0 }, // glVertex2xvOES
+	{ 92667, 49, 0, 0 }, // glVertex3bOES
+	{ 92681, 51, 0, 0 }, // glVertex3bvOES
+	{ 92696, 54, 0, 0 }, // glVertex3d
+	{ 92707, 56, 0, 0 }, // glVertex3dv
+	{ 92719, 59, 0, 0 }, // glVertex3f
+	{ 92730, 60, 0, 0 }, // glVertex3fv
+	{ 92742, 113, 0, 0 }, // glVertex3hNV
+	{ 92755, 115, 0, 0 }, // glVertex3hvNV
+	{ 92769, 63, 0, 0 }, // glVertex3i
+	{ 92780, 64, 0, 0 }, // glVertex3iv
+	{ 92792, 65, 0, 0 }, // glVertex3s
+	{ 92803, 67, 0, 0 }, // glVertex3sv
+	{ 92815, 220, 0, 0 }, // glVertex3xOES
+	{ 92829, 64, 0, 0 }, // glVertex3xvOES
+	{ 92844, 121, 0, 0 }, // glVertex4bOES
+	{ 92858, 51, 0, 0 }, // glVertex4bvOES
+	{ 92873, 122, 0, 0 }, // glVertex4d
+	{ 92884, 56, 0, 0 }, // glVertex4dv
+	{ 92896, 77, 0, 0 }, // glVertex4f
+	{ 92907, 60, 0, 0 }, // glVertex4fv
+	{ 92919, 125, 0, 0 }, // glVertex4hNV
+	{ 92932, 115, 0, 0 }, // glVertex4hvNV
+	{ 92946, 78, 0, 0 }, // glVertex4i
+	{ 92957, 64, 0, 0 }, // glVertex4iv
+	{ 92969, 126, 0, 0 }, // glVertex4s
+	{ 92980, 67, 0, 0 }, // glVertex4sv
+	{ 92992, 63, 0, 0 }, // glVertex4xOES
+	{ 93006, 64, 0, 0 }, // glVertex4xvOES
+	{ 93021, 29, 0, 0 }, // glVertexArrayAttribBinding
+	{ 93048, 677, 0, 0 }, // glVertexArrayAttribFormat
+	{ 93074, 674, 0, 0 }, // glVertexArrayAttribIFormat
+	{ 93101, 674, 0, 0 }, // glVertexArrayAttribLFormat
+	{ 93128, 678, 0, 0 }, // glVertexArrayBindVertexBufferEXT
+	{ 93161, 29, 0, 0 }, // glVertexArrayBindingDivisor
+	{ 93189, 679, 0, 0 }, // glVertexArrayColorOffsetEXT
+	{ 93217, 680, 0, 0 }, // glVertexArrayEdgeFlagOffsetEXT
+	{ 93248, 10, 0, 0 }, // glVertexArrayElementBuffer
+	{ 93275, 681, 0, 0 }, // glVertexArrayFogCoordOffsetEXT
+	{ 93306, 681, 0, 0 }, // glVertexArrayIndexOffsetEXT
+	{ 93334, 682, 0, 0 }, // glVertexArrayMultiTexCoordOffsetEXT
+	{ 93370, 681, 0, 0 }, // glVertexArrayNormalOffsetEXT
+	{ 93399, 4, 0, 0 }, // glVertexArrayParameteriAPPLE
+	{ 93428, 254, 0, 0 }, // glVertexArrayRangeAPPLE
+	{ 93452, 245, 0, 0 }, // glVertexArrayRangeNV
+	{ 93473, 679, 0, 0 }, // glVertexArraySecondaryColorOffsetEXT
+	{ 93510, 679, 0, 0 }, // glVertexArrayTexCoordOffsetEXT
+	{ 93541, 29, 0, 0 }, // glVertexArrayVertexAttribBindingEXT
+	{ 93577, 29, 0, 0 }, // glVertexArrayVertexAttribDivisorEXT
+	{ 93613, 677, 0, 0 }, // glVertexArrayVertexAttribFormatEXT
+	{ 93648, 674, 0, 0 }, // glVertexArrayVertexAttribIFormatEXT
+	{ 93684, 682, 0, 0 }, // glVertexArrayVertexAttribIOffsetEXT
+	{ 93720, 674, 0, 0 }, // glVertexArrayVertexAttribLFormatEXT
+	{ 93756, 682, 0, 0 }, // glVertexArrayVertexAttribLOffsetEXT
+	{ 93792, 683, 0, 0 }, // glVertexArrayVertexAttribOffsetEXT
+	{ 93827, 29, 0, 0 }, // glVertexArrayVertexBindingDivisorEXT
+	{ 93864, 678, 0, 0 }, // glVertexArrayVertexBuffer
+	{ 93890, 684, 0, 0 }, // glVertexArrayVertexBuffers
+	{ 93917, 679, 0, 0 }, // glVertexArrayVertexOffsetEXT
+	{ 93946, 459, 0, 0 }, // glVertexAttrib1d
+	{ 93963, 459, 0, 0 }, // glVertexAttrib1dARB
+	{ 93983, 459, 0, 0 }, // glVertexAttrib1dNV
+	{ 94002, 108, 0, 0 }, // glVertexAttrib1dv
+	{ 94020, 108, 0, 0 }, // glVertexAttrib1dvARB
+	{ 94041, 108, 0, 0 }, // glVertexAttrib1dvNV
+	{ 94061, 0, 0, 0 }, // glVertexAttrib1f
+	{ 94078, 0, 0, 0 }, // glVertexAttrib1fARB
+	{ 94098, 0, 0, 0 }, // glVertexAttrib1fNV
+	{ 94117, 109, 0, 0 }, // glVertexAttrib1fv
+	{ 94135, 109, 0, 0 }, // glVertexAttrib1fvARB
+	{ 94156, 109, 0, 0 }, // glVertexAttrib1fvNV
+	{ 94176, 460, 0, 0 }, // glVertexAttrib1hNV
+	{ 94195, 461, 0, 0 }, // glVertexAttrib1hvNV
+	{ 94215, 462, 0, 0 }, // glVertexAttrib1s
+	{ 94232, 462, 0, 0 }, // glVertexAttrib1sARB
+	{ 94252, 462, 0, 0 }, // glVertexAttrib1sNV
+	{ 94271, 463, 0, 0 }, // glVertexAttrib1sv
+	{ 94289, 463, 0, 0 }, // glVertexAttrib1svARB
+	{ 94310, 463, 0, 0 }, // glVertexAttrib1svNV
+	{ 94330, 218, 0, 0 }, // glVertexAttrib2d
+	{ 94347, 218, 0, 0 }, // glVertexAttrib2dARB
+	{ 94367, 218, 0, 0 }, // glVertexAttrib2dNV
+	{ 94386, 108, 0, 0 }, // glVertexAttrib2dv
+	{ 94404, 108, 0, 0 }, // glVertexAttrib2dvARB
+	{ 94425, 108, 0, 0 }, // glVertexAttrib2dvNV
+	{ 94445, 465, 0, 0 }, // glVertexAttrib2f
+	{ 94462, 465, 0, 0 }, // glVertexAttrib2fARB
+	{ 94482, 465, 0, 0 }, // glVertexAttrib2fNV
+	{ 94501, 109, 0, 0 }, // glVertexAttrib2fv
+	{ 94519, 109, 0, 0 }, // glVertexAttrib2fvARB
+	{ 94540, 109, 0, 0 }, // glVertexAttrib2fvNV
+	{ 94560, 466, 0, 0 }, // glVertexAttrib2hNV
+	{ 94579, 461, 0, 0 }, // glVertexAttrib2hvNV
+	{ 94599, 467, 0, 0 }, // glVertexAttrib2s
+	{ 94616, 467, 0, 0 }, // glVertexAttrib2sARB
+	{ 94636, 467, 0, 0 }, // glVertexAttrib2sNV
+	{ 94655, 463, 0, 0 }, // glVertexAttrib2sv
+	{ 94673, 463, 0, 0 }, // glVertexAttrib2svARB
+	{ 94694, 463, 0, 0 }, // glVertexAttrib2svNV
+	{ 94714, 436, 0, 0 }, // glVertexAttrib3d
+	{ 94731, 436, 0, 0 }, // glVertexAttrib3dARB
+	{ 94751, 436, 0, 0 }, // glVertexAttrib3dNV
+	{ 94770, 108, 0, 0 }, // glVertexAttrib3dv
+	{ 94788, 108, 0, 0 }, // glVertexAttrib3dvARB
+	{ 94809, 108, 0, 0 }, // glVertexAttrib3dvNV
+	{ 94829, 437, 0, 0 }, // glVertexAttrib3f
+	{ 94846, 437, 0, 0 }, // glVertexAttrib3fARB
+	{ 94866, 437, 0, 0 }, // glVertexAttrib3fNV
+	{ 94885, 109, 0, 0 }, // glVertexAttrib3fv
+	{ 94903, 109, 0, 0 }, // glVertexAttrib3fvARB
+	{ 94924, 109, 0, 0 }, // glVertexAttrib3fvNV
+	{ 94944, 469, 0, 0 }, // glVertexAttrib3hNV
+	{ 94963, 461, 0, 0 }, // glVertexAttrib3hvNV
+	{ 94983, 470, 0, 0 }, // glVertexAttrib3s
+	{ 95000, 470, 0, 0 }, // glVertexAttrib3sARB
+	{ 95020, 470, 0, 0 }, // glVertexAttrib3sNV
+	{ 95039, 463, 0, 0 }, // glVertexAttrib3sv
+	{ 95057, 463, 0, 0 }, // glVertexAttrib3svARB
+	{ 95078, 463, 0, 0 }, // glVertexAttrib3svNV
+	{ 95098, 458, 0, 0 }, // glVertexAttrib4Nbv
+	{ 95117, 458, 0, 0 }, // glVertexAttrib4NbvARB
+	{ 95139, 110, 0, 0 }, // glVertexAttrib4Niv
+	{ 95158, 110, 0, 0 }, // glVertexAttrib4NivARB
+	{ 95180, 463, 0, 0 }, // glVertexAttrib4Nsv
+	{ 95199, 463, 0, 0 }, // glVertexAttrib4NsvARB
+	{ 95221, 135, 0, 0 }, // glVertexAttrib4Nub
+	{ 95240, 135, 0, 0 }, // glVertexAttrib4NubARB
+	{ 95262, 676, 0, 0 }, // glVertexAttrib4Nubv
+	{ 95282, 676, 0, 0 }, // glVertexAttrib4NubvARB
+	{ 95305, 136, 0, 0 }, // glVertexAttrib4Nuiv
+	{ 95325, 136, 0, 0 }, // glVertexAttrib4NuivARB
+	{ 95348, 461, 0, 0 }, // glVertexAttrib4Nusv
+	{ 95368, 461, 0, 0 }, // glVertexAttrib4NusvARB
+	{ 95391, 458, 0, 0 }, // glVertexAttrib4bv
+	{ 95409, 458, 0, 0 }, // glVertexAttrib4bvARB
+	{ 95430, 434, 0, 0 }, // glVertexAttrib4d
+	{ 95447, 434, 0, 0 }, // glVertexAttrib4dARB
+	{ 95467, 434, 0, 0 }, // glVertexAttrib4dNV
+	{ 95486, 108, 0, 0 }, // glVertexAttrib4dv
+	{ 95504, 108, 0, 0 }, // glVertexAttrib4dvARB
+	{ 95525, 108, 0, 0 }, // glVertexAttrib4dvNV
+	{ 95545, 435, 0, 0 }, // glVertexAttrib4f
+	{ 95562, 435, 0, 0 }, // glVertexAttrib4fARB
+	{ 95582, 435, 0, 0 }, // glVertexAttrib4fNV
+	{ 95601, 109, 0, 0 }, // glVertexAttrib4fv
+	{ 95619, 109, 0, 0 }, // glVertexAttrib4fvARB
+	{ 95640, 109, 0, 0 }, // glVertexAttrib4fvNV
+	{ 95660, 472, 0, 0 }, // glVertexAttrib4hNV
+	{ 95679, 461, 0, 0 }, // glVertexAttrib4hvNV
+	{ 95699, 110, 0, 0 }, // glVertexAttrib4iv
+	{ 95717, 110, 0, 0 }, // glVertexAttrib4ivARB
+	{ 95738, 473, 0, 0 }, // glVertexAttrib4s
+	{ 95755, 473, 0, 0 }, // glVertexAttrib4sARB
+	{ 95775, 473, 0, 0 }, // glVertexAttrib4sNV
+	{ 95794, 463, 0, 0 }, // glVertexAttrib4sv
+	{ 95812, 463, 0, 0 }, // glVertexAttrib4svARB
+	{ 95833, 463, 0, 0 }, // glVertexAttrib4svNV
+	{ 95853, 135, 0, 0 }, // glVertexAttrib4ubNV
+	{ 95873, 676, 0, 0 }, // glVertexAttrib4ubv
+	{ 95892, 676, 0, 0 }, // glVertexAttrib4ubvARB
+	{ 95914, 676, 0, 0 }, // glVertexAttrib4ubvNV
+	{ 95935, 136, 0, 0 }, // glVertexAttrib4uiv
+	{ 95954, 136, 0, 0 }, // glVertexAttrib4uivARB
+	{ 95976, 461, 0, 0 }, // glVertexAttrib4usv
+	{ 95995, 461, 0, 0 }, // glVertexAttrib4usvARB
+	{ 96017, 685, 0, 0 }, // glVertexAttribArrayObjectATI
+	{ 96046, 10, 0, 0 }, // glVertexAttribBinding
+	{ 96068, 10, 0, 0 }, // glVertexAttribDivisor
+	{ 96090, 10, 0, 0 }, // glVertexAttribDivisorARB
+	{ 96115, 686, 0, 0 }, // glVertexAttribFormat
+	{ 96136, 687, 0, 0 }, // glVertexAttribFormatNV
+	{ 96159, 4, 0, 0 }, // glVertexAttribI1i
+	{ 96177, 4, 0, 0 }, // glVertexAttribI1iEXT
+	{ 96198, 110, 0, 0 }, // glVertexAttribI1iv
+	{ 96217, 110, 0, 0 }, // glVertexAttribI1ivEXT
+	{ 96239, 10, 0, 0 }, // glVertexAttribI1ui
+	{ 96258, 10, 0, 0 }, // glVertexAttribI1uiEXT
+	{ 96280, 136, 0, 0 }, // glVertexAttribI1uiv
+	{ 96300, 136, 0, 0 }, // glVertexAttribI1uivEXT
+	{ 96323, 222, 0, 0 }, // glVertexAttribI2i
+	{ 96341, 222, 0, 0 }, // glVertexAttribI2iEXT
+	{ 96362, 110, 0, 0 }, // glVertexAttribI2iv
+	{ 96381, 110, 0, 0 }, // glVertexAttribI2ivEXT
+	{ 96403, 29, 0, 0 }, // glVertexAttribI2ui
+	{ 96422, 29, 0, 0 }, // glVertexAttribI2uiEXT
+	{ 96444, 136, 0, 0 }, // glVertexAttribI2uiv
+	{ 96464, 136, 0, 0 }, // glVertexAttribI2uivEXT
+	{ 96487, 224, 0, 0 }, // glVertexAttribI3i
+	{ 96505, 224, 0, 0 }, // glVertexAttribI3iEXT
+	{ 96526, 110, 0, 0 }, // glVertexAttribI3iv
+	{ 96545, 110, 0, 0 }, // glVertexAttribI3ivEXT
+	{ 96567, 79, 0, 0 }, // glVertexAttribI3ui
+	{ 96586, 79, 0, 0 }, // glVertexAttribI3uiEXT
+	{ 96608, 136, 0, 0 }, // glVertexAttribI3uiv
+	{ 96628, 136, 0, 0 }, // glVertexAttribI3uivEXT
+	{ 96651, 458, 0, 0 }, // glVertexAttribI4bv
+	{ 96670, 458, 0, 0 }, // glVertexAttribI4bvEXT
+	{ 96692, 165, 0, 0 }, // glVertexAttribI4i
+	{ 96710, 165, 0, 0 }, // glVertexAttribI4iEXT
+	{ 96731, 110, 0, 0 }, // glVertexAttribI4iv
+	{ 96750, 110, 0, 0 }, // glVertexAttribI4ivEXT
+	{ 96772, 463, 0, 0 }, // glVertexAttribI4sv
+	{ 96791, 463, 0, 0 }, // glVertexAttribI4svEXT
+	{ 96813, 676, 0, 0 }, // glVertexAttribI4ubv
+	{ 96833, 676, 0, 0 }, // glVertexAttribI4ubvEXT
+	{ 96856, 48, 0, 0 }, // glVertexAttribI4ui
+	{ 96875, 48, 0, 0 }, // glVertexAttribI4uiEXT
+	{ 96897, 136, 0, 0 }, // glVertexAttribI4uiv
+	{ 96917, 136, 0, 0 }, // glVertexAttribI4uivEXT
+	{ 96940, 461, 0, 0 }, // glVertexAttribI4usv
+	{ 96960, 461, 0, 0 }, // glVertexAttribI4usvEXT
+	{ 96983, 544, 0, 0 }, // glVertexAttribIFormat
+	{ 97005, 616, 0, 0 }, // glVertexAttribIFormatNV
+	{ 97029, 474, 0, 0 }, // glVertexAttribIPointer
+	{ 97052, 474, 0, 0 }, // glVertexAttribIPointerEXT
+	{ 97078, 459, 0, 0 }, // glVertexAttribL1d
+	{ 97096, 459, 0, 0 }, // glVertexAttribL1dEXT
+	{ 97117, 108, 0, 0 }, // glVertexAttribL1dv
+	{ 97136, 108, 0, 0 }, // glVertexAttribL1dvEXT
+	{ 97158, 688, 0, 0 }, // glVertexAttribL1i64NV
+	{ 97180, 689, 0, 0 }, // glVertexAttribL1i64vNV
+	{ 97203, 690, 0, 0 }, // glVertexAttribL1ui64ARB
+	{ 97227, 690, 0, 0 }, // glVertexAttribL1ui64NV
+	{ 97250, 691, 0, 0 }, // glVertexAttribL1ui64vARB
+	{ 97275, 691, 0, 0 }, // glVertexAttribL1ui64vNV
+	{ 97299, 218, 0, 0 }, // glVertexAttribL2d
+	{ 97317, 218, 0, 0 }, // glVertexAttribL2dEXT
+	{ 97338, 108, 0, 0 }, // glVertexAttribL2dv
+	{ 97357, 108, 0, 0 }, // glVertexAttribL2dvEXT
+	{ 97379, 692, 0, 0 }, // glVertexAttribL2i64NV
+	{ 97401, 689, 0, 0 }, // glVertexAttribL2i64vNV
+	{ 97424, 693, 0, 0 }, // glVertexAttribL2ui64NV
+	{ 97447, 691, 0, 0 }, // glVertexAttribL2ui64vNV
+	{ 97471, 436, 0, 0 }, // glVertexAttribL3d
+	{ 97489, 436, 0, 0 }, // glVertexAttribL3dEXT
+	{ 97510, 108, 0, 0 }, // glVertexAttribL3dv
+	{ 97529, 108, 0, 0 }, // glVertexAttribL3dvEXT
+	{ 97551, 694, 0, 0 }, // glVertexAttribL3i64NV
+	{ 97573, 689, 0, 0 }, // glVertexAttribL3i64vNV
+	{ 97596, 695, 0, 0 }, // glVertexAttribL3ui64NV
+	{ 97619, 691, 0, 0 }, // glVertexAttribL3ui64vNV
+	{ 97643, 434, 0, 0 }, // glVertexAttribL4d
+	{ 97661, 434, 0, 0 }, // glVertexAttribL4dEXT
+	{ 97682, 108, 0, 0 }, // glVertexAttribL4dv
+	{ 97701, 108, 0, 0 }, // glVertexAttribL4dvEXT
+	{ 97723, 696, 0, 0 }, // glVertexAttribL4i64NV
+	{ 97745, 689, 0, 0 }, // glVertexAttribL4i64vNV
+	{ 97768, 697, 0, 0 }, // glVertexAttribL4ui64NV
+	{ 97791, 691, 0, 0 }, // glVertexAttribL4ui64vNV
+	{ 97815, 544, 0, 0 }, // glVertexAttribLFormat
+	{ 97837, 616, 0, 0 }, // glVertexAttribLFormatNV
+	{ 97861, 474, 0, 0 }, // glVertexAttribLPointer
+	{ 97884, 474, 0, 0 }, // glVertexAttribLPointerEXT
+	{ 97910, 698, 0, 0 }, // glVertexAttribP1ui
+	{ 97929, 699, 0, 0 }, // glVertexAttribP1uiv
+	{ 97949, 698, 0, 0 }, // glVertexAttribP2ui
+	{ 97968, 699, 0, 0 }, // glVertexAttribP2uiv
+	{ 97988, 698, 0, 0 }, // glVertexAttribP3ui
+	{ 98007, 699, 0, 0 }, // glVertexAttribP3uiv
+	{ 98027, 698, 0, 0 }, // glVertexAttribP4ui
+	{ 98046, 699, 0, 0 }, // glVertexAttribP4uiv
+	{ 98066, 86, 0, 0 }, // glVertexAttribParameteriAMD
+	{ 98094, 700, 0, 0 }, // glVertexAttribPointer
+	{ 98116, 700, 0, 0 }, // glVertexAttribPointerARB
+	{ 98141, 474, 0, 0 }, // glVertexAttribPointerNV
+	{ 98165, 217, 0, 0 }, // glVertexAttribs1dvNV
+	{ 98186, 95, 0, 0 }, // glVertexAttribs1fvNV
+	{ 98207, 511, 0, 0 }, // glVertexAttribs1hvNV
+	{ 98228, 701, 0, 0 }, // glVertexAttribs1svNV
+	{ 98249, 217, 0, 0 }, // glVertexAttribs2dvNV
+	{ 98270, 95, 0, 0 }, // glVertexAttribs2fvNV
+	{ 98291, 511, 0, 0 }, // glVertexAttribs2hvNV
+	{ 98312, 701, 0, 0 }, // glVertexAttribs2svNV
+	{ 98333, 217, 0, 0 }, // glVertexAttribs3dvNV
+	{ 98354, 95, 0, 0 }, // glVertexAttribs3fvNV
+	{ 98375, 511, 0, 0 }, // glVertexAttribs3hvNV
+	{ 98396, 701, 0, 0 }, // glVertexAttribs3svNV
+	{ 98417, 217, 0, 0 }, // glVertexAttribs4dvNV
+	{ 98438, 95, 0, 0 }, // glVertexAttribs4fvNV
+	{ 98459, 511, 0, 0 }, // glVertexAttribs4hvNV
+	{ 98480, 701, 0, 0 }, // glVertexAttribs4svNV
+	{ 98501, 702, 0, 0 }, // glVertexAttribs4ubvNV
+	{ 98523, 10, 0, 0 }, // glVertexBindingDivisor
+	{ 98546, 22, 0, 0 }, // glVertexBlendARB
+	{ 98563, 0, 0, 0 }, // glVertexBlendEnvfATI
+	{ 98584, 4, 0, 0 }, // glVertexBlendEnviATI
+	{ 98605, 131, 0, 0 }, // glVertexFormatNV
+	{ 98622, 10, 0, 0 }, // glVertexP2ui
+	{ 98635, 136, 0, 0 }, // glVertexP2uiv
+	{ 98649, 10, 0, 0 }, // glVertexP3ui
+	{ 98662, 136, 0, 0 }, // glVertexP3uiv
+	{ 98676, 10, 0, 0 }, // glVertexP4ui
+	{ 98689, 136, 0, 0 }, // glVertexP4uiv
+	{ 98703, 137, 0, 0 }, // glVertexPointer
+	{ 98719, 138, 0, 0 }, // glVertexPointerEXT
+	{ 98738, 139, 0, 0 }, // glVertexPointerListIBM
+	{ 98761, 141, 0, 0 }, // glVertexPointervINTEL
+	{ 98783, 459, 0, 0 }, // glVertexStream1dATI
+	{ 98803, 108, 0, 0 }, // glVertexStream1dvATI
+	{ 98824, 0, 0, 0 }, // glVertexStream1fATI
+	{ 98844, 109, 0, 0 }, // glVertexStream1fvATI
+	{ 98865, 4, 0, 0 }, // glVertexStream1iATI
+	{ 98885, 110, 0, 0 }, // glVertexStream1ivATI
+	{ 98906, 462, 0, 0 }, // glVertexStream1sATI
+	{ 98926, 463, 0, 0 }, // glVertexStream1svATI
+	{ 98947, 218, 0, 0 }, // glVertexStream2dATI
+	{ 98967, 108, 0, 0 }, // glVertexStream2dvATI
+	{ 98988, 465, 0, 0 }, // glVertexStream2fATI
+	{ 99008, 109, 0, 0 }, // glVertexStream2fvATI
+	{ 99029, 222, 0, 0 }, // glVertexStream2iATI
+	{ 99049, 110, 0, 0 }, // glVertexStream2ivATI
+	{ 99070, 467, 0, 0 }, // glVertexStream2sATI
+	{ 99090, 463, 0, 0 }, // glVertexStream2svATI
+	{ 99111, 436, 0, 0 }, // glVertexStream3dATI
+	{ 99131, 108, 0, 0 }, // glVertexStream3dvATI
+	{ 99152, 437, 0, 0 }, // glVertexStream3fATI
+	{ 99172, 109, 0, 0 }, // glVertexStream3fvATI
+	{ 99193, 224, 0, 0 }, // glVertexStream3iATI
+	{ 99213, 110, 0, 0 }, // glVertexStream3ivATI
+	{ 99234, 470, 0, 0 }, // glVertexStream3sATI
+	{ 99254, 463, 0, 0 }, // glVertexStream3svATI
+	{ 99275, 434, 0, 0 }, // glVertexStream4dATI
+	{ 99295, 108, 0, 0 }, // glVertexStream4dvATI
+	{ 99316, 435, 0, 0 }, // glVertexStream4fATI
+	{ 99336, 109, 0, 0 }, // glVertexStream4fvATI
+	{ 99357, 165, 0, 0 }, // glVertexStream4iATI
+	{ 99377, 110, 0, 0 }, // glVertexStream4ivATI
+	{ 99398, 473, 0, 0 }, // glVertexStream4sATI
+	{ 99418, 463, 0, 0 }, // glVertexStream4svATI
+	{ 99439, 137, 0, 0 }, // glVertexWeightPointerEXT
+	{ 99464, 98, 0, 0 }, // glVertexWeightfEXT
+	{ 99483, 60, 0, 0 }, // glVertexWeightfvEXT
+	{ 99503, 256, 0, 0 }, // glVertexWeighthNV
+	{ 99521, 115, 0, 0 }, // glVertexWeighthvNV
+	{ 99540, 703, 0, 0 }, // glVideoCaptureNV
+	{ 99557, 477, 0, 0 }, // glVideoCaptureStreamParameterdvNV
+	{ 99591, 257, 0, 0 }, // glVideoCaptureStreamParameterfvNV
+	{ 99625, 475, 0, 0 }, // glVideoCaptureStreamParameterivNV
+	{ 99659, 78, 0, 0 }, // glViewport
+	{ 99670, 95, 0, 0 }, // glViewportArrayv
+	{ 99687, 435, 0, 0 }, // glViewportIndexedf
+	{ 99706, 109, 0, 0 }, // glViewportIndexedfv
+	{ 99726, 465, 0, 0 }, // glViewportPositionWScaleNV
+	{ 99753, 48, 0, 0 }, // glViewportSwizzleNV
+	{ 99773, 588, 0, 0 }, // glWaitSemaphoreEXT
+	{ 99792, 589, 0, 0 }, // glWaitSemaphoreui64NVX
+	{ 99815, 704, 0, 0 }, // glWaitSync
+	{ 99826, 410, 0, 0 }, // glWaitVkSemaphoreNV
+	{ 99846, 705, 0, 0 }, // glWeightPathsNV
+	{ 99862, 137, 0, 0 }, // glWeightPointerARB
+	{ 99881, 706, 0, 0 }, // glWeightbvARB
+	{ 99895, 707, 0, 0 }, // glWeightdvARB
+	{ 99909, 181, 0, 0 }, // glWeightfvARB
+	{ 99923, 213, 0, 0 }, // glWeightivARB
+	{ 99937, 708, 0, 0 }, // glWeightsvARB
+	{ 99951, 432, 0, 0 }, // glWeightubvARB
+	{ 99966, 210, 0, 0 }, // glWeightuivARB
+	{ 99981, 433, 0, 0 }, // glWeightusvARB
+	{ 99996, 215, 0, 0 }, // glWindowPos2d
+	{ 100010, 215, 0, 0 }, // glWindowPos2dARB
+	{ 100027, 215, 0, 0 }, // glWindowPos2dMESA
+	{ 100045, 56, 0, 0 }, // glWindowPos2dv
+	{ 100060, 56, 0, 0 }, // glWindowPos2dvARB
+	{ 100078, 56, 0, 0 }, // glWindowPos2dvMESA
+	{ 100097, 219, 0, 0 }, // glWindowPos2f
+	{ 100111, 219, 0, 0 }, // glWindowPos2fARB
+	{ 100128, 219, 0, 0 }, // glWindowPos2fMESA
+	{ 100146, 60, 0, 0 }, // glWindowPos2fv
+	{ 100161, 60, 0, 0 }, // glWindowPos2fvARB
+	{ 100179, 60, 0, 0 }, // glWindowPos2fvMESA
+	{ 100198, 220, 0, 0 }, // glWindowPos2i
+	{ 100212, 220, 0, 0 }, // glWindowPos2iARB
+	{ 100229, 220, 0, 0 }, // glWindowPos2iMESA
+	{ 100247, 64, 0, 0 }, // glWindowPos2iv
+	{ 100262, 64, 0, 0 }, // glWindowPos2ivARB
+	{ 100280, 64, 0, 0 }, // glWindowPos2ivMESA
+	{ 100299, 560, 0, 0 }, // glWindowPos2s
+	{ 100313, 560, 0, 0 }, // glWindowPos2sARB
+	{ 100330, 560, 0, 0 }, // glWindowPos2sMESA
+	{ 100348, 67, 0, 0 }, // glWindowPos2sv
+	{ 100363, 67, 0, 0 }, // glWindowPos2svARB
+	{ 100381, 67, 0, 0 }, // glWindowPos2svMESA
+	{ 100400, 54, 0, 0 }, // glWindowPos3d
+	{ 100414, 54, 0, 0 }, // glWindowPos3dARB
+	{ 100431, 54, 0, 0 }, // glWindowPos3dMESA
+	{ 100449, 56, 0, 0 }, // glWindowPos3dv
+	{ 100464, 56, 0, 0 }, // glWindowPos3dvARB
+	{ 100482, 56, 0, 0 }, // glWindowPos3dvMESA
+	{ 100501, 59, 0, 0 }, // glWindowPos3f
+	{ 100515, 59, 0, 0 }, // glWindowPos3fARB
+	{ 100532, 59, 0, 0 }, // glWindowPos3fMESA
+	{ 100550, 60, 0, 0 }, // glWindowPos3fv
+	{ 100565, 60, 0, 0 }, // glWindowPos3fvARB
+	{ 100583, 60, 0, 0 }, // glWindowPos3fvMESA
+	{ 100602, 63, 0, 0 }, // glWindowPos3i
+	{ 100616, 63, 0, 0 }, // glWindowPos3iARB
+	{ 100633, 63, 0, 0 }, // glWindowPos3iMESA
+	{ 100651, 64, 0, 0 }, // glWindowPos3iv
+	{ 100666, 64, 0, 0 }, // glWindowPos3ivARB
+	{ 100684, 64, 0, 0 }, // glWindowPos3ivMESA
+	{ 100703, 65, 0, 0 }, // glWindowPos3s
+	{ 100717, 65, 0, 0 }, // glWindowPos3sARB
+	{ 100734, 65, 0, 0 }, // glWindowPos3sMESA
+	{ 100752, 67, 0, 0 }, // glWindowPos3sv
+	{ 100767, 67, 0, 0 }, // glWindowPos3svARB
+	{ 100785, 67, 0, 0 }, // glWindowPos3svMESA
+	{ 100804, 122, 0, 0 }, // glWindowPos4dMESA
+	{ 100822, 56, 0, 0 }, // glWindowPos4dvMESA
+	{ 100841, 77, 0, 0 }, // glWindowPos4fMESA
+	{ 100859, 60, 0, 0 }, // glWindowPos4fvMESA
+	{ 100878, 78, 0, 0 }, // glWindowPos4iMESA
+	{ 100896, 64, 0, 0 }, // glWindowPos4ivMESA
+	{ 100915, 126, 0, 0 }, // glWindowPos4sMESA
+	{ 100933, 67, 0, 0 }, // glWindowPos4svMESA
+	{ 100952, 96, 0, 0 }, // glWindowRectanglesEXT
+	{ 100974, 14, 0, 0 }, // glWriteMaskEXT
 };
+
+static const char strings[] =
+	"\0"
+	"void (unsigned int, float)\0"
+	"void\0"
+	"unsigned int\0"
+	"float\0"
+	"void (unsigned int, int)\0"
+	"int\0"
+	"unsigned char (unsigned int, unsigned long, unsigned int)\0"
+	"unsigned char\0"
+	"unsigned long\0"
+	"void (unsigned int)\0"
+	"void (unsigned int, unsigned int)\0"
+	"void (unsigned int, const char *)\0"
+	"const char *\0"
+	"const char\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (void)\0"
+	"unsigned char (int, const unsigned int *, unsigned char *)\0"
+	"const unsigned int *\0"
+	"const unsigned int\0"
+	"unsigned char *\0"
+	"void (int)\0"
+	"void (unsigned int, int, unsigned int, int, unsigned int, unsigned int)\0"
+	"unsigned int (int, const unsigned int *, const unsigned long *, unsigned int, unsigned int, unsigned int, unsigned int, long, long, long, int, const unsigned int *, const unsigned long *)\0"
+	"const unsigned long *\0"
+	"const unsigned long\0"
+	"long\0"
+	"unsigned int (int, const unsigned int *, const unsigned long *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int, int, const unsigned int *, const unsigned long *)\0"
+	"void (unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, const char *)\0"
+	"void (unsigned int, unsigned int, unsigned int, long)\0"
+	"void (unsigned int, unsigned int, unsigned int, long, long)\0"
+	"void (unsigned int, unsigned int, int, const unsigned int *)\0"
+	"void (unsigned int, unsigned int, int, const unsigned int *, const long *, const long *)\0"
+	"const long *\0"
+	"const long\0"
+	"void (unsigned int, unsigned int, unsigned int, const char *)\0"
+	"void (unsigned int, unsigned int, int, unsigned char, int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, int, unsigned char, int, unsigned int, int)\0"
+	"void (unsigned int, int, const unsigned int *)\0"
+	"unsigned int (unsigned int, unsigned int)\0"
+	"unsigned int (unsigned int)\0"
+	"unsigned int (unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, long, int)\0"
+	"void (unsigned int, int, const unsigned int *, const long *, const int *)\0"
+	"const int *\0"
+	"const int\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (signed char, signed char, signed char)\0"
+	"signed char\0"
+	"void (const signed char *)\0"
+	"const signed char *\0"
+	"const signed char\0"
+	"void (double, double, double)\0"
+	"double\0"
+	"void (const double *)\0"
+	"const double *\0"
+	"const double\0"
+	"void (float, float, float)\0"
+	"void (const float *)\0"
+	"const float *\0"
+	"const float\0"
+	"void (int, int, int)\0"
+	"void (const int *)\0"
+	"void (short, short, short)\0"
+	"short\0"
+	"void (const short *)\0"
+	"const short *\0"
+	"const short\0"
+	"void (unsigned int, int, const void *)\0"
+	"const void *\0"
+	"const void\0"
+	"void (int, int, float, float, float, float, const unsigned char *)\0"
+	"const unsigned char *\0"
+	"const unsigned char\0"
+	"void (int, int, int, int, int, int, const unsigned char *)\0"
+	"void (float, float, float, float)\0"
+	"void (int, int, int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (int, int, int, int, int, int, int, int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, int, int, int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned long, long)\0"
+	"void (unsigned int, unsigned int, unsigned long)\0"
+	"void (unsigned int, long, const void *, unsigned int)\0"
+	"void (unsigned int, long, long, unsigned char)\0"
+	"void (unsigned int, unsigned int, int)\0"
+	"void (unsigned int, long, long, void *, unsigned int)\0"
+	"void *\0"
+	"void (unsigned int, long, unsigned int, unsigned long)\0"
+	"void (unsigned int, long, long, const void *)\0"
+	"void (int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, long, long, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, float, int)\0"
+	"void (unsigned int, int, const float *)\0"
+	"void (unsigned int, int, const int *)\0"
+	"void (double)\0"
+	"void (float)\0"
+	"void (unsigned int, unsigned int, int, float, int)\0"
+	"void (unsigned int, unsigned int, int, const float *)\0"
+	"void (unsigned int, unsigned int, int, const int *)\0"
+	"void (unsigned int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (int, const unsigned int *, const unsigned long *)\0"
+	"unsigned int (struct __GLsync *, unsigned int, unsigned long)\0"
+	"struct __GLsync *\0"
+	"struct __GLsync\0"
+	"void (unsigned int, const double *)\0"
+	"void (unsigned int, const float *)\0"
+	"void (unsigned int, const int *)\0"
+	"void (float, float, float, float, float, float)\0"
+	"void (const float *, const float *)\0"
+	"void (unsigned short, unsigned short, unsigned short)\0"
+	"unsigned short\0"
+	"void (const unsigned short *)\0"
+	"const unsigned short *\0"
+	"const unsigned short\0"
+	"void (unsigned char, unsigned char, unsigned char)\0"
+	"void (const unsigned char *)\0"
+	"void (const unsigned int *)\0"
+	"void (signed char, signed char, signed char, signed char)\0"
+	"void (double, double, double, double)\0"
+	"void (float, float, float, float, float, float, float, float, float, float)\0"
+	"void (const float *, const float *, const float *)\0"
+	"void (unsigned short, unsigned short, unsigned short, unsigned short)\0"
+	"void (short, short, short, short)\0"
+	"void (unsigned char, unsigned char, unsigned char, unsigned char)\0"
+	"void (unsigned char, unsigned char, unsigned char, unsigned char, float, float)\0"
+	"void (const unsigned char *, const float *)\0"
+	"void (unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)\0"
+	"void (int, unsigned int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned char, unsigned char, unsigned char, unsigned char)\0"
+	"void (unsigned int, const unsigned int *)\0"
+	"void (int, unsigned int, int, const void *)\0"
+	"void (int, unsigned int, int, int, const void *)\0"
+	"void (int, unsigned int, int, const void **, int)\0"
+	"const void **\0"
+	"void (int, unsigned int, const void **)\0"
+	"void (unsigned int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, const float *)\0"
+	"void (unsigned int, unsigned int, const int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char)\0"
+	"void (unsigned int, int, const char *const *, const int *)\0"
+	"const char *const *\0"
+	"const char *const\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, int, const void *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, const void *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int, int, unsigned int, int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, unsigned int, int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, int, int, unsigned int, int, const void *)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, const void *)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, int, const void *)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, int, int, const void *)\0"
+	"void (unsigned int, int, int, int, unsigned int, int, const void *)\0"
+	"void (unsigned int, int, int, int, int, int, unsigned int, int, const void *)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, unsigned int, int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, float)\0"
+	"void (unsigned int, unsigned int, long, long, long)\0"
+	"void (unsigned int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, int, int, int)\0"
+	"void (int, int, int, int, unsigned int)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, int)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, int, int)\0"
+	"void (unsigned int, int, int, int, int, int)\0"
+	"void (unsigned int, int, int, int, int, int, int, int)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, int)\0"
+	"void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, const float *)\0"
+	"void (int, const float *)\0"
+	"void (int, unsigned int *)\0"
+	"unsigned int *\0"
+	"void (unsigned int, unsigned int *)\0"
+	"unsigned int (void)\0"
+	"void (unsigned int, int, unsigned int *)\0"
+	"unsigned int (unsigned int, const char *)\0"
+	"unsigned int (unsigned int, int, const char *const *)\0"
+	"struct __GLsync *(struct _cl_context *, struct _cl_event *, unsigned int)\0"
+	"struct _cl_context *\0"
+	"struct _cl_context\0"
+	"struct _cl_event *\0"
+	"struct _cl_event\0"
+	"void (unsigned int, double *)\0"
+	"double *\0"
+	"void (unsigned int, float *)\0"
+	"float *\0"
+	"void (void (*)(unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *), const void *)\0"
+	"void (*)(unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, int, const char *, const void *)\0"
+	"void (void (*)(unsigned int, unsigned int, unsigned int, int, const char *, void *), void *)\0"
+	"void (*)(unsigned int, unsigned int, unsigned int, int, const char *, void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const char *, void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, unsigned char)\0"
+	"void (unsigned int, unsigned int, int, const unsigned int *, unsigned char)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, int, const char *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const char *)\0"
+	"void (unsigned int, double, double, int, int, double, double, int, int, double, double, int, int, const double *)\0"
+	"void (unsigned int, float, float, int, int, float, float, int, int, float, float, int, int, const float *)\0"
+	"void (int, const unsigned int *)\0"
+	"void (int, const char *)\0"
+	"void (unsigned int, unsigned int, const unsigned int *)\0"
+	"void (int, const int *)\0"
+	"void (struct __GLsync *)\0"
+	"void (double, double)\0"
+	"void (unsigned char)\0"
+	"void (unsigned int, int, const double *)\0"
+	"void (unsigned int, double, double)\0"
+	"void (float, float)\0"
+	"void (int, int)\0"
+	"void (long)\0"
+	"void (unsigned int, int, int)\0"
+	"void (unsigned int, const void *)\0"
+	"void (unsigned int, int, int, int)\0"
+	"void (unsigned int, int, int, int, unsigned int)\0"
+	"void (unsigned int, const unsigned long *, const int *, unsigned int)\0"
+	"void (unsigned int, unsigned int, const long *, const int *, unsigned int)\0"
+	"void (const unsigned long *, const int *, const unsigned int *, const unsigned int *, unsigned int)\0"
+	"void (unsigned int, const long *, const int *, const unsigned int *, const unsigned int *, unsigned int)\0"
+	"void (unsigned int, int, unsigned int, const void *)\0"
+	"void (unsigned int, int, unsigned int, const void *, int)\0"
+	"void (unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, unsigned int, const void *, int, unsigned int)\0"
+	"void (unsigned int, int, unsigned int, const void *, int, int)\0"
+	"void (unsigned int, int, unsigned int, const void *, int, int, unsigned int)\0"
+	"void (int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, unsigned int, const void *, int)\0"
+	"void (unsigned int, unsigned int, float, float, float, float, float, float, float, float, float)\0"
+	"void (unsigned long, unsigned int, float, float, float, float, float, float, float, float, float)\0"
+	"void (unsigned int, void *)\0"
+	"void (unsigned int, void *, const int *)\0"
+	"void (int, const void *)\0"
+	"void (int, int, const unsigned char *)\0"
+	"void (int, const unsigned char **, int)\0"
+	"const unsigned char **\0"
+	"void (int, unsigned int, float *)\0"
+	"void (int, unsigned int, const int *)\0"
+	"struct __GLsync *(unsigned int, unsigned int)\0"
+	"int (unsigned int *)\0"
+	"void (unsigned int, long, long)\0"
+	"void (int, void *)\0"
+	"void (unsigned int, int, const void **, int)\0"
+	"void (unsigned short)\0"
+	"void (unsigned int, unsigned int, unsigned int, const float *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int, int)\0"
+	"void (double, double, double, double, double, double)\0"
+	"void (int, int, int, int, int, int)\0"
+	"unsigned int (int)\0"
+	"void (unsigned int, unsigned int, unsigned int *)\0"
+	"void (int, int *)\0"
+	"int *\0"
+	"unsigned int (unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, int *)\0"
+	"void (unsigned int, unsigned int, int, int *, int *, unsigned int *, char *)\0"
+	"char *\0"
+	"char\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int *, char *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, int *)\0"
+	"void (unsigned int, unsigned int, int, int *, char *)\0"
+	"void (unsigned int, int, const unsigned int *, unsigned int, int *)\0"
+	"void (unsigned int, unsigned int, float *)\0"
+	"void (unsigned int, unsigned int, int *)\0"
+	"void (unsigned int, int, int *, unsigned int *)\0"
+	"int (unsigned int, const char *)\0"
+	"void (unsigned int, unsigned int, unsigned char *)\0"
+	"void (unsigned int, unsigned char *)\0"
+	"void (unsigned int, unsigned int, long *)\0"
+	"long *\0"
+	"void (unsigned int, unsigned int, unsigned long *)\0"
+	"unsigned long *\0"
+	"void (unsigned int, unsigned int, void **)\0"
+	"void **\0"
+	"void (unsigned int, long, long, void *)\0"
+	"void (unsigned int, int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, float *)\0"
+	"void (unsigned int, unsigned int, unsigned int, float *)\0"
+	"void (unsigned int, unsigned int, int, void *)\0"
+	"void (unsigned int, int, void *)\0"
+	"void (unsigned int, int, int, void *)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, int, void *)\0"
+	"void (int, float *)\0"
+	"unsigned int (unsigned int, int, unsigned int *, unsigned int *, unsigned int *, unsigned int *, int *, char *)\0"
+	"unsigned int (unsigned int, int, unsigned int *, unsigned int *, unsigned int *, int *, char *)\0"
+	"void (unsigned int, unsigned int, double *)\0"
+	"void (unsigned int *)\0"
+	"void (float *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, int, float *)\0"
+	"void (unsigned int, unsigned char, unsigned int, unsigned int, void *)\0"
+	"unsigned long (unsigned int, int, unsigned char, int, unsigned int)\0"
+	"void (unsigned int, int, int *, char *)\0"
+	"int (void)\0"
+	"void (unsigned int, long *)\0"
+	"void (unsigned int, unsigned long *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, long *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int, unsigned char, void *)\0"
+	"void (unsigned int, unsigned int, int, int, unsigned int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, double *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, unsigned int, void *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, float *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int *)\0"
+	"void (int, const char *, int, int *, char *)\0"
+	"void (int, const char *, unsigned int, int *)\0"
+	"void (const void *, int, int *, char *)\0"
+	"float (unsigned int, int, int)\0"
+	"void (unsigned int, unsigned int, int, int, float *)\0"
+	"void (unsigned int, int, unsigned int, const void *, unsigned int, int, float *)\0"
+	"void (unsigned int, int, unsigned int, const void *, unsigned int, float, float, unsigned int, float *)\0"
+	"void (unsigned int, unsigned int, unsigned int, char *, unsigned int, char *, unsigned int *, unsigned int *, unsigned int *, unsigned int *, unsigned long *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int *, int *)\0"
+	"void (unsigned int, int *, int *, int, unsigned int *)\0"
+	"void (int *, int, unsigned int *)\0"
+	"void (unsigned int, unsigned int, int, void *, unsigned int *)\0"
+	"void (char *, unsigned int *)\0"
+	"void (unsigned int, unsigned int, char *, unsigned int *, unsigned int *, unsigned int *, unsigned int *)\0"
+	"void (unsigned int, unsigned short *)\0"
+	"unsigned short *\0"
+	"void (unsigned int, int, int *)\0"
+	"void (unsigned int, void **)\0"
+	"void (unsigned char *)\0"
+	"void (unsigned int, int, int *, unsigned int *, void *)\0"
+	"void (unsigned int, int, const unsigned char *, double *)\0"
+	"void (unsigned int, int, const unsigned char *, float *)\0"
+	"unsigned int (unsigned int, unsigned int, const char *)\0"
+	"int (unsigned int, unsigned int, const char *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, int, int *, float *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const unsigned int *, int, int *, int *)\0"
+	"void (unsigned int, unsigned int, void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, void *, void *, void *)\0"
+	"void (unsigned int, unsigned int, int *, int *)\0"
+	"unsigned short (unsigned int)\0"
+	"const unsigned char *(unsigned int)\0"
+	"const unsigned char *(unsigned int, unsigned int)\0"
+	"void (struct __GLsync *, unsigned int, int, int *, int *)\0"
+	"void (unsigned int, int, unsigned int, unsigned int, void *)\0"
+	"void (unsigned int, int, unsigned int, float *)\0"
+	"void (unsigned int, int, unsigned int, int *)\0"
+	"unsigned long (unsigned int)\0"
+	"void (unsigned int, int, unsigned int, unsigned int, int, void *)\0"
+	"unsigned long (unsigned int, unsigned int)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, int, void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, long *)\0"
+	"int (unsigned int, int)\0"
+	"void (unsigned int, int, const char *const *, unsigned int *)\0"
+	"long (unsigned int, int)\0"
+	"void (unsigned int, int, double *)\0"
+	"void (unsigned int, int, float *)\0"
+	"void (unsigned int, int, long *)\0"
+	"void (unsigned int, int, unsigned long *)\0"
+	"void (unsigned int, unsigned int, unsigned int, void **)\0"
+	"void (*(const char *))(void)\0"
+	"void (*)(void)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, void *)\0"
+	"void (unsigned int, unsigned char, unsigned int, unsigned int, int, void *)\0"
+	"void (unsigned int, unsigned int, int, double *)\0"
+	"void (unsigned int, unsigned int, int, float *)\0"
+	"void (unsigned int, unsigned int, int, int *)\0"
+	"void (unsigned int, int, unsigned short *)\0"
+	"void (int, unsigned char *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, void *, int, void *, void *)\0"
+	"void (unsigned int, int, int, double *)\0"
+	"void (unsigned int, int, int, float *)\0"
+	"void (unsigned int, int, int, long *)\0"
+	"void (unsigned int, int, int, int *)\0"
+	"void (unsigned int, int, int, unsigned long *)\0"
+	"void (unsigned int, int, int, unsigned int *)\0"
+	"void (signed char)\0"
+	"void (short)\0"
+	"void (unsigned int, int, unsigned int, unsigned char)\0"
+	"void (unsigned int, unsigned long, unsigned int, int)\0"
+	"void (unsigned int, unsigned long, unsigned int, void *)\0"
+	"void (unsigned int, unsigned long, unsigned int, const void *)\0"
+	"struct __GLsync *(unsigned int, long, unsigned int)\0"
+	"void (unsigned int, int, int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, float)\0"
+	"void (unsigned int, int, const unsigned int *, int, int, int, int)\0"
+	"unsigned char (unsigned int)\0"
+	"unsigned char (unsigned int, unsigned int)\0"
+	"unsigned char (unsigned long)\0"
+	"unsigned char (int, const char *)\0"
+	"unsigned char (unsigned int, unsigned int, float, float)\0"
+	"unsigned char (unsigned int, float, float)\0"
+	"unsigned char (struct __GLsync *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, int, int, int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, long, long, const void *)\0"
+	"void (unsigned int, unsigned int, int, const char *)\0"
+	"void (int, unsigned short)\0"
+	"void (unsigned int, unsigned int, const void **, const int *, const unsigned int *, const unsigned int *, unsigned int)\0"
+	"void (unsigned int, unsigned int, int, const unsigned char *)\0"
+	"void (unsigned long)\0"
+	"void (unsigned long, unsigned int)\0"
+	"void (unsigned int, double, double, int, int, const double *)\0"
+	"void (unsigned int, float, float, int, int, const float *)\0"
+	"void (unsigned int, double, double, int, int, double, double, int, int, const double *)\0"
+	"void (unsigned int, float, float, int, int, float, float, int, int, const float *)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, int, int)\0"
+	"void *(unsigned int, unsigned int)\0"
+	"void *(unsigned int, long, long, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned char, const void *)\0"
+	"void (int, double, double)\0"
+	"void (int, float, float)\0"
+	"void (int, double, double, int, double, double)\0"
+	"void (int, float, float, int, float, float)\0"
+	"void (int, int, int, int, int)\0"
+	"void *(unsigned int)\0"
+	"void *(unsigned int, int, unsigned int, int *, unsigned int *)\0"
+	"void (unsigned int, unsigned int, double, double, int, int, const double *)\0"
+	"void (unsigned int, unsigned int, float, float, int, int, const float *)\0"
+	"void (unsigned int, unsigned int, double, double, int, int, double, double, int, int, const double *)\0"
+	"void (unsigned int, unsigned int, float, float, int, int, float, float, int, int, const float *)\0"
+	"void (unsigned int, double, double, double, double, double, double)\0"
+	"void (int, const unsigned char *)\0"
+	"void (int, const unsigned short *)\0"
+	"void (unsigned int, double, double, double, double)\0"
+	"void (unsigned int, float, float, float, float)\0"
+	"void (unsigned int, double, double, double)\0"
+	"void (unsigned int, float, float, float)\0"
+	"void (unsigned int, unsigned int, unsigned char)\0"
+	"void (unsigned int, const int *, const int *, int)\0"
+	"void (unsigned int, const void *, int, int)\0"
+	"void (unsigned int, const void *, int, int, int, int)\0"
+	"void (unsigned int, const void *, int, int, int)\0"
+	"void (unsigned int, const void *, long, int, int)\0"
+	"void (unsigned int, const int *, unsigned int, const void *const *, int)\0"
+	"const void *const *\0"
+	"const void *const\0"
+	"void (unsigned int, const int *, unsigned int, const void *const *, int, const int *)\0"
+	"void (unsigned int, unsigned int, const void *, int, int)\0"
+	"void (unsigned int, unsigned int, const void *, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, const void *, int, int, int)\0"
+	"void (unsigned int, unsigned int, const void *, long, int, int)\0"
+	"void (long, long, int, int)\0"
+	"void (long, int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, const int *, const int *, int)\0"
+	"void (const unsigned int *, const int *, const int *, int, int)\0"
+	"void (const unsigned int *, const int *, unsigned int, const void *const *, int, int)\0"
+	"void (unsigned int, signed char)\0"
+	"void (unsigned int, const signed char *)\0"
+	"void (unsigned int, double)\0"
+	"void (unsigned int, unsigned short)\0"
+	"void (unsigned int, const unsigned short *)\0"
+	"void (unsigned int, short)\0"
+	"void (unsigned int, const short *)\0"
+	"void (unsigned int, signed char, signed char)\0"
+	"void (unsigned int, float, float)\0"
+	"void (unsigned int, unsigned short, unsigned short)\0"
+	"void (unsigned int, short, short)\0"
+	"void (unsigned int, signed char, signed char, signed char)\0"
+	"void (unsigned int, unsigned short, unsigned short, unsigned short)\0"
+	"void (unsigned int, short, short, short)\0"
+	"void (unsigned int, signed char, signed char, signed char, signed char)\0"
+	"void (unsigned int, unsigned short, unsigned short, unsigned short, unsigned short)\0"
+	"void (unsigned int, short, short, short, short)\0"
+	"void (unsigned int, int, unsigned int, int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, const int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, double)\0"
+	"void (unsigned int, unsigned int, unsigned int, const double *)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, const unsigned int *)\0"
+	"void (unsigned int, unsigned int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, long, long, long)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const float *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned long *)\0"
+	"void (unsigned int, unsigned int, float, float)\0"
+	"void (unsigned int, unsigned int, unsigned int, double, double, double, double)\0"
+	"void (unsigned int, unsigned int, unsigned int, float, float, float, float)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int, int, int)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const unsigned int *)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, const void *)\0"
+	"void (unsigned int, unsigned int, int, int)\0"
+	"void (unsigned int, int, unsigned int, int, int)\0"
+	"void (unsigned int, int, int, unsigned int, int, int)\0"
+	"void (unsigned int, int, const char *, int, const char *)\0"
+	"unsigned int (int, const void *, unsigned int)\0"
+	"void (unsigned int, const void **)\0"
+	"void (const void *, int, const char *)\0"
+	"void (unsigned int, int, const unsigned char *, int, unsigned int, const void *)\0"
+	"unsigned int (unsigned int, unsigned int, const void *, unsigned int, unsigned int, int, unsigned int, float)\0"
+	"unsigned int (unsigned int, const void *, unsigned int, unsigned int, float, unsigned int *)\0"
+	"void (unsigned int, unsigned int, const void *, unsigned int, unsigned int, int, unsigned int, unsigned int, float)\0"
+	"void (unsigned int, unsigned int, const void *, unsigned int, int, unsigned int, const void *, unsigned int, unsigned int, float)\0"
+	"unsigned int (unsigned int, unsigned int, long, const void *, int, unsigned int, int, unsigned int, float)\0"
+	"void (unsigned int, int, unsigned int)\0"
+	"void (unsigned int, unsigned int, int, const void *)\0"
+	"void (unsigned int, int, int, int, const unsigned char *, int, unsigned int, const void *)\0"
+	"void (unsigned int, int, int, unsigned int, const void *)\0"
+	"void (unsigned int, int, const unsigned short *)\0"
+	"unsigned char (unsigned int, int, int, float, float *, float *, float *, float *)\0"
+	"int (int *)\0"
+	"void (unsigned int, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (float, float, float, float, float, float, float, float)\0"
+	"void (int, const unsigned int *, const float *)\0"
+	"void (int, const unsigned int *, const int *)\0"
+	"void (unsigned int, unsigned int, const void *, int)\0"
+	"void (unsigned int, unsigned int, double, double, double, double)\0"
+	"void (unsigned int, unsigned int, const double *)\0"
+	"void (unsigned int, unsigned int, float, float, float, float)\0"
+	"void (unsigned int, int, const unsigned char *, double, double, double, double)\0"
+	"void (unsigned int, int, const unsigned char *, const double *)\0"
+	"void (unsigned int, int, const unsigned char *, float, float, float, float)\0"
+	"void (unsigned int, int, const unsigned char *, const float *)\0"
+	"void (unsigned int, unsigned int, int, const double *)\0"
+	"void (unsigned int, int, unsigned int, int, const float *)\0"
+	"void (unsigned int, int, double)\0"
+	"void (unsigned int, int, int, const double *)\0"
+	"void (unsigned int, int, float)\0"
+	"void (unsigned int, int, int, const float *)\0"
+	"void (unsigned int, int, long)\0"
+	"void (unsigned int, int, int, const long *)\0"
+	"void (unsigned int, int, int, const int *)\0"
+	"void (unsigned int, int, unsigned long)\0"
+	"void (unsigned int, int, int, const unsigned long *)\0"
+	"void (unsigned int, int, int, const unsigned int *)\0"
+	"void (unsigned int, int, double, double)\0"
+	"void (unsigned int, int, float, float)\0"
+	"void (unsigned int, int, long, long)\0"
+	"void (unsigned int, int, unsigned int, unsigned int)\0"
+	"void (unsigned int, int, unsigned long, unsigned long)\0"
+	"void (unsigned int, int, double, double, double)\0"
+	"void (unsigned int, int, float, float, float)\0"
+	"void (unsigned int, int, long, long, long)\0"
+	"void (unsigned int, int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, int, unsigned long, unsigned long, unsigned long)\0"
+	"void (unsigned int, int, double, double, double, double)\0"
+	"void (unsigned int, int, float, float, float, float)\0"
+	"void (unsigned int, int, long, long, long, long)\0"
+	"void (unsigned int, int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (unsigned int, int, unsigned long, unsigned long, unsigned long, unsigned long)\0"
+	"void (unsigned int, int, int, unsigned char, const double *)\0"
+	"void (unsigned int, int, int, unsigned char, const float *)\0"
+	"unsigned int (int *, int *)\0"
+	"int (unsigned int, int, unsigned int, int *)\0"
+	"void (short, short)\0"
+	"void (unsigned int, unsigned char)\0"
+	"void (int, int, int, int, unsigned int, unsigned int, void *)\0"
+	"void (int, int, int, int, unsigned int, unsigned int, int, void *)\0"
+	"void (const double *, const double *)\0"
+	"void (const int *, const int *)\0"
+	"void (const short *, const short *)\0"
+	"unsigned char (unsigned int, unsigned long)\0"
+	"int (unsigned int)\0"
+	"void (unsigned int, int, const void **)\0"
+	"void (unsigned int, float, float, float, float, float, float)\0"
+	"void (const unsigned int *, const float *, const float *)\0"
+	"void (unsigned int, float, float, float, float, float, float, float, float, float, float)\0"
+	"void (const unsigned int *, const float *, const float *, const float *)\0"
+	"void (unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)\0"
+	"void (const unsigned int *, const unsigned char *, const float *)\0"
+	"void (unsigned int, float, float, float, float, float, float, float, float, float, float, float, float)\0"
+	"void (const unsigned int *, const float *, const float *, const float *, const float *)\0"
+	"void (unsigned int, float, float, float, float, float, float, float, float)\0"
+	"void (unsigned int, float, float, float, float, float)\0"
+	"void (const unsigned int *, const float *)\0"
+	"void (float, unsigned char)\0"
+	"void (unsigned int, unsigned char, unsigned int, int, unsigned int *)\0"
+	"void (unsigned int, unsigned int, const unsigned long *)\0"
+	"void (unsigned int, unsigned int, int, int, unsigned int, unsigned int, const void *, const void *)\0"
+	"void (int, const unsigned int *, unsigned int, const void *, int)\0"
+	"void (unsigned int, int, const char **, const int *)\0"
+	"const char **\0"
+	"void (unsigned int, unsigned int, const unsigned int *, unsigned int, const unsigned int *, const unsigned int *)\0"
+	"void (unsigned int, int, const unsigned int *, const unsigned long *)\0"
+	"void (unsigned int, const char *, unsigned int, const unsigned int *, const unsigned int *)\0"
+	"void (int, unsigned int)\0"
+	"void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, unsigned int, const float *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int)\0"
+	"void (int, unsigned int, const void *, unsigned int, int, unsigned int, unsigned int, const float *)\0"
+	"void (int, unsigned int, const void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const float *)\0"
+	"void (int, unsigned int, const void *, unsigned int, int, unsigned int, unsigned int, unsigned int, const float *)\0"
+	"void (signed char, signed char)\0"
+	"void (float, float, float, float, float, float, float, float, float, float, float, float)\0"
+	"void (const float *, const float *, const float *, const float *)\0"
+	"void (float, float, unsigned char, unsigned char, unsigned char, unsigned char, float, float, float)\0"
+	"void (const float *, const unsigned char *, const float *)\0"
+	"void (float, float, float, float, float)\0"
+	"void (unsigned short, unsigned short)\0"
+	"void (float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)\0"
+	"void (unsigned int, unsigned int, double)\0"
+	"void (unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, unsigned int, int, int, unsigned char)\0"
+	"void (unsigned int, int, int, int, int, int, unsigned char)\0"
+	"void (unsigned int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, unsigned char)\0"
+	"void (unsigned int, int, int, int, int, int, int, unsigned char)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, unsigned char)\0"
+	"void (unsigned int, int, unsigned int, int)\0"
+	"void (unsigned int, int, unsigned int, int, int, int)\0"
+	"void (unsigned int, int, unsigned int, int, unsigned int, unsigned long)\0"
+	"void (unsigned int, int, unsigned int, int, int, unsigned int, unsigned long)\0"
+	"void (unsigned int, int, unsigned int, int, int, unsigned char, unsigned int, unsigned long)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, unsigned int, unsigned long)\0"
+	"void (unsigned int, int, unsigned int, int, int, int, unsigned char, unsigned int, unsigned long)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, unsigned int)\0"
+	"void (unsigned int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, int, int, int, int, int, int, int, int, int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, long, long)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, unsigned char)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, unsigned char)\0"
+	"void (unsigned int, unsigned int, int, int, int, int, int, int, unsigned char)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, unsigned char)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, int)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, int, int, unsigned char)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, int, int, int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (int, const int *, unsigned int)\0"
+	"void (int, const int *, int, const int *, unsigned int)\0"
+	"void (unsigned int, int, const char *const *, unsigned int)\0"
+	"void (unsigned int, int, const int *, unsigned int)\0"
+	"void (int, double)\0"
+	"void (int, int, const double *)\0"
+	"void (int, float)\0"
+	"void (int, int, const float *)\0"
+	"void (int, long)\0"
+	"void (int, int, const long *)\0"
+	"void (int, int, const int *)\0"
+	"void (int, unsigned long)\0"
+	"void (int, int, const unsigned long *)\0"
+	"void (int, int, const unsigned int *)\0"
+	"void (int, long, long)\0"
+	"void (int, unsigned int, unsigned int)\0"
+	"void (int, unsigned long, unsigned long)\0"
+	"void (int, double, double, double)\0"
+	"void (int, float, float, float)\0"
+	"void (int, long, long, long)\0"
+	"void (int, unsigned int, unsigned int, unsigned int)\0"
+	"void (int, unsigned long, unsigned long, unsigned long)\0"
+	"void (int, double, double, double, double)\0"
+	"void (int, float, float, float, float)\0"
+	"void (int, long, long, long, long)\0"
+	"void (int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"void (int, unsigned long, unsigned long, unsigned long, unsigned long)\0"
+	"void (int, int, unsigned char, const double *)\0"
+	"void (int, int, unsigned char, const float *)\0"
+	"void (unsigned int, unsigned int, int, const void *, unsigned int)\0"
+	"void (long, unsigned int, int, int *, int *)\0"
+	"void (const void *, const void *)\0"
+	"unsigned char (long)\0"
+	"void (int, const long *)\0"
+	"long (const void *, unsigned int, int, const unsigned int *)\0"
+	"long (const void *, unsigned int, int, const unsigned int *, unsigned char)\0"
+	"void (long, unsigned int)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, const void *)\0"
+	"void (unsigned int, const unsigned char *)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, unsigned char, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned int, long, int)\0"
+	"void (unsigned int, unsigned int, int, unsigned int, int, long)\0"
+	"void (unsigned int, unsigned int, int, long)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, long)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, unsigned int, int, long)\0"
+	"void (unsigned int, unsigned int, unsigned int, int, unsigned int, unsigned char, int, long)\0"
+	"void (unsigned int, unsigned int, int, const unsigned int *, const long *, const int *)\0"
+	"void (unsigned int, int, unsigned int, unsigned char, int, unsigned int, unsigned int)\0"
+	"void (unsigned int, int, unsigned int, unsigned char, unsigned int)\0"
+	"void (unsigned int, int, unsigned int, unsigned char, int)\0"
+	"void (unsigned int, long)\0"
+	"void (unsigned int, const long *)\0"
+	"void (unsigned int, unsigned long)\0"
+	"void (unsigned int, const unsigned long *)\0"
+	"void (unsigned int, unsigned long, unsigned long)\0"
+	"void (unsigned int, long, long, long)\0"
+	"void (unsigned int, unsigned long, unsigned long, unsigned long)\0"
+	"void (unsigned int, long, long, long, long)\0"
+	"void (unsigned int, unsigned long, unsigned long, unsigned long, unsigned long)\0"
+	"void (unsigned int, unsigned int, unsigned char, unsigned int)\0"
+	"void (unsigned int, unsigned int, unsigned char, const unsigned int *)\0"
+	"void (unsigned int, int, unsigned int, unsigned char, int, const void *)\0"
+	"void (unsigned int, int, const short *)\0"
+	"void (unsigned int, int, const unsigned char *)\0"
+	"unsigned int (unsigned int, unsigned int *, unsigned long *)\0"
+	"void (struct __GLsync *, unsigned int, unsigned long)\0"
+	"void (unsigned int, int, const unsigned int *, const float *)\0"
+	"void (int, const signed char *)\0"
+	"void (int, const double *)\0"
+	"void (int, const short *)\0"
+	"glAccum\0"
+	"glAccumxOES\0"
+	"glAcquireKeyedMutexWin32EXT\0"
+	"glActiveProgramEXT\0"
+	"glActiveShaderProgram\0"
+	"glActiveStencilFaceEXT\0"
+	"glActiveTexture\0"
+	"glActiveTextureARB\0"
+	"glActiveVaryingNV\0"
+	"glAlphaFragmentOp1ATI\0"
+	"glAlphaFragmentOp2ATI\0"
+	"glAlphaFragmentOp3ATI\0"
+	"glAlphaFunc\0"
+	"glAlphaFuncxOES\0"
+	"glAlphaToCoverageDitherControlNV\0"
+	"glApplyFramebufferAttachmentCMAAINTEL\0"
+	"glApplyTextureEXT\0"
+	"glAreProgramsResidentNV\0"
+	"glAreTexturesResident\0"
+	"glAreTexturesResidentEXT\0"
+	"glArrayElement\0"
+	"glArrayElementEXT\0"
+	"glArrayObjectATI\0"
+	"glAsyncCopyBufferSubDataNVX\0"
+	"glAsyncCopyImageSubDataNVX\0"
+	"glAsyncMarkerSGIX\0"
+	"glAttachObjectARB\0"
+	"glAttachShader\0"
+	"glBegin\0"
+	"glBeginConditionalRender\0"
+	"glBeginConditionalRenderNV\0"
+	"glBeginConditionalRenderNVX\0"
+	"glBeginFragmentShaderATI\0"
+	"glBeginOcclusionQueryNV\0"
+	"glBeginPerfMonitorAMD\0"
+	"glBeginPerfQueryINTEL\0"
+	"glBeginQuery\0"
+	"glBeginQueryARB\0"
+	"glBeginQueryIndexed\0"
+	"glBeginTransformFeedback\0"
+	"glBeginTransformFeedbackEXT\0"
+	"glBeginTransformFeedbackNV\0"
+	"glBeginVertexShaderEXT\0"
+	"glBeginVideoCaptureNV\0"
+	"glBindAttribLocation\0"
+	"glBindAttribLocationARB\0"
+	"glBindBuffer\0"
+	"glBindBufferARB\0"
+	"glBindBufferBase\0"
+	"glBindBufferBaseEXT\0"
+	"glBindBufferBaseNV\0"
+	"glBindBufferOffsetEXT\0"
+	"glBindBufferOffsetNV\0"
+	"glBindBufferRange\0"
+	"glBindBufferRangeEXT\0"
+	"glBindBufferRangeNV\0"
+	"glBindBuffersBase\0"
+	"glBindBuffersRange\0"
+	"glBindFragDataLocation\0"
+	"glBindFragDataLocationEXT\0"
+	"glBindFragDataLocationIndexed\0"
+	"glBindFragmentShaderATI\0"
+	"glBindFramebuffer\0"
+	"glBindFramebufferEXT\0"
+	"glBindImageTexture\0"
+	"glBindImageTextureEXT\0"
+	"glBindImageTextures\0"
+	"glBindLightParameterEXT\0"
+	"glBindMaterialParameterEXT\0"
+	"glBindMultiTextureEXT\0"
+	"glBindParameterEXT\0"
+	"glBindProgramARB\0"
+	"glBindProgramNV\0"
+	"glBindProgramPipeline\0"
+	"glBindRenderbuffer\0"
+	"glBindRenderbufferEXT\0"
+	"glBindSampler\0"
+	"glBindSamplers\0"
+	"glBindShadingRateImageNV\0"
+	"glBindTexGenParameterEXT\0"
+	"glBindTexture\0"
+	"glBindTextureEXT\0"
+	"glBindTextureUnit\0"
+	"glBindTextureUnitParameterEXT\0"
+	"glBindTextures\0"
+	"glBindTransformFeedback\0"
+	"glBindTransformFeedbackNV\0"
+	"glBindVertexArray\0"
+	"glBindVertexArrayAPPLE\0"
+	"glBindVertexBuffer\0"
+	"glBindVertexBuffers\0"
+	"glBindVertexShaderEXT\0"
+	"glBindVideoCaptureStreamBufferNV\0"
+	"glBindVideoCaptureStreamTextureNV\0"
+	"glBinormal3bEXT\0"
+	"glBinormal3bvEXT\0"
+	"glBinormal3dEXT\0"
+	"glBinormal3dvEXT\0"
+	"glBinormal3fEXT\0"
+	"glBinormal3fvEXT\0"
+	"glBinormal3iEXT\0"
+	"glBinormal3ivEXT\0"
+	"glBinormal3sEXT\0"
+	"glBinormal3svEXT\0"
+	"glBinormalPointerEXT\0"
+	"glBitmap\0"
+	"glBitmapxOES\0"
+	"glBlendBarrierKHR\0"
+	"glBlendBarrierNV\0"
+	"glBlendColor\0"
+	"glBlendColorEXT\0"
+	"glBlendColorxOES\0"
+	"glBlendEquation\0"
+	"glBlendEquationEXT\0"
+	"glBlendEquationIndexedAMD\0"
+	"glBlendEquationSeparate\0"
+	"glBlendEquationSeparateEXT\0"
+	"glBlendEquationSeparateIndexedAMD\0"
+	"glBlendEquationSeparatei\0"
+	"glBlendEquationSeparateiARB\0"
+	"glBlendEquationi\0"
+	"glBlendEquationiARB\0"
+	"glBlendFunc\0"
+	"glBlendFuncIndexedAMD\0"
+	"glBlendFuncSeparate\0"
+	"glBlendFuncSeparateEXT\0"
+	"glBlendFuncSeparateINGR\0"
+	"glBlendFuncSeparateIndexedAMD\0"
+	"glBlendFuncSeparatei\0"
+	"glBlendFuncSeparateiARB\0"
+	"glBlendFunci\0"
+	"glBlendFunciARB\0"
+	"glBlendParameteriNV\0"
+	"glBlitFramebuffer\0"
+	"glBlitFramebufferEXT\0"
+	"glBlitNamedFramebuffer\0"
+	"glBufferAddressRangeNV\0"
+	"glBufferAttachMemoryNV\0"
+	"glBufferData\0"
+	"glBufferDataARB\0"
+	"glBufferPageCommitmentARB\0"
+	"glBufferParameteriAPPLE\0"
+	"glBufferStorage\0"
+	"glBufferStorageExternalEXT\0"
+	"glBufferStorageMemEXT\0"
+	"glBufferSubData\0"
+	"glBufferSubDataARB\0"
+	"glCallCommandListNV\0"
+	"glCallList\0"
+	"glCallLists\0"
+	"glCheckFramebufferStatus\0"
+	"glCheckFramebufferStatusEXT\0"
+	"glCheckNamedFramebufferStatus\0"
+	"glCheckNamedFramebufferStatusEXT\0"
+	"glClampColor\0"
+	"glClampColorARB\0"
+	"glClear\0"
+	"glClearAccum\0"
+	"glClearAccumxOES\0"
+	"glClearBufferData\0"
+	"glClearBufferSubData\0"
+	"glClearBufferfi\0"
+	"glClearBufferfv\0"
+	"glClearBufferiv\0"
+	"glClearBufferuiv\0"
+	"glClearColor\0"
+	"glClearColorIiEXT\0"
+	"glClearColorIuiEXT\0"
+	"glClearColorxOES\0"
+	"glClearDepth\0"
+	"glClearDepthdNV\0"
+	"glClearDepthf\0"
+	"glClearDepthfOES\0"
+	"glClearDepthxOES\0"
+	"glClearIndex\0"
+	"glClearNamedBufferData\0"
+	"glClearNamedBufferDataEXT\0"
+	"glClearNamedBufferSubData\0"
+	"glClearNamedBufferSubDataEXT\0"
+	"glClearNamedFramebufferfi\0"
+	"glClearNamedFramebufferfv\0"
+	"glClearNamedFramebufferiv\0"
+	"glClearNamedFramebufferuiv\0"
+	"glClearStencil\0"
+	"glClearTexImage\0"
+	"glClearTexSubImage\0"
+	"glClientActiveTexture\0"
+	"glClientActiveTextureARB\0"
+	"glClientActiveVertexStreamATI\0"
+	"glClientAttribDefaultEXT\0"
+	"glClientWaitSemaphoreui64NVX\0"
+	"glClientWaitSync\0"
+	"glClipControl\0"
+	"glClipPlane\0"
+	"glClipPlanefOES\0"
+	"glClipPlanexOES\0"
+	"glColor3b\0"
+	"glColor3bv\0"
+	"glColor3d\0"
+	"glColor3dv\0"
+	"glColor3f\0"
+	"glColor3fVertex3fSUN\0"
+	"glColor3fVertex3fvSUN\0"
+	"glColor3fv\0"
+	"glColor3hNV\0"
+	"glColor3hvNV\0"
+	"glColor3i\0"
+	"glColor3iv\0"
+	"glColor3s\0"
+	"glColor3sv\0"
+	"glColor3ub\0"
+	"glColor3ubv\0"
+	"glColor3ui\0"
+	"glColor3uiv\0"
+	"glColor3us\0"
+	"glColor3usv\0"
+	"glColor3xOES\0"
+	"glColor3xvOES\0"
+	"glColor4b\0"
+	"glColor4bv\0"
+	"glColor4d\0"
+	"glColor4dv\0"
+	"glColor4f\0"
+	"glColor4fNormal3fVertex3fSUN\0"
+	"glColor4fNormal3fVertex3fvSUN\0"
+	"glColor4fv\0"
+	"glColor4hNV\0"
+	"glColor4hvNV\0"
+	"glColor4i\0"
+	"glColor4iv\0"
+	"glColor4s\0"
+	"glColor4sv\0"
+	"glColor4ub\0"
+	"glColor4ubVertex2fSUN\0"
+	"glColor4ubVertex2fvSUN\0"
+	"glColor4ubVertex3fSUN\0"
+	"glColor4ubVertex3fvSUN\0"
+	"glColor4ubv\0"
+	"glColor4ui\0"
+	"glColor4uiv\0"
+	"glColor4us\0"
+	"glColor4usv\0"
+	"glColor4xOES\0"
+	"glColor4xvOES\0"
+	"glColorFormatNV\0"
+	"glColorFragmentOp1ATI\0"
+	"glColorFragmentOp2ATI\0"
+	"glColorFragmentOp3ATI\0"
+	"glColorMask\0"
+	"glColorMaskIndexedEXT\0"
+	"glColorMaski\0"
+	"glColorMaterial\0"
+	"glColorP3ui\0"
+	"glColorP3uiv\0"
+	"glColorP4ui\0"
+	"glColorP4uiv\0"
+	"glColorPointer\0"
+	"glColorPointerEXT\0"
+	"glColorPointerListIBM\0"
+	"glColorPointervINTEL\0"
+	"glColorSubTable\0"
+	"glColorSubTableEXT\0"
+	"glColorTable\0"
+	"glColorTableEXT\0"
+	"glColorTableParameterfv\0"
+	"glColorTableParameterfvSGI\0"
+	"glColorTableParameteriv\0"
+	"glColorTableParameterivSGI\0"
+	"glColorTableSGI\0"
+	"glCombinerInputNV\0"
+	"glCombinerOutputNV\0"
+	"glCombinerParameterfNV\0"
+	"glCombinerParameterfvNV\0"
+	"glCombinerParameteriNV\0"
+	"glCombinerParameterivNV\0"
+	"glCombinerStageParameterfvNV\0"
+	"glCommandListSegmentsNV\0"
+	"glCompileCommandListNV\0"
+	"glCompileShader\0"
+	"glCompileShaderARB\0"
+	"glCompileShaderIncludeARB\0"
+	"glCompressedMultiTexImage1DEXT\0"
+	"glCompressedMultiTexImage2DEXT\0"
+	"glCompressedMultiTexImage3DEXT\0"
+	"glCompressedMultiTexSubImage1DEXT\0"
+	"glCompressedMultiTexSubImage2DEXT\0"
+	"glCompressedMultiTexSubImage3DEXT\0"
+	"glCompressedTexImage1D\0"
+	"glCompressedTexImage1DARB\0"
+	"glCompressedTexImage2D\0"
+	"glCompressedTexImage2DARB\0"
+	"glCompressedTexImage3D\0"
+	"glCompressedTexImage3DARB\0"
+	"glCompressedTexSubImage1D\0"
+	"glCompressedTexSubImage1DARB\0"
+	"glCompressedTexSubImage2D\0"
+	"glCompressedTexSubImage2DARB\0"
+	"glCompressedTexSubImage3D\0"
+	"glCompressedTexSubImage3DARB\0"
+	"glCompressedTextureImage1DEXT\0"
+	"glCompressedTextureImage2DEXT\0"
+	"glCompressedTextureImage3DEXT\0"
+	"glCompressedTextureSubImage1D\0"
+	"glCompressedTextureSubImage1DEXT\0"
+	"glCompressedTextureSubImage2D\0"
+	"glCompressedTextureSubImage2DEXT\0"
+	"glCompressedTextureSubImage3D\0"
+	"glCompressedTextureSubImage3DEXT\0"
+	"glConservativeRasterParameterfNV\0"
+	"glConservativeRasterParameteriNV\0"
+	"glConvolutionFilter1D\0"
+	"glConvolutionFilter1DEXT\0"
+	"glConvolutionFilter2D\0"
+	"glConvolutionFilter2DEXT\0"
+	"glConvolutionParameterf\0"
+	"glConvolutionParameterfEXT\0"
+	"glConvolutionParameterfv\0"
+	"glConvolutionParameterfvEXT\0"
+	"glConvolutionParameteri\0"
+	"glConvolutionParameteriEXT\0"
+	"glConvolutionParameteriv\0"
+	"glConvolutionParameterivEXT\0"
+	"glConvolutionParameterxOES\0"
+	"glConvolutionParameterxvOES\0"
+	"glCopyBufferSubData\0"
+	"glCopyColorSubTable\0"
+	"glCopyColorSubTableEXT\0"
+	"glCopyColorTable\0"
+	"glCopyColorTableSGI\0"
+	"glCopyConvolutionFilter1D\0"
+	"glCopyConvolutionFilter1DEXT\0"
+	"glCopyConvolutionFilter2D\0"
+	"glCopyConvolutionFilter2DEXT\0"
+	"glCopyImageSubData\0"
+	"glCopyImageSubDataNV\0"
+	"glCopyMultiTexImage1DEXT\0"
+	"glCopyMultiTexImage2DEXT\0"
+	"glCopyMultiTexSubImage1DEXT\0"
+	"glCopyMultiTexSubImage2DEXT\0"
+	"glCopyMultiTexSubImage3DEXT\0"
+	"glCopyNamedBufferSubData\0"
+	"glCopyPathNV\0"
+	"glCopyPixels\0"
+	"glCopyTexImage1D\0"
+	"glCopyTexImage1DEXT\0"
+	"glCopyTexImage2D\0"
+	"glCopyTexImage2DEXT\0"
+	"glCopyTexSubImage1D\0"
+	"glCopyTexSubImage1DEXT\0"
+	"glCopyTexSubImage2D\0"
+	"glCopyTexSubImage2DEXT\0"
+	"glCopyTexSubImage3D\0"
+	"glCopyTexSubImage3DEXT\0"
+	"glCopyTextureImage1DEXT\0"
+	"glCopyTextureImage2DEXT\0"
+	"glCopyTextureSubImage1D\0"
+	"glCopyTextureSubImage1DEXT\0"
+	"glCopyTextureSubImage2D\0"
+	"glCopyTextureSubImage2DEXT\0"
+	"glCopyTextureSubImage3D\0"
+	"glCopyTextureSubImage3DEXT\0"
+	"glCoverFillPathInstancedNV\0"
+	"glCoverFillPathNV\0"
+	"glCoverStrokePathInstancedNV\0"
+	"glCoverStrokePathNV\0"
+	"glCoverageModulationNV\0"
+	"glCoverageModulationTableNV\0"
+	"glCreateBuffers\0"
+	"glCreateCommandListsNV\0"
+	"glCreateFramebuffers\0"
+	"glCreateMemoryObjectsEXT\0"
+	"glCreatePerfQueryINTEL\0"
+	"glCreateProgram\0"
+	"glCreateProgramObjectARB\0"
+	"glCreateProgramPipelines\0"
+	"glCreateProgressFenceNVX\0"
+	"glCreateQueries\0"
+	"glCreateRenderbuffers\0"
+	"glCreateSamplers\0"
+	"glCreateShader\0"
+	"glCreateShaderObjectARB\0"
+	"glCreateShaderProgramEXT\0"
+	"glCreateShaderProgramv\0"
+	"glCreateStatesNV\0"
+	"glCreateSyncFromCLeventARB\0"
+	"glCreateTextures\0"
+	"glCreateTransformFeedbacks\0"
+	"glCreateVertexArrays\0"
+	"glCullFace\0"
+	"glCullParameterdvEXT\0"
+	"glCullParameterfvEXT\0"
+	"glCurrentPaletteMatrixARB\0"
+	"glDebugMessageCallback\0"
+	"glDebugMessageCallbackAMD\0"
+	"glDebugMessageCallbackARB\0"
+	"glDebugMessageControl\0"
+	"glDebugMessageControlARB\0"
+	"glDebugMessageEnableAMD\0"
+	"glDebugMessageInsert\0"
+	"glDebugMessageInsertAMD\0"
+	"glDebugMessageInsertARB\0"
+	"glDeformSGIX\0"
+	"glDeformationMap3dSGIX\0"
+	"glDeformationMap3fSGIX\0"
+	"glDeleteAsyncMarkersSGIX\0"
+	"glDeleteBuffers\0"
+	"glDeleteBuffersARB\0"
+	"glDeleteCommandListsNV\0"
+	"glDeleteFencesAPPLE\0"
+	"glDeleteFencesNV\0"
+	"glDeleteFragmentShaderATI\0"
+	"glDeleteFramebuffers\0"
+	"glDeleteFramebuffersEXT\0"
+	"glDeleteLists\0"
+	"glDeleteMemoryObjectsEXT\0"
+	"glDeleteNamedStringARB\0"
+	"glDeleteNamesAMD\0"
+	"glDeleteObjectARB\0"
+	"glDeleteOcclusionQueriesNV\0"
+	"glDeletePathsNV\0"
+	"glDeletePerfMonitorsAMD\0"
+	"glDeletePerfQueryINTEL\0"
+	"glDeleteProgram\0"
+	"glDeleteProgramPipelines\0"
+	"glDeleteProgramsARB\0"
+	"glDeleteProgramsNV\0"
+	"glDeleteQueries\0"
+	"glDeleteQueriesARB\0"
+	"glDeleteQueryResourceTagNV\0"
+	"glDeleteRenderbuffers\0"
+	"glDeleteRenderbuffersEXT\0"
+	"glDeleteSamplers\0"
+	"glDeleteSemaphoresEXT\0"
+	"glDeleteShader\0"
+	"glDeleteStatesNV\0"
+	"glDeleteSync\0"
+	"glDeleteTextures\0"
+	"glDeleteTexturesEXT\0"
+	"glDeleteTransformFeedbacks\0"
+	"glDeleteTransformFeedbacksNV\0"
+	"glDeleteVertexArrays\0"
+	"glDeleteVertexArraysAPPLE\0"
+	"glDeleteVertexShaderEXT\0"
+	"glDepthBoundsEXT\0"
+	"glDepthBoundsdNV\0"
+	"glDepthFunc\0"
+	"glDepthMask\0"
+	"glDepthRange\0"
+	"glDepthRangeArraydvNV\0"
+	"glDepthRangeArrayv\0"
+	"glDepthRangeIndexed\0"
+	"glDepthRangeIndexeddNV\0"
+	"glDepthRangedNV\0"
+	"glDepthRangef\0"
+	"glDepthRangefOES\0"
+	"glDepthRangexOES\0"
+	"glDetachObjectARB\0"
+	"glDetachShader\0"
+	"glDetailTexFuncSGIS\0"
+	"glDisable\0"
+	"glDisableClientState\0"
+	"glDisableClientStateIndexedEXT\0"
+	"glDisableClientStateiEXT\0"
+	"glDisableIndexedEXT\0"
+	"glDisableVariantClientStateEXT\0"
+	"glDisableVertexArrayAttrib\0"
+	"glDisableVertexArrayAttribEXT\0"
+	"glDisableVertexArrayEXT\0"
+	"glDisableVertexAttribAPPLE\0"
+	"glDisableVertexAttribArray\0"
+	"glDisableVertexAttribArrayARB\0"
+	"glDisablei\0"
+	"glDispatchCompute\0"
+	"glDispatchComputeGroupSizeARB\0"
+	"glDispatchComputeIndirect\0"
+	"glDrawArrays\0"
+	"glDrawArraysEXT\0"
+	"glDrawArraysIndirect\0"
+	"glDrawArraysInstanced\0"
+	"glDrawArraysInstancedARB\0"
+	"glDrawArraysInstancedBaseInstance\0"
+	"glDrawArraysInstancedEXT\0"
+	"glDrawBuffer\0"
+	"glDrawBuffers\0"
+	"glDrawBuffersARB\0"
+	"glDrawBuffersATI\0"
+	"glDrawCommandsAddressNV\0"
+	"glDrawCommandsNV\0"
+	"glDrawCommandsStatesAddressNV\0"
+	"glDrawCommandsStatesNV\0"
+	"glDrawElementArrayAPPLE\0"
+	"glDrawElementArrayATI\0"
+	"glDrawElements\0"
+	"glDrawElementsBaseVertex\0"
+	"glDrawElementsIndirect\0"
+	"glDrawElementsInstanced\0"
+	"glDrawElementsInstancedARB\0"
+	"glDrawElementsInstancedBaseInstance\0"
+	"glDrawElementsInstancedBaseVertex\0"
+	"glDrawElementsInstancedBaseVertexBaseInstance\0"
+	"glDrawElementsInstancedEXT\0"
+	"glDrawMeshArraysSUN\0"
+	"glDrawMeshTasksIndirectNV\0"
+	"glDrawMeshTasksNV\0"
+	"glDrawPixels\0"
+	"glDrawRangeElementArrayAPPLE\0"
+	"glDrawRangeElementArrayATI\0"
+	"glDrawRangeElements\0"
+	"glDrawRangeElementsBaseVertex\0"
+	"glDrawRangeElementsEXT\0"
+	"glDrawTextureNV\0"
+	"glDrawTransformFeedback\0"
+	"glDrawTransformFeedbackInstanced\0"
+	"glDrawTransformFeedbackNV\0"
+	"glDrawTransformFeedbackStream\0"
+	"glDrawTransformFeedbackStreamInstanced\0"
+	"glDrawVkImageNV\0"
+	"glEGLImageTargetRenderbufferStorageOES\0"
+	"glEGLImageTargetTexStorageEXT\0"
+	"glEGLImageTargetTexture2DOES\0"
+	"glEGLImageTargetTextureStorageEXT\0"
+	"glEdgeFlag\0"
+	"glEdgeFlagFormatNV\0"
+	"glEdgeFlagPointer\0"
+	"glEdgeFlagPointerEXT\0"
+	"glEdgeFlagPointerListIBM\0"
+	"glEdgeFlagv\0"
+	"glElementPointerAPPLE\0"
+	"glElementPointerATI\0"
+	"glEnable\0"
+	"glEnableClientState\0"
+	"glEnableClientStateIndexedEXT\0"
+	"glEnableClientStateiEXT\0"
+	"glEnableIndexedEXT\0"
+	"glEnableVariantClientStateEXT\0"
+	"glEnableVertexArrayAttrib\0"
+	"glEnableVertexArrayAttribEXT\0"
+	"glEnableVertexArrayEXT\0"
+	"glEnableVertexAttribAPPLE\0"
+	"glEnableVertexAttribArray\0"
+	"glEnableVertexAttribArrayARB\0"
+	"glEnablei\0"
+	"glEnd\0"
+	"glEndConditionalRender\0"
+	"glEndConditionalRenderNV\0"
+	"glEndConditionalRenderNVX\0"
+	"glEndFragmentShaderATI\0"
+	"glEndList\0"
+	"glEndOcclusionQueryNV\0"
+	"glEndPerfMonitorAMD\0"
+	"glEndPerfQueryINTEL\0"
+	"glEndQuery\0"
+	"glEndQueryARB\0"
+	"glEndQueryIndexed\0"
+	"glEndTransformFeedback\0"
+	"glEndTransformFeedbackEXT\0"
+	"glEndTransformFeedbackNV\0"
+	"glEndVertexShaderEXT\0"
+	"glEndVideoCaptureNV\0"
+	"glEvalCoord1d\0"
+	"glEvalCoord1dv\0"
+	"glEvalCoord1f\0"
+	"glEvalCoord1fv\0"
+	"glEvalCoord1xOES\0"
+	"glEvalCoord1xvOES\0"
+	"glEvalCoord2d\0"
+	"glEvalCoord2dv\0"
+	"glEvalCoord2f\0"
+	"glEvalCoord2fv\0"
+	"glEvalCoord2xOES\0"
+	"glEvalCoord2xvOES\0"
+	"glEvalMapsNV\0"
+	"glEvalMesh1\0"
+	"glEvalMesh2\0"
+	"glEvalPoint1\0"
+	"glEvalPoint2\0"
+	"glEvaluateDepthValuesARB\0"
+	"glExecuteProgramNV\0"
+	"glExtractComponentEXT\0"
+	"glFeedbackBuffer\0"
+	"glFeedbackBufferxOES\0"
+	"glFenceSync\0"
+	"glFinalCombinerInputNV\0"
+	"glFinish\0"
+	"glFinishAsyncSGIX\0"
+	"glFinishFenceAPPLE\0"
+	"glFinishFenceNV\0"
+	"glFinishObjectAPPLE\0"
+	"glFinishTextureSUNX\0"
+	"glFlush\0"
+	"glFlushMappedBufferRange\0"
+	"glFlushMappedBufferRangeAPPLE\0"
+	"glFlushMappedNamedBufferRange\0"
+	"glFlushMappedNamedBufferRangeEXT\0"
+	"glFlushPixelDataRangeNV\0"
+	"glFlushRasterSGIX\0"
+	"glFlushStaticDataIBM\0"
+	"glFlushVertexArrayRangeAPPLE\0"
+	"glFlushVertexArrayRangeNV\0"
+	"glFogCoordFormatNV\0"
+	"glFogCoordPointer\0"
+	"glFogCoordPointerEXT\0"
+	"glFogCoordPointerListIBM\0"
+	"glFogCoordd\0"
+	"glFogCoorddEXT\0"
+	"glFogCoorddv\0"
+	"glFogCoorddvEXT\0"
+	"glFogCoordf\0"
+	"glFogCoordfEXT\0"
+	"glFogCoordfv\0"
+	"glFogCoordfvEXT\0"
+	"glFogCoordhNV\0"
+	"glFogCoordhvNV\0"
+	"glFogFuncSGIS\0"
+	"glFogf\0"
+	"glFogfv\0"
+	"glFogi\0"
+	"glFogiv\0"
+	"glFogxOES\0"
+	"glFogxvOES\0"
+	"glFragmentColorMaterialSGIX\0"
+	"glFragmentCoverageColorNV\0"
+	"glFragmentLightModelfSGIX\0"
+	"glFragmentLightModelfvSGIX\0"
+	"glFragmentLightModeliSGIX\0"
+	"glFragmentLightModelivSGIX\0"
+	"glFragmentLightfSGIX\0"
+	"glFragmentLightfvSGIX\0"
+	"glFragmentLightiSGIX\0"
+	"glFragmentLightivSGIX\0"
+	"glFragmentMaterialfSGIX\0"
+	"glFragmentMaterialfvSGIX\0"
+	"glFragmentMaterialiSGIX\0"
+	"glFragmentMaterialivSGIX\0"
+	"glFrameTerminatorGREMEDY\0"
+	"glFrameZoomSGIX\0"
+	"glFramebufferDrawBufferEXT\0"
+	"glFramebufferDrawBuffersEXT\0"
+	"glFramebufferFetchBarrierEXT\0"
+	"glFramebufferParameteri\0"
+	"glFramebufferParameteriMESA\0"
+	"glFramebufferReadBufferEXT\0"
+	"glFramebufferRenderbuffer\0"
+	"glFramebufferRenderbufferEXT\0"
+	"glFramebufferSampleLocationsfvARB\0"
+	"glFramebufferSampleLocationsfvNV\0"
+	"glFramebufferSamplePositionsfvAMD\0"
+	"glFramebufferTexture\0"
+	"glFramebufferTexture1D\0"
+	"glFramebufferTexture1DEXT\0"
+	"glFramebufferTexture2D\0"
+	"glFramebufferTexture2DEXT\0"
+	"glFramebufferTexture3D\0"
+	"glFramebufferTexture3DEXT\0"
+	"glFramebufferTextureARB\0"
+	"glFramebufferTextureEXT\0"
+	"glFramebufferTextureFaceARB\0"
+	"glFramebufferTextureFaceEXT\0"
+	"glFramebufferTextureLayer\0"
+	"glFramebufferTextureLayerARB\0"
+	"glFramebufferTextureLayerEXT\0"
+	"glFramebufferTextureMultiviewOVR\0"
+	"glFreeObjectBufferATI\0"
+	"glFrontFace\0"
+	"glFrustum\0"
+	"glFrustumfOES\0"
+	"glFrustumxOES\0"
+	"glGenAsyncMarkersSGIX\0"
+	"glGenBuffers\0"
+	"glGenBuffersARB\0"
+	"glGenFencesAPPLE\0"
+	"glGenFencesNV\0"
+	"glGenFragmentShadersATI\0"
+	"glGenFramebuffers\0"
+	"glGenFramebuffersEXT\0"
+	"glGenLists\0"
+	"glGenNamesAMD\0"
+	"glGenOcclusionQueriesNV\0"
+	"glGenPathsNV\0"
+	"glGenPerfMonitorsAMD\0"
+	"glGenProgramPipelines\0"
+	"glGenProgramsARB\0"
+	"glGenProgramsNV\0"
+	"glGenQueries\0"
+	"glGenQueriesARB\0"
+	"glGenQueryResourceTagNV\0"
+	"glGenRenderbuffers\0"
+	"glGenRenderbuffersEXT\0"
+	"glGenSamplers\0"
+	"glGenSemaphoresEXT\0"
+	"glGenSymbolsEXT\0"
+	"glGenTextures\0"
+	"glGenTexturesEXT\0"
+	"glGenTransformFeedbacks\0"
+	"glGenTransformFeedbacksNV\0"
+	"glGenVertexArrays\0"
+	"glGenVertexArraysAPPLE\0"
+	"glGenVertexShadersEXT\0"
+	"glGenerateMipmap\0"
+	"glGenerateMipmapEXT\0"
+	"glGenerateMultiTexMipmapEXT\0"
+	"glGenerateTextureMipmap\0"
+	"glGenerateTextureMipmapEXT\0"
+	"glGetActiveAtomicCounterBufferiv\0"
+	"glGetActiveAttrib\0"
+	"glGetActiveAttribARB\0"
+	"glGetActiveSubroutineName\0"
+	"glGetActiveSubroutineUniformName\0"
+	"glGetActiveSubroutineUniformiv\0"
+	"glGetActiveUniform\0"
+	"glGetActiveUniformARB\0"
+	"glGetActiveUniformBlockName\0"
+	"glGetActiveUniformBlockiv\0"
+	"glGetActiveUniformName\0"
+	"glGetActiveUniformsiv\0"
+	"glGetActiveVaryingNV\0"
+	"glGetArrayObjectfvATI\0"
+	"glGetArrayObjectivATI\0"
+	"glGetAttachedObjectsARB\0"
+	"glGetAttachedShaders\0"
+	"glGetAttribLocation\0"
+	"glGetAttribLocationARB\0"
+	"glGetBooleanIndexedvEXT\0"
+	"glGetBooleani_v\0"
+	"glGetBooleanv\0"
+	"glGetBufferParameteri64v\0"
+	"glGetBufferParameteriv\0"
+	"glGetBufferParameterivARB\0"
+	"glGetBufferParameterui64vNV\0"
+	"glGetBufferPointerv\0"
+	"glGetBufferPointervARB\0"
+	"glGetBufferSubData\0"
+	"glGetBufferSubDataARB\0"
+	"glGetClipPlane\0"
+	"glGetClipPlanefOES\0"
+	"glGetClipPlanexOES\0"
+	"glGetColorTable\0"
+	"glGetColorTableEXT\0"
+	"glGetColorTableParameterfv\0"
+	"glGetColorTableParameterfvEXT\0"
+	"glGetColorTableParameterfvSGI\0"
+	"glGetColorTableParameteriv\0"
+	"glGetColorTableParameterivEXT\0"
+	"glGetColorTableParameterivSGI\0"
+	"glGetColorTableSGI\0"
+	"glGetCombinerInputParameterfvNV\0"
+	"glGetCombinerInputParameterivNV\0"
+	"glGetCombinerOutputParameterfvNV\0"
+	"glGetCombinerOutputParameterivNV\0"
+	"glGetCombinerStageParameterfvNV\0"
+	"glGetCommandHeaderNV\0"
+	"glGetCompressedMultiTexImageEXT\0"
+	"glGetCompressedTexImage\0"
+	"glGetCompressedTexImageARB\0"
+	"glGetCompressedTextureImage\0"
+	"glGetCompressedTextureImageEXT\0"
+	"glGetCompressedTextureSubImage\0"
+	"glGetConvolutionFilter\0"
+	"glGetConvolutionFilterEXT\0"
+	"glGetConvolutionParameterfv\0"
+	"glGetConvolutionParameterfvEXT\0"
+	"glGetConvolutionParameteriv\0"
+	"glGetConvolutionParameterivEXT\0"
+	"glGetConvolutionParameterxvOES\0"
+	"glGetCoverageModulationTableNV\0"
+	"glGetDebugMessageLog\0"
+	"glGetDebugMessageLogAMD\0"
+	"glGetDebugMessageLogARB\0"
+	"glGetDetailTexFuncSGIS\0"
+	"glGetDoubleIndexedvEXT\0"
+	"glGetDoublei_v\0"
+	"glGetDoublei_vEXT\0"
+	"glGetDoublev\0"
+	"glGetError\0"
+	"glGetFenceivNV\0"
+	"glGetFinalCombinerInputParameterfvNV\0"
+	"glGetFinalCombinerInputParameterivNV\0"
+	"glGetFirstPerfQueryIdINTEL\0"
+	"glGetFixedvOES\0"
+	"glGetFloatIndexedvEXT\0"
+	"glGetFloati_v\0"
+	"glGetFloati_vEXT\0"
+	"glGetFloatv\0"
+	"glGetFogFuncSGIS\0"
+	"glGetFragDataIndex\0"
+	"glGetFragDataLocation\0"
+	"glGetFragDataLocationEXT\0"
+	"glGetFragmentLightfvSGIX\0"
+	"glGetFragmentLightivSGIX\0"
+	"glGetFragmentMaterialfvSGIX\0"
+	"glGetFragmentMaterialivSGIX\0"
+	"glGetFramebufferAttachmentParameteriv\0"
+	"glGetFramebufferAttachmentParameterivEXT\0"
+	"glGetFramebufferParameterfvAMD\0"
+	"glGetFramebufferParameteriv\0"
+	"glGetFramebufferParameterivEXT\0"
+	"glGetFramebufferParameterivMESA\0"
+	"glGetGraphicsResetStatus\0"
+	"glGetGraphicsResetStatusARB\0"
+	"glGetHandleARB\0"
+	"glGetHistogram\0"
+	"glGetHistogramEXT\0"
+	"glGetHistogramParameterfv\0"
+	"glGetHistogramParameterfvEXT\0"
+	"glGetHistogramParameteriv\0"
+	"glGetHistogramParameterivEXT\0"
+	"glGetHistogramParameterxvOES\0"
+	"glGetImageHandleARB\0"
+	"glGetImageHandleNV\0"
+	"glGetImageTransformParameterfvHP\0"
+	"glGetImageTransformParameterivHP\0"
+	"glGetInfoLogARB\0"
+	"glGetInstrumentsSGIX\0"
+	"glGetInteger64i_v\0"
+	"glGetInteger64v\0"
+	"glGetIntegerIndexedvEXT\0"
+	"glGetIntegeri_v\0"
+	"glGetIntegerui64i_vNV\0"
+	"glGetIntegerui64vNV\0"
+	"glGetIntegerv\0"
+	"glGetInternalformatSampleivNV\0"
+	"glGetInternalformati64v\0"
+	"glGetInternalformativ\0"
+	"glGetInvariantBooleanvEXT\0"
+	"glGetInvariantFloatvEXT\0"
+	"glGetInvariantIntegervEXT\0"
+	"glGetLightfv\0"
+	"glGetLightiv\0"
+	"glGetLightxOES\0"
+	"glGetListParameterfvSGIX\0"
+	"glGetListParameterivSGIX\0"
+	"glGetLocalConstantBooleanvEXT\0"
+	"glGetLocalConstantFloatvEXT\0"
+	"glGetLocalConstantIntegervEXT\0"
+	"glGetMapAttribParameterfvNV\0"
+	"glGetMapAttribParameterivNV\0"
+	"glGetMapControlPointsNV\0"
+	"glGetMapParameterfvNV\0"
+	"glGetMapParameterivNV\0"
+	"glGetMapdv\0"
+	"glGetMapfv\0"
+	"glGetMapiv\0"
+	"glGetMapxvOES\0"
+	"glGetMaterialfv\0"
+	"glGetMaterialiv\0"
+	"glGetMaterialxOES\0"
+	"glGetMemoryObjectDetachedResourcesuivNV\0"
+	"glGetMemoryObjectParameterivEXT\0"
+	"glGetMinmax\0"
+	"glGetMinmaxEXT\0"
+	"glGetMinmaxParameterfv\0"
+	"glGetMinmaxParameterfvEXT\0"
+	"glGetMinmaxParameteriv\0"
+	"glGetMinmaxParameterivEXT\0"
+	"glGetMultiTexEnvfvEXT\0"
+	"glGetMultiTexEnvivEXT\0"
+	"glGetMultiTexGendvEXT\0"
+	"glGetMultiTexGenfvEXT\0"
+	"glGetMultiTexGenivEXT\0"
+	"glGetMultiTexImageEXT\0"
+	"glGetMultiTexLevelParameterfvEXT\0"
+	"glGetMultiTexLevelParameterivEXT\0"
+	"glGetMultiTexParameterIivEXT\0"
+	"glGetMultiTexParameterIuivEXT\0"
+	"glGetMultiTexParameterfvEXT\0"
+	"glGetMultiTexParameterivEXT\0"
+	"glGetMultisamplefv\0"
+	"glGetMultisamplefvNV\0"
+	"glGetNamedBufferParameteri64v\0"
+	"glGetNamedBufferParameteriv\0"
+	"glGetNamedBufferParameterivEXT\0"
+	"glGetNamedBufferParameterui64vNV\0"
+	"glGetNamedBufferPointerv\0"
+	"glGetNamedBufferPointervEXT\0"
+	"glGetNamedBufferSubData\0"
+	"glGetNamedBufferSubDataEXT\0"
+	"glGetNamedFramebufferAttachmentParameteriv\0"
+	"glGetNamedFramebufferAttachmentParameterivEXT\0"
+	"glGetNamedFramebufferParameterfvAMD\0"
+	"glGetNamedFramebufferParameteriv\0"
+	"glGetNamedFramebufferParameterivEXT\0"
+	"glGetNamedProgramLocalParameterIivEXT\0"
+	"glGetNamedProgramLocalParameterIuivEXT\0"
+	"glGetNamedProgramLocalParameterdvEXT\0"
+	"glGetNamedProgramLocalParameterfvEXT\0"
+	"glGetNamedProgramStringEXT\0"
+	"glGetNamedProgramivEXT\0"
+	"glGetNamedRenderbufferParameteriv\0"
+	"glGetNamedRenderbufferParameterivEXT\0"
+	"glGetNamedStringARB\0"
+	"glGetNamedStringivARB\0"
+	"glGetNextPerfQueryIdINTEL\0"
+	"glGetObjectBufferfvATI\0"
+	"glGetObjectBufferivATI\0"
+	"glGetObjectLabel\0"
+	"glGetObjectLabelEXT\0"
+	"glGetObjectParameterfvARB\0"
+	"glGetObjectParameterivAPPLE\0"
+	"glGetObjectParameterivARB\0"
+	"glGetObjectPtrLabel\0"
+	"glGetOcclusionQueryivNV\0"
+	"glGetOcclusionQueryuivNV\0"
+	"glGetPathColorGenfvNV\0"
+	"glGetPathColorGenivNV\0"
+	"glGetPathCommandsNV\0"
+	"glGetPathCoordsNV\0"
+	"glGetPathDashArrayNV\0"
+	"glGetPathLengthNV\0"
+	"glGetPathMetricRangeNV\0"
+	"glGetPathMetricsNV\0"
+	"glGetPathParameterfvNV\0"
+	"glGetPathParameterivNV\0"
+	"glGetPathSpacingNV\0"
+	"glGetPathTexGenfvNV\0"
+	"glGetPathTexGenivNV\0"
+	"glGetPerfCounterInfoINTEL\0"
+	"glGetPerfMonitorCounterDataAMD\0"
+	"glGetPerfMonitorCounterInfoAMD\0"
+	"glGetPerfMonitorCounterStringAMD\0"
+	"glGetPerfMonitorCountersAMD\0"
+	"glGetPerfMonitorGroupStringAMD\0"
+	"glGetPerfMonitorGroupsAMD\0"
+	"glGetPerfQueryDataINTEL\0"
+	"glGetPerfQueryIdByNameINTEL\0"
+	"glGetPerfQueryInfoINTEL\0"
+	"glGetPixelMapfv\0"
+	"glGetPixelMapuiv\0"
+	"glGetPixelMapusv\0"
+	"glGetPixelMapxv\0"
+	"glGetPixelTexGenParameterfvSGIS\0"
+	"glGetPixelTexGenParameterivSGIS\0"
+	"glGetPixelTransformParameterfvEXT\0"
+	"glGetPixelTransformParameterivEXT\0"
+	"glGetPointerIndexedvEXT\0"
+	"glGetPointeri_vEXT\0"
+	"glGetPointerv\0"
+	"glGetPointervEXT\0"
+	"glGetPolygonStipple\0"
+	"glGetProgramBinary\0"
+	"glGetProgramEnvParameterIivNV\0"
+	"glGetProgramEnvParameterIuivNV\0"
+	"glGetProgramEnvParameterdvARB\0"
+	"glGetProgramEnvParameterfvARB\0"
+	"glGetProgramInfoLog\0"
+	"glGetProgramInterfaceiv\0"
+	"glGetProgramLocalParameterIivNV\0"
+	"glGetProgramLocalParameterIuivNV\0"
+	"glGetProgramLocalParameterdvARB\0"
+	"glGetProgramLocalParameterfvARB\0"
+	"glGetProgramNamedParameterdvNV\0"
+	"glGetProgramNamedParameterfvNV\0"
+	"glGetProgramParameterdvNV\0"
+	"glGetProgramParameterfvNV\0"
+	"glGetProgramPipelineInfoLog\0"
+	"glGetProgramPipelineiv\0"
+	"glGetProgramResourceIndex\0"
+	"glGetProgramResourceLocation\0"
+	"glGetProgramResourceLocationIndex\0"
+	"glGetProgramResourceName\0"
+	"glGetProgramResourcefvNV\0"
+	"glGetProgramResourceiv\0"
+	"glGetProgramStageiv\0"
+	"glGetProgramStringARB\0"
+	"glGetProgramStringNV\0"
+	"glGetProgramSubroutineParameteruivNV\0"
+	"glGetProgramiv\0"
+	"glGetProgramivARB\0"
+	"glGetProgramivNV\0"
+	"glGetQueryBufferObjecti64v\0"
+	"glGetQueryBufferObjectiv\0"
+	"glGetQueryBufferObjectui64v\0"
+	"glGetQueryBufferObjectuiv\0"
+	"glGetQueryIndexediv\0"
+	"glGetQueryObjecti64v\0"
+	"glGetQueryObjecti64vEXT\0"
+	"glGetQueryObjectiv\0"
+	"glGetQueryObjectivARB\0"
+	"glGetQueryObjectui64v\0"
+	"glGetQueryObjectui64vEXT\0"
+	"glGetQueryObjectuiv\0"
+	"glGetQueryObjectuivARB\0"
+	"glGetQueryiv\0"
+	"glGetQueryivARB\0"
+	"glGetRenderbufferParameteriv\0"
+	"glGetRenderbufferParameterivEXT\0"
+	"glGetSamplerParameterIiv\0"
+	"glGetSamplerParameterIuiv\0"
+	"glGetSamplerParameterfv\0"
+	"glGetSamplerParameteriv\0"
+	"glGetSemaphoreParameterui64vEXT\0"
+	"glGetSeparableFilter\0"
+	"glGetSeparableFilterEXT\0"
+	"glGetShaderInfoLog\0"
+	"glGetShaderPrecisionFormat\0"
+	"glGetShaderSource\0"
+	"glGetShaderSourceARB\0"
+	"glGetShaderiv\0"
+	"glGetShadingRateImagePaletteNV\0"
+	"glGetShadingRateSampleLocationivNV\0"
+	"glGetSharpenTexFuncSGIS\0"
+	"glGetStageIndexNV\0"
+	"glGetString\0"
+	"glGetStringi\0"
+	"glGetSubroutineIndex\0"
+	"glGetSubroutineUniformLocation\0"
+	"glGetSynciv\0"
+	"glGetTexBumpParameterfvATI\0"
+	"glGetTexBumpParameterivATI\0"
+	"glGetTexEnvfv\0"
+	"glGetTexEnviv\0"
+	"glGetTexEnvxvOES\0"
+	"glGetTexFilterFuncSGIS\0"
+	"glGetTexGendv\0"
+	"glGetTexGenfv\0"
+	"glGetTexGeniv\0"
+	"glGetTexGenxvOES\0"
+	"glGetTexImage\0"
+	"glGetTexLevelParameterfv\0"
+	"glGetTexLevelParameteriv\0"
+	"glGetTexLevelParameterxvOES\0"
+	"glGetTexParameterIiv\0"
+	"glGetTexParameterIivEXT\0"
+	"glGetTexParameterIuiv\0"
+	"glGetTexParameterIuivEXT\0"
+	"glGetTexParameterPointervAPPLE\0"
+	"glGetTexParameterfv\0"
+	"glGetTexParameteriv\0"
+	"glGetTexParameterxvOES\0"
+	"glGetTextureHandleARB\0"
+	"glGetTextureHandleNV\0"
+	"glGetTextureImage\0"
+	"glGetTextureImageEXT\0"
+	"glGetTextureLevelParameterfv\0"
+	"glGetTextureLevelParameterfvEXT\0"
+	"glGetTextureLevelParameteriv\0"
+	"glGetTextureLevelParameterivEXT\0"
+	"glGetTextureParameterIiv\0"
+	"glGetTextureParameterIivEXT\0"
+	"glGetTextureParameterIuiv\0"
+	"glGetTextureParameterIuivEXT\0"
+	"glGetTextureParameterfv\0"
+	"glGetTextureParameterfvEXT\0"
+	"glGetTextureParameteriv\0"
+	"glGetTextureParameterivEXT\0"
+	"glGetTextureSamplerHandleARB\0"
+	"glGetTextureSamplerHandleNV\0"
+	"glGetTextureSubImage\0"
+	"glGetTrackMatrixivNV\0"
+	"glGetTransformFeedbackVarying\0"
+	"glGetTransformFeedbackVaryingEXT\0"
+	"glGetTransformFeedbackVaryingNV\0"
+	"glGetTransformFeedbacki64_v\0"
+	"glGetTransformFeedbacki_v\0"
+	"glGetTransformFeedbackiv\0"
+	"glGetUniformBlockIndex\0"
+	"glGetUniformBufferSizeEXT\0"
+	"glGetUniformIndices\0"
+	"glGetUniformLocation\0"
+	"glGetUniformLocationARB\0"
+	"glGetUniformOffsetEXT\0"
+	"glGetUniformSubroutineuiv\0"
+	"glGetUniformdv\0"
+	"glGetUniformfv\0"
+	"glGetUniformfvARB\0"
+	"glGetUniformi64vARB\0"
+	"glGetUniformi64vNV\0"
+	"glGetUniformiv\0"
+	"glGetUniformivARB\0"
+	"glGetUniformui64vARB\0"
+	"glGetUniformui64vNV\0"
+	"glGetUniformuiv\0"
+	"glGetUniformuivEXT\0"
+	"glGetUnsignedBytei_vEXT\0"
+	"glGetUnsignedBytevEXT\0"
+	"glGetVariantArrayObjectfvATI\0"
+	"glGetVariantArrayObjectivATI\0"
+	"glGetVariantBooleanvEXT\0"
+	"glGetVariantFloatvEXT\0"
+	"glGetVariantIntegervEXT\0"
+	"glGetVariantPointervEXT\0"
+	"glGetVaryingLocationNV\0"
+	"glGetVertexArrayIndexed64iv\0"
+	"glGetVertexArrayIndexediv\0"
+	"glGetVertexArrayIntegeri_vEXT\0"
+	"glGetVertexArrayIntegervEXT\0"
+	"glGetVertexArrayPointeri_vEXT\0"
+	"glGetVertexArrayPointervEXT\0"
+	"glGetVertexArrayiv\0"
+	"glGetVertexAttribArrayObjectfvATI\0"
+	"glGetVertexAttribArrayObjectivATI\0"
+	"glGetVertexAttribIiv\0"
+	"glGetVertexAttribIivEXT\0"
+	"glGetVertexAttribIuiv\0"
+	"glGetVertexAttribIuivEXT\0"
+	"glGetVertexAttribLdv\0"
+	"glGetVertexAttribLdvEXT\0"
+	"glGetVertexAttribLi64vNV\0"
+	"glGetVertexAttribLui64vARB\0"
+	"glGetVertexAttribLui64vNV\0"
+	"glGetVertexAttribPointerv\0"
+	"glGetVertexAttribPointervARB\0"
+	"glGetVertexAttribPointervNV\0"
+	"glGetVertexAttribdv\0"
+	"glGetVertexAttribdvARB\0"
+	"glGetVertexAttribdvNV\0"
+	"glGetVertexAttribfv\0"
+	"glGetVertexAttribfvARB\0"
+	"glGetVertexAttribfvNV\0"
+	"glGetVertexAttribiv\0"
+	"glGetVertexAttribivARB\0"
+	"glGetVertexAttribivNV\0"
+	"glGetVideoCaptureStreamdvNV\0"
+	"glGetVideoCaptureStreamfvNV\0"
+	"glGetVideoCaptureStreamivNV\0"
+	"glGetVideoCaptureivNV\0"
+	"glGetVideoi64vNV\0"
+	"glGetVideoivNV\0"
+	"glGetVideoui64vNV\0"
+	"glGetVideouivNV\0"
+	"glGetVkProcAddrNV\0"
+	"glGetnColorTable\0"
+	"glGetnColorTableARB\0"
+	"glGetnCompressedTexImage\0"
+	"glGetnCompressedTexImageARB\0"
+	"glGetnConvolutionFilter\0"
+	"glGetnConvolutionFilterARB\0"
+	"glGetnHistogram\0"
+	"glGetnHistogramARB\0"
+	"glGetnMapdv\0"
+	"glGetnMapdvARB\0"
+	"glGetnMapfv\0"
+	"glGetnMapfvARB\0"
+	"glGetnMapiv\0"
+	"glGetnMapivARB\0"
+	"glGetnMinmax\0"
+	"glGetnMinmaxARB\0"
+	"glGetnPixelMapfv\0"
+	"glGetnPixelMapfvARB\0"
+	"glGetnPixelMapuiv\0"
+	"glGetnPixelMapuivARB\0"
+	"glGetnPixelMapusv\0"
+	"glGetnPixelMapusvARB\0"
+	"glGetnPolygonStipple\0"
+	"glGetnPolygonStippleARB\0"
+	"glGetnSeparableFilter\0"
+	"glGetnSeparableFilterARB\0"
+	"glGetnTexImage\0"
+	"glGetnTexImageARB\0"
+	"glGetnUniformdv\0"
+	"glGetnUniformdvARB\0"
+	"glGetnUniformfv\0"
+	"glGetnUniformfvARB\0"
+	"glGetnUniformi64vARB\0"
+	"glGetnUniformiv\0"
+	"glGetnUniformivARB\0"
+	"glGetnUniformui64vARB\0"
+	"glGetnUniformuiv\0"
+	"glGetnUniformuivARB\0"
+	"glGlobalAlphaFactorbSUN\0"
+	"glGlobalAlphaFactordSUN\0"
+	"glGlobalAlphaFactorfSUN\0"
+	"glGlobalAlphaFactoriSUN\0"
+	"glGlobalAlphaFactorsSUN\0"
+	"glGlobalAlphaFactorubSUN\0"
+	"glGlobalAlphaFactoruiSUN\0"
+	"glGlobalAlphaFactorusSUN\0"
+	"glHint\0"
+	"glHintPGI\0"
+	"glHistogram\0"
+	"glHistogramEXT\0"
+	"glIglooInterfaceSGIX\0"
+	"glImageTransformParameterfHP\0"
+	"glImageTransformParameterfvHP\0"
+	"glImageTransformParameteriHP\0"
+	"glImageTransformParameterivHP\0"
+	"glImportMemoryFdEXT\0"
+	"glImportMemoryWin32HandleEXT\0"
+	"glImportMemoryWin32NameEXT\0"
+	"glImportSemaphoreFdEXT\0"
+	"glImportSemaphoreWin32HandleEXT\0"
+	"glImportSemaphoreWin32NameEXT\0"
+	"glImportSyncEXT\0"
+	"glIndexFormatNV\0"
+	"glIndexFuncEXT\0"
+	"glIndexMask\0"
+	"glIndexMaterialEXT\0"
+	"glIndexPointer\0"
+	"glIndexPointerEXT\0"
+	"glIndexPointerListIBM\0"
+	"glIndexd\0"
+	"glIndexdv\0"
+	"glIndexf\0"
+	"glIndexfv\0"
+	"glIndexi\0"
+	"glIndexiv\0"
+	"glIndexs\0"
+	"glIndexsv\0"
+	"glIndexub\0"
+	"glIndexubv\0"
+	"glIndexxOES\0"
+	"glIndexxvOES\0"
+	"glInitNames\0"
+	"glInsertComponentEXT\0"
+	"glInsertEventMarkerEXT\0"
+	"glInstrumentsBufferSGIX\0"
+	"glInterleavedArrays\0"
+	"glInterpolatePathsNV\0"
+	"glInvalidateBufferData\0"
+	"glInvalidateBufferSubData\0"
+	"glInvalidateFramebuffer\0"
+	"glInvalidateNamedFramebufferData\0"
+	"glInvalidateNamedFramebufferSubData\0"
+	"glInvalidateSubFramebuffer\0"
+	"glInvalidateTexImage\0"
+	"glInvalidateTexSubImage\0"
+	"glIsAsyncMarkerSGIX\0"
+	"glIsBuffer\0"
+	"glIsBufferARB\0"
+	"glIsBufferResidentNV\0"
+	"glIsCommandListNV\0"
+	"glIsEnabled\0"
+	"glIsEnabledIndexedEXT\0"
+	"glIsEnabledi\0"
+	"glIsFenceAPPLE\0"
+	"glIsFenceNV\0"
+	"glIsFramebuffer\0"
+	"glIsFramebufferEXT\0"
+	"glIsImageHandleResidentARB\0"
+	"glIsImageHandleResidentNV\0"
+	"glIsList\0"
+	"glIsMemoryObjectEXT\0"
+	"glIsNameAMD\0"
+	"glIsNamedBufferResidentNV\0"
+	"glIsNamedStringARB\0"
+	"glIsObjectBufferATI\0"
+	"glIsOcclusionQueryNV\0"
+	"glIsPathNV\0"
+	"glIsPointInFillPathNV\0"
+	"glIsPointInStrokePathNV\0"
+	"glIsProgram\0"
+	"glIsProgramARB\0"
+	"glIsProgramNV\0"
+	"glIsProgramPipeline\0"
+	"glIsQuery\0"
+	"glIsQueryARB\0"
+	"glIsRenderbuffer\0"
+	"glIsRenderbufferEXT\0"
+	"glIsSampler\0"
+	"glIsSemaphoreEXT\0"
+	"glIsShader\0"
+	"glIsStateNV\0"
+	"glIsSync\0"
+	"glIsTexture\0"
+	"glIsTextureEXT\0"
+	"glIsTextureHandleResidentARB\0"
+	"glIsTextureHandleResidentNV\0"
+	"glIsTransformFeedback\0"
+	"glIsTransformFeedbackNV\0"
+	"glIsVariantEnabledEXT\0"
+	"glIsVertexArray\0"
+	"glIsVertexArrayAPPLE\0"
+	"glIsVertexAttribEnabledAPPLE\0"
+	"glLGPUCopyImageSubDataNVX\0"
+	"glLGPUInterlockNVX\0"
+	"glLGPUNamedBufferSubDataNVX\0"
+	"glLabelObjectEXT\0"
+	"glLightEnviSGIX\0"
+	"glLightModelf\0"
+	"glLightModelfv\0"
+	"glLightModeli\0"
+	"glLightModeliv\0"
+	"glLightModelxOES\0"
+	"glLightModelxvOES\0"
+	"glLightf\0"
+	"glLightfv\0"
+	"glLighti\0"
+	"glLightiv\0"
+	"glLightxOES\0"
+	"glLightxvOES\0"
+	"glLineStipple\0"
+	"glLineWidth\0"
+	"glLineWidthxOES\0"
+	"glLinkProgram\0"
+	"glLinkProgramARB\0"
+	"glListBase\0"
+	"glListDrawCommandsStatesClientNV\0"
+	"glListParameterfSGIX\0"
+	"glListParameterfvSGIX\0"
+	"glListParameteriSGIX\0"
+	"glListParameterivSGIX\0"
+	"glLoadIdentity\0"
+	"glLoadIdentityDeformationMapSGIX\0"
+	"glLoadMatrixd\0"
+	"glLoadMatrixf\0"
+	"glLoadMatrixxOES\0"
+	"glLoadName\0"
+	"glLoadProgramNV\0"
+	"glLoadTransposeMatrixd\0"
+	"glLoadTransposeMatrixdARB\0"
+	"glLoadTransposeMatrixf\0"
+	"glLoadTransposeMatrixfARB\0"
+	"glLoadTransposeMatrixxOES\0"
+	"glLockArraysEXT\0"
+	"glLogicOp\0"
+	"glMakeBufferNonResidentNV\0"
+	"glMakeBufferResidentNV\0"
+	"glMakeImageHandleNonResidentARB\0"
+	"glMakeImageHandleNonResidentNV\0"
+	"glMakeImageHandleResidentARB\0"
+	"glMakeImageHandleResidentNV\0"
+	"glMakeNamedBufferNonResidentNV\0"
+	"glMakeNamedBufferResidentNV\0"
+	"glMakeTextureHandleNonResidentARB\0"
+	"glMakeTextureHandleNonResidentNV\0"
+	"glMakeTextureHandleResidentARB\0"
+	"glMakeTextureHandleResidentNV\0"
+	"glMap1d\0"
+	"glMap1f\0"
+	"glMap1xOES\0"
+	"glMap2d\0"
+	"glMap2f\0"
+	"glMap2xOES\0"
+	"glMapBuffer\0"
+	"glMapBufferARB\0"
+	"glMapBufferRange\0"
+	"glMapControlPointsNV\0"
+	"glMapGrid1d\0"
+	"glMapGrid1f\0"
+	"glMapGrid1xOES\0"
+	"glMapGrid2d\0"
+	"glMapGrid2f\0"
+	"glMapGrid2xOES\0"
+	"glMapNamedBuffer\0"
+	"glMapNamedBufferEXT\0"
+	"glMapNamedBufferRange\0"
+	"glMapNamedBufferRangeEXT\0"
+	"glMapObjectBufferATI\0"
+	"glMapParameterfvNV\0"
+	"glMapParameterivNV\0"
+	"glMapTexture2DINTEL\0"
+	"glMapVertexAttrib1dAPPLE\0"
+	"glMapVertexAttrib1fAPPLE\0"
+	"glMapVertexAttrib2dAPPLE\0"
+	"glMapVertexAttrib2fAPPLE\0"
+	"glMaterialf\0"
+	"glMaterialfv\0"
+	"glMateriali\0"
+	"glMaterialiv\0"
+	"glMaterialxOES\0"
+	"glMaterialxvOES\0"
+	"glMatrixFrustumEXT\0"
+	"glMatrixIndexPointerARB\0"
+	"glMatrixIndexubvARB\0"
+	"glMatrixIndexuivARB\0"
+	"glMatrixIndexusvARB\0"
+	"glMatrixLoad3x2fNV\0"
+	"glMatrixLoad3x3fNV\0"
+	"glMatrixLoadIdentityEXT\0"
+	"glMatrixLoadTranspose3x3fNV\0"
+	"glMatrixLoadTransposedEXT\0"
+	"glMatrixLoadTransposefEXT\0"
+	"glMatrixLoaddEXT\0"
+	"glMatrixLoadfEXT\0"
+	"glMatrixMode\0"
+	"glMatrixMult3x2fNV\0"
+	"glMatrixMult3x3fNV\0"
+	"glMatrixMultTranspose3x3fNV\0"
+	"glMatrixMultTransposedEXT\0"
+	"glMatrixMultTransposefEXT\0"
+	"glMatrixMultdEXT\0"
+	"glMatrixMultfEXT\0"
+	"glMatrixOrthoEXT\0"
+	"glMatrixPopEXT\0"
+	"glMatrixPushEXT\0"
+	"glMatrixRotatedEXT\0"
+	"glMatrixRotatefEXT\0"
+	"glMatrixScaledEXT\0"
+	"glMatrixScalefEXT\0"
+	"glMatrixTranslatedEXT\0"
+	"glMatrixTranslatefEXT\0"
+	"glMaxShaderCompilerThreadsARB\0"
+	"glMaxShaderCompilerThreadsKHR\0"
+	"glMemoryBarrier\0"
+	"glMemoryBarrierByRegion\0"
+	"glMemoryBarrierEXT\0"
+	"glMemoryObjectParameterivEXT\0"
+	"glMinSampleShading\0"
+	"glMinSampleShadingARB\0"
+	"glMinmax\0"
+	"glMinmaxEXT\0"
+	"glMultMatrixd\0"
+	"glMultMatrixf\0"
+	"glMultMatrixxOES\0"
+	"glMultTransposeMatrixd\0"
+	"glMultTransposeMatrixdARB\0"
+	"glMultTransposeMatrixf\0"
+	"glMultTransposeMatrixfARB\0"
+	"glMultTransposeMatrixxOES\0"
+	"glMultiDrawArrays\0"
+	"glMultiDrawArraysEXT\0"
+	"glMultiDrawArraysIndirect\0"
+	"glMultiDrawArraysIndirectAMD\0"
+	"glMultiDrawArraysIndirectBindlessCountNV\0"
+	"glMultiDrawArraysIndirectBindlessNV\0"
+	"glMultiDrawArraysIndirectCount\0"
+	"glMultiDrawArraysIndirectCountARB\0"
+	"glMultiDrawElementArrayAPPLE\0"
+	"glMultiDrawElements\0"
+	"glMultiDrawElementsBaseVertex\0"
+	"glMultiDrawElementsEXT\0"
+	"glMultiDrawElementsIndirect\0"
+	"glMultiDrawElementsIndirectAMD\0"
+	"glMultiDrawElementsIndirectBindlessCountNV\0"
+	"glMultiDrawElementsIndirectBindlessNV\0"
+	"glMultiDrawElementsIndirectCount\0"
+	"glMultiDrawElementsIndirectCountARB\0"
+	"glMultiDrawMeshTasksIndirectCountNV\0"
+	"glMultiDrawMeshTasksIndirectNV\0"
+	"glMultiDrawRangeElementArrayAPPLE\0"
+	"glMultiModeDrawArraysIBM\0"
+	"glMultiModeDrawElementsIBM\0"
+	"glMultiTexBufferEXT\0"
+	"glMultiTexCoord1bOES\0"
+	"glMultiTexCoord1bvOES\0"
+	"glMultiTexCoord1d\0"
+	"glMultiTexCoord1dARB\0"
+	"glMultiTexCoord1dv\0"
+	"glMultiTexCoord1dvARB\0"
+	"glMultiTexCoord1f\0"
+	"glMultiTexCoord1fARB\0"
+	"glMultiTexCoord1fv\0"
+	"glMultiTexCoord1fvARB\0"
+	"glMultiTexCoord1hNV\0"
+	"glMultiTexCoord1hvNV\0"
+	"glMultiTexCoord1i\0"
+	"glMultiTexCoord1iARB\0"
+	"glMultiTexCoord1iv\0"
+	"glMultiTexCoord1ivARB\0"
+	"glMultiTexCoord1s\0"
+	"glMultiTexCoord1sARB\0"
+	"glMultiTexCoord1sv\0"
+	"glMultiTexCoord1svARB\0"
+	"glMultiTexCoord1xOES\0"
+	"glMultiTexCoord1xvOES\0"
+	"glMultiTexCoord2bOES\0"
+	"glMultiTexCoord2bvOES\0"
+	"glMultiTexCoord2d\0"
+	"glMultiTexCoord2dARB\0"
+	"glMultiTexCoord2dv\0"
+	"glMultiTexCoord2dvARB\0"
+	"glMultiTexCoord2f\0"
+	"glMultiTexCoord2fARB\0"
+	"glMultiTexCoord2fv\0"
+	"glMultiTexCoord2fvARB\0"
+	"glMultiTexCoord2hNV\0"
+	"glMultiTexCoord2hvNV\0"
+	"glMultiTexCoord2i\0"
+	"glMultiTexCoord2iARB\0"
+	"glMultiTexCoord2iv\0"
+	"glMultiTexCoord2ivARB\0"
+	"glMultiTexCoord2s\0"
+	"glMultiTexCoord2sARB\0"
+	"glMultiTexCoord2sv\0"
+	"glMultiTexCoord2svARB\0"
+	"glMultiTexCoord2xOES\0"
+	"glMultiTexCoord2xvOES\0"
+	"glMultiTexCoord3bOES\0"
+	"glMultiTexCoord3bvOES\0"
+	"glMultiTexCoord3d\0"
+	"glMultiTexCoord3dARB\0"
+	"glMultiTexCoord3dv\0"
+	"glMultiTexCoord3dvARB\0"
+	"glMultiTexCoord3f\0"
+	"glMultiTexCoord3fARB\0"
+	"glMultiTexCoord3fv\0"
+	"glMultiTexCoord3fvARB\0"
+	"glMultiTexCoord3hNV\0"
+	"glMultiTexCoord3hvNV\0"
+	"glMultiTexCoord3i\0"
+	"glMultiTexCoord3iARB\0"
+	"glMultiTexCoord3iv\0"
+	"glMultiTexCoord3ivARB\0"
+	"glMultiTexCoord3s\0"
+	"glMultiTexCoord3sARB\0"
+	"glMultiTexCoord3sv\0"
+	"glMultiTexCoord3svARB\0"
+	"glMultiTexCoord3xOES\0"
+	"glMultiTexCoord3xvOES\0"
+	"glMultiTexCoord4bOES\0"
+	"glMultiTexCoord4bvOES\0"
+	"glMultiTexCoord4d\0"
+	"glMultiTexCoord4dARB\0"
+	"glMultiTexCoord4dv\0"
+	"glMultiTexCoord4dvARB\0"
+	"glMultiTexCoord4f\0"
+	"glMultiTexCoord4fARB\0"
+	"glMultiTexCoord4fv\0"
+	"glMultiTexCoord4fvARB\0"
+	"glMultiTexCoord4hNV\0"
+	"glMultiTexCoord4hvNV\0"
+	"glMultiTexCoord4i\0"
+	"glMultiTexCoord4iARB\0"
+	"glMultiTexCoord4iv\0"
+	"glMultiTexCoord4ivARB\0"
+	"glMultiTexCoord4s\0"
+	"glMultiTexCoord4sARB\0"
+	"glMultiTexCoord4sv\0"
+	"glMultiTexCoord4svARB\0"
+	"glMultiTexCoord4xOES\0"
+	"glMultiTexCoord4xvOES\0"
+	"glMultiTexCoordP1ui\0"
+	"glMultiTexCoordP1uiv\0"
+	"glMultiTexCoordP2ui\0"
+	"glMultiTexCoordP2uiv\0"
+	"glMultiTexCoordP3ui\0"
+	"glMultiTexCoordP3uiv\0"
+	"glMultiTexCoordP4ui\0"
+	"glMultiTexCoordP4uiv\0"
+	"glMultiTexCoordPointerEXT\0"
+	"glMultiTexEnvfEXT\0"
+	"glMultiTexEnvfvEXT\0"
+	"glMultiTexEnviEXT\0"
+	"glMultiTexEnvivEXT\0"
+	"glMultiTexGendEXT\0"
+	"glMultiTexGendvEXT\0"
+	"glMultiTexGenfEXT\0"
+	"glMultiTexGenfvEXT\0"
+	"glMultiTexGeniEXT\0"
+	"glMultiTexGenivEXT\0"
+	"glMultiTexImage1DEXT\0"
+	"glMultiTexImage2DEXT\0"
+	"glMultiTexImage3DEXT\0"
+	"glMultiTexParameterIivEXT\0"
+	"glMultiTexParameterIuivEXT\0"
+	"glMultiTexParameterfEXT\0"
+	"glMultiTexParameterfvEXT\0"
+	"glMultiTexParameteriEXT\0"
+	"glMultiTexParameterivEXT\0"
+	"glMultiTexRenderbufferEXT\0"
+	"glMultiTexSubImage1DEXT\0"
+	"glMultiTexSubImage2DEXT\0"
+	"glMultiTexSubImage3DEXT\0"
+	"glMulticastBarrierNV\0"
+	"glMulticastBlitFramebufferNV\0"
+	"glMulticastBufferSubDataNV\0"
+	"glMulticastCopyBufferSubDataNV\0"
+	"glMulticastCopyImageSubDataNV\0"
+	"glMulticastFramebufferSampleLocationsfvNV\0"
+	"glMulticastGetQueryObjecti64vNV\0"
+	"glMulticastGetQueryObjectivNV\0"
+	"glMulticastGetQueryObjectui64vNV\0"
+	"glMulticastGetQueryObjectuivNV\0"
+	"glMulticastScissorArrayvNVX\0"
+	"glMulticastViewportArrayvNVX\0"
+	"glMulticastViewportPositionWScaleNVX\0"
+	"glMulticastWaitSyncNV\0"
+	"glNamedBufferAttachMemoryNV\0"
+	"glNamedBufferData\0"
+	"glNamedBufferDataEXT\0"
+	"glNamedBufferPageCommitmentARB\0"
+	"glNamedBufferPageCommitmentEXT\0"
+	"glNamedBufferStorage\0"
+	"glNamedBufferStorageEXT\0"
+	"glNamedBufferStorageExternalEXT\0"
+	"glNamedBufferStorageMemEXT\0"
+	"glNamedBufferSubData\0"
+	"glNamedBufferSubDataEXT\0"
+	"glNamedCopyBufferSubDataEXT\0"
+	"glNamedFramebufferDrawBuffer\0"
+	"glNamedFramebufferDrawBuffers\0"
+	"glNamedFramebufferParameteri\0"
+	"glNamedFramebufferParameteriEXT\0"
+	"glNamedFramebufferReadBuffer\0"
+	"glNamedFramebufferRenderbuffer\0"
+	"glNamedFramebufferRenderbufferEXT\0"
+	"glNamedFramebufferSampleLocationsfvARB\0"
+	"glNamedFramebufferSampleLocationsfvNV\0"
+	"glNamedFramebufferSamplePositionsfvAMD\0"
+	"glNamedFramebufferTexture\0"
+	"glNamedFramebufferTexture1DEXT\0"
+	"glNamedFramebufferTexture2DEXT\0"
+	"glNamedFramebufferTexture3DEXT\0"
+	"glNamedFramebufferTextureEXT\0"
+	"glNamedFramebufferTextureFaceEXT\0"
+	"glNamedFramebufferTextureLayer\0"
+	"glNamedFramebufferTextureLayerEXT\0"
+	"glNamedProgramLocalParameter4dEXT\0"
+	"glNamedProgramLocalParameter4dvEXT\0"
+	"glNamedProgramLocalParameter4fEXT\0"
+	"glNamedProgramLocalParameter4fvEXT\0"
+	"glNamedProgramLocalParameterI4iEXT\0"
+	"glNamedProgramLocalParameterI4ivEXT\0"
+	"glNamedProgramLocalParameterI4uiEXT\0"
+	"glNamedProgramLocalParameterI4uivEXT\0"
+	"glNamedProgramLocalParameters4fvEXT\0"
+	"glNamedProgramLocalParametersI4ivEXT\0"
+	"glNamedProgramLocalParametersI4uivEXT\0"
+	"glNamedProgramStringEXT\0"
+	"glNamedRenderbufferStorage\0"
+	"glNamedRenderbufferStorageEXT\0"
+	"glNamedRenderbufferStorageMultisample\0"
+	"glNamedRenderbufferStorageMultisampleAdvancedAMD\0"
+	"glNamedRenderbufferStorageMultisampleCoverageEXT\0"
+	"glNamedRenderbufferStorageMultisampleEXT\0"
+	"glNamedStringARB\0"
+	"glNewList\0"
+	"glNewObjectBufferATI\0"
+	"glNormal3b\0"
+	"glNormal3bv\0"
+	"glNormal3d\0"
+	"glNormal3dv\0"
+	"glNormal3f\0"
+	"glNormal3fVertex3fSUN\0"
+	"glNormal3fVertex3fvSUN\0"
+	"glNormal3fv\0"
+	"glNormal3hNV\0"
+	"glNormal3hvNV\0"
+	"glNormal3i\0"
+	"glNormal3iv\0"
+	"glNormal3s\0"
+	"glNormal3sv\0"
+	"glNormal3xOES\0"
+	"glNormal3xvOES\0"
+	"glNormalFormatNV\0"
+	"glNormalP3ui\0"
+	"glNormalP3uiv\0"
+	"glNormalPointer\0"
+	"glNormalPointerEXT\0"
+	"glNormalPointerListIBM\0"
+	"glNormalPointervINTEL\0"
+	"glNormalStream3bATI\0"
+	"glNormalStream3bvATI\0"
+	"glNormalStream3dATI\0"
+	"glNormalStream3dvATI\0"
+	"glNormalStream3fATI\0"
+	"glNormalStream3fvATI\0"
+	"glNormalStream3iATI\0"
+	"glNormalStream3ivATI\0"
+	"glNormalStream3sATI\0"
+	"glNormalStream3svATI\0"
+	"glObjectLabel\0"
+	"glObjectPtrLabel\0"
+	"glObjectPurgeableAPPLE\0"
+	"glObjectUnpurgeableAPPLE\0"
+	"glOrtho\0"
+	"glOrthofOES\0"
+	"glOrthoxOES\0"
+	"glPNTrianglesfATI\0"
+	"glPNTrianglesiATI\0"
+	"glPassTexCoordATI\0"
+	"glPassThrough\0"
+	"glPassThroughxOES\0"
+	"glPatchParameterfv\0"
+	"glPatchParameteri\0"
+	"glPathColorGenNV\0"
+	"glPathCommandsNV\0"
+	"glPathCoordsNV\0"
+	"glPathCoverDepthFuncNV\0"
+	"glPathDashArrayNV\0"
+	"glPathFogGenNV\0"
+	"glPathGlyphIndexArrayNV\0"
+	"glPathGlyphIndexRangeNV\0"
+	"glPathGlyphRangeNV\0"
+	"glPathGlyphsNV\0"
+	"glPathMemoryGlyphIndexArrayNV\0"
+	"glPathParameterfNV\0"
+	"glPathParameterfvNV\0"
+	"glPathParameteriNV\0"
+	"glPathParameterivNV\0"
+	"glPathStencilDepthOffsetNV\0"
+	"glPathStencilFuncNV\0"
+	"glPathStringNV\0"
+	"glPathSubCommandsNV\0"
+	"glPathSubCoordsNV\0"
+	"glPathTexGenNV\0"
+	"glPauseTransformFeedback\0"
+	"glPauseTransformFeedbackNV\0"
+	"glPixelDataRangeNV\0"
+	"glPixelMapfv\0"
+	"glPixelMapuiv\0"
+	"glPixelMapusv\0"
+	"glPixelMapx\0"
+	"glPixelStoref\0"
+	"glPixelStorei\0"
+	"glPixelStorex\0"
+	"glPixelTexGenParameterfSGIS\0"
+	"glPixelTexGenParameterfvSGIS\0"
+	"glPixelTexGenParameteriSGIS\0"
+	"glPixelTexGenParameterivSGIS\0"
+	"glPixelTexGenSGIX\0"
+	"glPixelTransferf\0"
+	"glPixelTransferi\0"
+	"glPixelTransferxOES\0"
+	"glPixelTransformParameterfEXT\0"
+	"glPixelTransformParameterfvEXT\0"
+	"glPixelTransformParameteriEXT\0"
+	"glPixelTransformParameterivEXT\0"
+	"glPixelZoom\0"
+	"glPixelZoomxOES\0"
+	"glPointAlongPathNV\0"
+	"glPointParameterf\0"
+	"glPointParameterfARB\0"
+	"glPointParameterfEXT\0"
+	"glPointParameterfSGIS\0"
+	"glPointParameterfv\0"
+	"glPointParameterfvARB\0"
+	"glPointParameterfvEXT\0"
+	"glPointParameterfvSGIS\0"
+	"glPointParameteri\0"
+	"glPointParameteriNV\0"
+	"glPointParameteriv\0"
+	"glPointParameterivNV\0"
+	"glPointParameterxvOES\0"
+	"glPointSize\0"
+	"glPointSizexOES\0"
+	"glPollAsyncSGIX\0"
+	"glPollInstrumentsSGIX\0"
+	"glPolygonMode\0"
+	"glPolygonOffset\0"
+	"glPolygonOffsetClamp\0"
+	"glPolygonOffsetClampEXT\0"
+	"glPolygonOffsetEXT\0"
+	"glPolygonOffsetxOES\0"
+	"glPolygonStipple\0"
+	"glPopAttrib\0"
+	"glPopClientAttrib\0"
+	"glPopDebugGroup\0"
+	"glPopGroupMarkerEXT\0"
+	"glPopMatrix\0"
+	"glPopName\0"
+	"glPresentFrameDualFillNV\0"
+	"glPresentFrameKeyedNV\0"
+	"glPrimitiveBoundingBoxARB\0"
+	"glPrimitiveRestartIndex\0"
+	"glPrimitiveRestartIndexNV\0"
+	"glPrimitiveRestartNV\0"
+	"glPrioritizeTextures\0"
+	"glPrioritizeTexturesEXT\0"
+	"glPrioritizeTexturesxOES\0"
+	"glProgramBinary\0"
+	"glProgramBufferParametersIivNV\0"
+	"glProgramBufferParametersIuivNV\0"
+	"glProgramBufferParametersfvNV\0"
+	"glProgramEnvParameter4dARB\0"
+	"glProgramEnvParameter4dvARB\0"
+	"glProgramEnvParameter4fARB\0"
+	"glProgramEnvParameter4fvARB\0"
+	"glProgramEnvParameterI4iNV\0"
+	"glProgramEnvParameterI4ivNV\0"
+	"glProgramEnvParameterI4uiNV\0"
+	"glProgramEnvParameterI4uivNV\0"
+	"glProgramEnvParameters4fvEXT\0"
+	"glProgramEnvParametersI4ivNV\0"
+	"glProgramEnvParametersI4uivNV\0"
+	"glProgramLocalParameter4dARB\0"
+	"glProgramLocalParameter4dvARB\0"
+	"glProgramLocalParameter4fARB\0"
+	"glProgramLocalParameter4fvARB\0"
+	"glProgramLocalParameterI4iNV\0"
+	"glProgramLocalParameterI4ivNV\0"
+	"glProgramLocalParameterI4uiNV\0"
+	"glProgramLocalParameterI4uivNV\0"
+	"glProgramLocalParameters4fvEXT\0"
+	"glProgramLocalParametersI4ivNV\0"
+	"glProgramLocalParametersI4uivNV\0"
+	"glProgramNamedParameter4dNV\0"
+	"glProgramNamedParameter4dvNV\0"
+	"glProgramNamedParameter4fNV\0"
+	"glProgramNamedParameter4fvNV\0"
+	"glProgramParameter4dNV\0"
+	"glProgramParameter4dvNV\0"
+	"glProgramParameter4fNV\0"
+	"glProgramParameter4fvNV\0"
+	"glProgramParameteri\0"
+	"glProgramParameteriARB\0"
+	"glProgramParameteriEXT\0"
+	"glProgramParameters4dvNV\0"
+	"glProgramParameters4fvNV\0"
+	"glProgramPathFragmentInputGenNV\0"
+	"glProgramStringARB\0"
+	"glProgramSubroutineParametersuivNV\0"
+	"glProgramUniform1d\0"
+	"glProgramUniform1dEXT\0"
+	"glProgramUniform1dv\0"
+	"glProgramUniform1dvEXT\0"
+	"glProgramUniform1f\0"
+	"glProgramUniform1fEXT\0"
+	"glProgramUniform1fv\0"
+	"glProgramUniform1fvEXT\0"
+	"glProgramUniform1i\0"
+	"glProgramUniform1i64ARB\0"
+	"glProgramUniform1i64NV\0"
+	"glProgramUniform1i64vARB\0"
+	"glProgramUniform1i64vNV\0"
+	"glProgramUniform1iEXT\0"
+	"glProgramUniform1iv\0"
+	"glProgramUniform1ivEXT\0"
+	"glProgramUniform1ui\0"
+	"glProgramUniform1ui64ARB\0"
+	"glProgramUniform1ui64NV\0"
+	"glProgramUniform1ui64vARB\0"
+	"glProgramUniform1ui64vNV\0"
+	"glProgramUniform1uiEXT\0"
+	"glProgramUniform1uiv\0"
+	"glProgramUniform1uivEXT\0"
+	"glProgramUniform2d\0"
+	"glProgramUniform2dEXT\0"
+	"glProgramUniform2dv\0"
+	"glProgramUniform2dvEXT\0"
+	"glProgramUniform2f\0"
+	"glProgramUniform2fEXT\0"
+	"glProgramUniform2fv\0"
+	"glProgramUniform2fvEXT\0"
+	"glProgramUniform2i\0"
+	"glProgramUniform2i64ARB\0"
+	"glProgramUniform2i64NV\0"
+	"glProgramUniform2i64vARB\0"
+	"glProgramUniform2i64vNV\0"
+	"glProgramUniform2iEXT\0"
+	"glProgramUniform2iv\0"
+	"glProgramUniform2ivEXT\0"
+	"glProgramUniform2ui\0"
+	"glProgramUniform2ui64ARB\0"
+	"glProgramUniform2ui64NV\0"
+	"glProgramUniform2ui64vARB\0"
+	"glProgramUniform2ui64vNV\0"
+	"glProgramUniform2uiEXT\0"
+	"glProgramUniform2uiv\0"
+	"glProgramUniform2uivEXT\0"
+	"glProgramUniform3d\0"
+	"glProgramUniform3dEXT\0"
+	"glProgramUniform3dv\0"
+	"glProgramUniform3dvEXT\0"
+	"glProgramUniform3f\0"
+	"glProgramUniform3fEXT\0"
+	"glProgramUniform3fv\0"
+	"glProgramUniform3fvEXT\0"
+	"glProgramUniform3i\0"
+	"glProgramUniform3i64ARB\0"
+	"glProgramUniform3i64NV\0"
+	"glProgramUniform3i64vARB\0"
+	"glProgramUniform3i64vNV\0"
+	"glProgramUniform3iEXT\0"
+	"glProgramUniform3iv\0"
+	"glProgramUniform3ivEXT\0"
+	"glProgramUniform3ui\0"
+	"glProgramUniform3ui64ARB\0"
+	"glProgramUniform3ui64NV\0"
+	"glProgramUniform3ui64vARB\0"
+	"glProgramUniform3ui64vNV\0"
+	"glProgramUniform3uiEXT\0"
+	"glProgramUniform3uiv\0"
+	"glProgramUniform3uivEXT\0"
+	"glProgramUniform4d\0"
+	"glProgramUniform4dEXT\0"
+	"glProgramUniform4dv\0"
+	"glProgramUniform4dvEXT\0"
+	"glProgramUniform4f\0"
+	"glProgramUniform4fEXT\0"
+	"glProgramUniform4fv\0"
+	"glProgramUniform4fvEXT\0"
+	"glProgramUniform4i\0"
+	"glProgramUniform4i64ARB\0"
+	"glProgramUniform4i64NV\0"
+	"glProgramUniform4i64vARB\0"
+	"glProgramUniform4i64vNV\0"
+	"glProgramUniform4iEXT\0"
+	"glProgramUniform4iv\0"
+	"glProgramUniform4ivEXT\0"
+	"glProgramUniform4ui\0"
+	"glProgramUniform4ui64ARB\0"
+	"glProgramUniform4ui64NV\0"
+	"glProgramUniform4ui64vARB\0"
+	"glProgramUniform4ui64vNV\0"
+	"glProgramUniform4uiEXT\0"
+	"glProgramUniform4uiv\0"
+	"glProgramUniform4uivEXT\0"
+	"glProgramUniformHandleui64ARB\0"
+	"glProgramUniformHandleui64NV\0"
+	"glProgramUniformHandleui64vARB\0"
+	"glProgramUniformHandleui64vNV\0"
+	"glProgramUniformMatrix2dv\0"
+	"glProgramUniformMatrix2dvEXT\0"
+	"glProgramUniformMatrix2fv\0"
+	"glProgramUniformMatrix2fvEXT\0"
+	"glProgramUniformMatrix2x3dv\0"
+	"glProgramUniformMatrix2x3dvEXT\0"
+	"glProgramUniformMatrix2x3fv\0"
+	"glProgramUniformMatrix2x3fvEXT\0"
+	"glProgramUniformMatrix2x4dv\0"
+	"glProgramUniformMatrix2x4dvEXT\0"
+	"glProgramUniformMatrix2x4fv\0"
+	"glProgramUniformMatrix2x4fvEXT\0"
+	"glProgramUniformMatrix3dv\0"
+	"glProgramUniformMatrix3dvEXT\0"
+	"glProgramUniformMatrix3fv\0"
+	"glProgramUniformMatrix3fvEXT\0"
+	"glProgramUniformMatrix3x2dv\0"
+	"glProgramUniformMatrix3x2dvEXT\0"
+	"glProgramUniformMatrix3x2fv\0"
+	"glProgramUniformMatrix3x2fvEXT\0"
+	"glProgramUniformMatrix3x4dv\0"
+	"glProgramUniformMatrix3x4dvEXT\0"
+	"glProgramUniformMatrix3x4fv\0"
+	"glProgramUniformMatrix3x4fvEXT\0"
+	"glProgramUniformMatrix4dv\0"
+	"glProgramUniformMatrix4dvEXT\0"
+	"glProgramUniformMatrix4fv\0"
+	"glProgramUniformMatrix4fvEXT\0"
+	"glProgramUniformMatrix4x2dv\0"
+	"glProgramUniformMatrix4x2dvEXT\0"
+	"glProgramUniformMatrix4x2fv\0"
+	"glProgramUniformMatrix4x2fvEXT\0"
+	"glProgramUniformMatrix4x3dv\0"
+	"glProgramUniformMatrix4x3dvEXT\0"
+	"glProgramUniformMatrix4x3fv\0"
+	"glProgramUniformMatrix4x3fvEXT\0"
+	"glProgramUniformui64NV\0"
+	"glProgramUniformui64vNV\0"
+	"glProgramVertexLimitNV\0"
+	"glProvokingVertex\0"
+	"glProvokingVertexEXT\0"
+	"glPushAttrib\0"
+	"glPushClientAttrib\0"
+	"glPushClientAttribDefaultEXT\0"
+	"glPushDebugGroup\0"
+	"glPushGroupMarkerEXT\0"
+	"glPushMatrix\0"
+	"glPushName\0"
+	"glQueryCounter\0"
+	"glQueryMatrixxOES\0"
+	"glQueryObjectParameteruiAMD\0"
+	"glQueryResourceNV\0"
+	"glQueryResourceTagNV\0"
+	"glRasterPos2d\0"
+	"glRasterPos2dv\0"
+	"glRasterPos2f\0"
+	"glRasterPos2fv\0"
+	"glRasterPos2i\0"
+	"glRasterPos2iv\0"
+	"glRasterPos2s\0"
+	"glRasterPos2sv\0"
+	"glRasterPos2xOES\0"
+	"glRasterPos2xvOES\0"
+	"glRasterPos3d\0"
+	"glRasterPos3dv\0"
+	"glRasterPos3f\0"
+	"glRasterPos3fv\0"
+	"glRasterPos3i\0"
+	"glRasterPos3iv\0"
+	"glRasterPos3s\0"
+	"glRasterPos3sv\0"
+	"glRasterPos3xOES\0"
+	"glRasterPos3xvOES\0"
+	"glRasterPos4d\0"
+	"glRasterPos4dv\0"
+	"glRasterPos4f\0"
+	"glRasterPos4fv\0"
+	"glRasterPos4i\0"
+	"glRasterPos4iv\0"
+	"glRasterPos4s\0"
+	"glRasterPos4sv\0"
+	"glRasterPos4xOES\0"
+	"glRasterPos4xvOES\0"
+	"glRasterSamplesEXT\0"
+	"glReadBuffer\0"
+	"glReadInstrumentsSGIX\0"
+	"glReadPixels\0"
+	"glReadnPixels\0"
+	"glReadnPixelsARB\0"
+	"glRectd\0"
+	"glRectdv\0"
+	"glRectf\0"
+	"glRectfv\0"
+	"glRecti\0"
+	"glRectiv\0"
+	"glRects\0"
+	"glRectsv\0"
+	"glRectxOES\0"
+	"glRectxvOES\0"
+	"glReferencePlaneSGIX\0"
+	"glReleaseKeyedMutexWin32EXT\0"
+	"glReleaseShaderCompiler\0"
+	"glRenderGpuMaskNV\0"
+	"glRenderMode\0"
+	"glRenderbufferStorage\0"
+	"glRenderbufferStorageEXT\0"
+	"glRenderbufferStorageMultisample\0"
+	"glRenderbufferStorageMultisampleAdvancedAMD\0"
+	"glRenderbufferStorageMultisampleCoverageNV\0"
+	"glRenderbufferStorageMultisampleEXT\0"
+	"glReplacementCodePointerSUN\0"
+	"glReplacementCodeubSUN\0"
+	"glReplacementCodeubvSUN\0"
+	"glReplacementCodeuiColor3fVertex3fSUN\0"
+	"glReplacementCodeuiColor3fVertex3fvSUN\0"
+	"glReplacementCodeuiColor4fNormal3fVertex3fSUN\0"
+	"glReplacementCodeuiColor4fNormal3fVertex3fvSUN\0"
+	"glReplacementCodeuiColor4ubVertex3fSUN\0"
+	"glReplacementCodeuiColor4ubVertex3fvSUN\0"
+	"glReplacementCodeuiNormal3fVertex3fSUN\0"
+	"glReplacementCodeuiNormal3fVertex3fvSUN\0"
+	"glReplacementCodeuiSUN\0"
+	"glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN\0"
+	"glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN\0"
+	"glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN\0"
+	"glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN\0"
+	"glReplacementCodeuiTexCoord2fVertex3fSUN\0"
+	"glReplacementCodeuiTexCoord2fVertex3fvSUN\0"
+	"glReplacementCodeuiVertex3fSUN\0"
+	"glReplacementCodeuiVertex3fvSUN\0"
+	"glReplacementCodeuivSUN\0"
+	"glReplacementCodeusSUN\0"
+	"glReplacementCodeusvSUN\0"
+	"glRequestResidentProgramsNV\0"
+	"glResetHistogram\0"
+	"glResetHistogramEXT\0"
+	"glResetMemoryObjectParameterNV\0"
+	"glResetMinmax\0"
+	"glResetMinmaxEXT\0"
+	"glResizeBuffersMESA\0"
+	"glResolveDepthValuesNV\0"
+	"glResumeTransformFeedback\0"
+	"glResumeTransformFeedbackNV\0"
+	"glRotated\0"
+	"glRotatef\0"
+	"glRotatexOES\0"
+	"glSampleCoverage\0"
+	"glSampleCoverageARB\0"
+	"glSampleMapATI\0"
+	"glSampleMaskEXT\0"
+	"glSampleMaskIndexedNV\0"
+	"glSampleMaskSGIS\0"
+	"glSampleMaski\0"
+	"glSamplePatternEXT\0"
+	"glSamplePatternSGIS\0"
+	"glSamplerParameterIiv\0"
+	"glSamplerParameterIuiv\0"
+	"glSamplerParameterf\0"
+	"glSamplerParameterfv\0"
+	"glSamplerParameteri\0"
+	"glSamplerParameteriv\0"
+	"glScaled\0"
+	"glScalef\0"
+	"glScalexOES\0"
+	"glScissor\0"
+	"glScissorArrayv\0"
+	"glScissorExclusiveArrayvNV\0"
+	"glScissorExclusiveNV\0"
+	"glScissorIndexed\0"
+	"glScissorIndexedv\0"
+	"glSecondaryColor3b\0"
+	"glSecondaryColor3bEXT\0"
+	"glSecondaryColor3bv\0"
+	"glSecondaryColor3bvEXT\0"
+	"glSecondaryColor3d\0"
+	"glSecondaryColor3dEXT\0"
+	"glSecondaryColor3dv\0"
+	"glSecondaryColor3dvEXT\0"
+	"glSecondaryColor3f\0"
+	"glSecondaryColor3fEXT\0"
+	"glSecondaryColor3fv\0"
+	"glSecondaryColor3fvEXT\0"
+	"glSecondaryColor3hNV\0"
+	"glSecondaryColor3hvNV\0"
+	"glSecondaryColor3i\0"
+	"glSecondaryColor3iEXT\0"
+	"glSecondaryColor3iv\0"
+	"glSecondaryColor3ivEXT\0"
+	"glSecondaryColor3s\0"
+	"glSecondaryColor3sEXT\0"
+	"glSecondaryColor3sv\0"
+	"glSecondaryColor3svEXT\0"
+	"glSecondaryColor3ub\0"
+	"glSecondaryColor3ubEXT\0"
+	"glSecondaryColor3ubv\0"
+	"glSecondaryColor3ubvEXT\0"
+	"glSecondaryColor3ui\0"
+	"glSecondaryColor3uiEXT\0"
+	"glSecondaryColor3uiv\0"
+	"glSecondaryColor3uivEXT\0"
+	"glSecondaryColor3us\0"
+	"glSecondaryColor3usEXT\0"
+	"glSecondaryColor3usv\0"
+	"glSecondaryColor3usvEXT\0"
+	"glSecondaryColorFormatNV\0"
+	"glSecondaryColorP3ui\0"
+	"glSecondaryColorP3uiv\0"
+	"glSecondaryColorPointer\0"
+	"glSecondaryColorPointerEXT\0"
+	"glSecondaryColorPointerListIBM\0"
+	"glSelectBuffer\0"
+	"glSelectPerfMonitorCountersAMD\0"
+	"glSemaphoreParameterui64vEXT\0"
+	"glSeparableFilter2D\0"
+	"glSeparableFilter2DEXT\0"
+	"glSetFenceAPPLE\0"
+	"glSetFenceNV\0"
+	"glSetFragmentShaderConstantATI\0"
+	"glSetInvariantEXT\0"
+	"glSetLocalConstantEXT\0"
+	"glSetMultisamplefvAMD\0"
+	"glShadeModel\0"
+	"glShaderBinary\0"
+	"glShaderOp1EXT\0"
+	"glShaderOp2EXT\0"
+	"glShaderOp3EXT\0"
+	"glShaderSource\0"
+	"glShaderSourceARB\0"
+	"glShaderStorageBlockBinding\0"
+	"glShadingRateImageBarrierNV\0"
+	"glShadingRateImagePaletteNV\0"
+	"glShadingRateSampleOrderCustomNV\0"
+	"glShadingRateSampleOrderNV\0"
+	"glSharpenTexFuncSGIS\0"
+	"glSignalSemaphoreEXT\0"
+	"glSignalSemaphoreui64NVX\0"
+	"glSignalVkFenceNV\0"
+	"glSignalVkSemaphoreNV\0"
+	"glSpecializeShader\0"
+	"glSpecializeShaderARB\0"
+	"glSpriteParameterfSGIX\0"
+	"glSpriteParameterfvSGIX\0"
+	"glSpriteParameteriSGIX\0"
+	"glSpriteParameterivSGIX\0"
+	"glStartInstrumentsSGIX\0"
+	"glStateCaptureNV\0"
+	"glStencilClearTagEXT\0"
+	"glStencilFillPathInstancedNV\0"
+	"glStencilFillPathNV\0"
+	"glStencilFunc\0"
+	"glStencilFuncSeparate\0"
+	"glStencilFuncSeparateATI\0"
+	"glStencilMask\0"
+	"glStencilMaskSeparate\0"
+	"glStencilOp\0"
+	"glStencilOpSeparate\0"
+	"glStencilOpSeparateATI\0"
+	"glStencilOpValueAMD\0"
+	"glStencilStrokePathInstancedNV\0"
+	"glStencilStrokePathNV\0"
+	"glStencilThenCoverFillPathInstancedNV\0"
+	"glStencilThenCoverFillPathNV\0"
+	"glStencilThenCoverStrokePathInstancedNV\0"
+	"glStencilThenCoverStrokePathNV\0"
+	"glStopInstrumentsSGIX\0"
+	"glStringMarkerGREMEDY\0"
+	"glSubpixelPrecisionBiasNV\0"
+	"glSwizzleEXT\0"
+	"glSyncTextureINTEL\0"
+	"glTagSampleBufferSGIX\0"
+	"glTangent3bEXT\0"
+	"glTangent3bvEXT\0"
+	"glTangent3dEXT\0"
+	"glTangent3dvEXT\0"
+	"glTangent3fEXT\0"
+	"glTangent3fvEXT\0"
+	"glTangent3iEXT\0"
+	"glTangent3ivEXT\0"
+	"glTangent3sEXT\0"
+	"glTangent3svEXT\0"
+	"glTangentPointerEXT\0"
+	"glTbufferMask3DFX\0"
+	"glTessellationFactorAMD\0"
+	"glTessellationModeAMD\0"
+	"glTestFenceAPPLE\0"
+	"glTestFenceNV\0"
+	"glTestObjectAPPLE\0"
+	"glTexAttachMemoryNV\0"
+	"glTexBuffer\0"
+	"glTexBufferARB\0"
+	"glTexBufferEXT\0"
+	"glTexBufferRange\0"
+	"glTexBumpParameterfvATI\0"
+	"glTexBumpParameterivATI\0"
+	"glTexCoord1bOES\0"
+	"glTexCoord1bvOES\0"
+	"glTexCoord1d\0"
+	"glTexCoord1dv\0"
+	"glTexCoord1f\0"
+	"glTexCoord1fv\0"
+	"glTexCoord1hNV\0"
+	"glTexCoord1hvNV\0"
+	"glTexCoord1i\0"
+	"glTexCoord1iv\0"
+	"glTexCoord1s\0"
+	"glTexCoord1sv\0"
+	"glTexCoord1xOES\0"
+	"glTexCoord1xvOES\0"
+	"glTexCoord2bOES\0"
+	"glTexCoord2bvOES\0"
+	"glTexCoord2d\0"
+	"glTexCoord2dv\0"
+	"glTexCoord2f\0"
+	"glTexCoord2fColor3fVertex3fSUN\0"
+	"glTexCoord2fColor3fVertex3fvSUN\0"
+	"glTexCoord2fColor4fNormal3fVertex3fSUN\0"
+	"glTexCoord2fColor4fNormal3fVertex3fvSUN\0"
+	"glTexCoord2fColor4ubVertex3fSUN\0"
+	"glTexCoord2fColor4ubVertex3fvSUN\0"
+	"glTexCoord2fNormal3fVertex3fSUN\0"
+	"glTexCoord2fNormal3fVertex3fvSUN\0"
+	"glTexCoord2fVertex3fSUN\0"
+	"glTexCoord2fVertex3fvSUN\0"
+	"glTexCoord2fv\0"
+	"glTexCoord2hNV\0"
+	"glTexCoord2hvNV\0"
+	"glTexCoord2i\0"
+	"glTexCoord2iv\0"
+	"glTexCoord2s\0"
+	"glTexCoord2sv\0"
+	"glTexCoord2xOES\0"
+	"glTexCoord2xvOES\0"
+	"glTexCoord3bOES\0"
+	"glTexCoord3bvOES\0"
+	"glTexCoord3d\0"
+	"glTexCoord3dv\0"
+	"glTexCoord3f\0"
+	"glTexCoord3fv\0"
+	"glTexCoord3hNV\0"
+	"glTexCoord3hvNV\0"
+	"glTexCoord3i\0"
+	"glTexCoord3iv\0"
+	"glTexCoord3s\0"
+	"glTexCoord3sv\0"
+	"glTexCoord3xOES\0"
+	"glTexCoord3xvOES\0"
+	"glTexCoord4bOES\0"
+	"glTexCoord4bvOES\0"
+	"glTexCoord4d\0"
+	"glTexCoord4dv\0"
+	"glTexCoord4f\0"
+	"glTexCoord4fColor4fNormal3fVertex4fSUN\0"
+	"glTexCoord4fColor4fNormal3fVertex4fvSUN\0"
+	"glTexCoord4fVertex4fSUN\0"
+	"glTexCoord4fVertex4fvSUN\0"
+	"glTexCoord4fv\0"
+	"glTexCoord4hNV\0"
+	"glTexCoord4hvNV\0"
+	"glTexCoord4i\0"
+	"glTexCoord4iv\0"
+	"glTexCoord4s\0"
+	"glTexCoord4sv\0"
+	"glTexCoord4xOES\0"
+	"glTexCoord4xvOES\0"
+	"glTexCoordFormatNV\0"
+	"glTexCoordP1ui\0"
+	"glTexCoordP1uiv\0"
+	"glTexCoordP2ui\0"
+	"glTexCoordP2uiv\0"
+	"glTexCoordP3ui\0"
+	"glTexCoordP3uiv\0"
+	"glTexCoordP4ui\0"
+	"glTexCoordP4uiv\0"
+	"glTexCoordPointer\0"
+	"glTexCoordPointerEXT\0"
+	"glTexCoordPointerListIBM\0"
+	"glTexCoordPointervINTEL\0"
+	"glTexEnvf\0"
+	"glTexEnvfv\0"
+	"glTexEnvi\0"
+	"glTexEnviv\0"
+	"glTexEnvxOES\0"
+	"glTexEnvxvOES\0"
+	"glTexFilterFuncSGIS\0"
+	"glTexGend\0"
+	"glTexGendv\0"
+	"glTexGenf\0"
+	"glTexGenfv\0"
+	"glTexGeni\0"
+	"glTexGeniv\0"
+	"glTexGenxOES\0"
+	"glTexGenxvOES\0"
+	"glTexImage1D\0"
+	"glTexImage2D\0"
+	"glTexImage2DMultisample\0"
+	"glTexImage2DMultisampleCoverageNV\0"
+	"glTexImage3D\0"
+	"glTexImage3DEXT\0"
+	"glTexImage3DMultisample\0"
+	"glTexImage3DMultisampleCoverageNV\0"
+	"glTexImage4DSGIS\0"
+	"glTexPageCommitmentARB\0"
+	"glTexParameterIiv\0"
+	"glTexParameterIivEXT\0"
+	"glTexParameterIuiv\0"
+	"glTexParameterIuivEXT\0"
+	"glTexParameterf\0"
+	"glTexParameterfv\0"
+	"glTexParameteri\0"
+	"glTexParameteriv\0"
+	"glTexParameterxOES\0"
+	"glTexParameterxvOES\0"
+	"glTexRenderbufferNV\0"
+	"glTexStorage1D\0"
+	"glTexStorage1DEXT\0"
+	"glTexStorage2D\0"
+	"glTexStorage2DEXT\0"
+	"glTexStorage2DMultisample\0"
+	"glTexStorage3D\0"
+	"glTexStorage3DEXT\0"
+	"glTexStorage3DMultisample\0"
+	"glTexStorageMem1DEXT\0"
+	"glTexStorageMem2DEXT\0"
+	"glTexStorageMem2DMultisampleEXT\0"
+	"glTexStorageMem3DEXT\0"
+	"glTexStorageMem3DMultisampleEXT\0"
+	"glTexStorageSparseAMD\0"
+	"glTexSubImage1D\0"
+	"glTexSubImage1DEXT\0"
+	"glTexSubImage2D\0"
+	"glTexSubImage2DEXT\0"
+	"glTexSubImage3D\0"
+	"glTexSubImage3DEXT\0"
+	"glTexSubImage4DSGIS\0"
+	"glTextureAttachMemoryNV\0"
+	"glTextureBarrier\0"
+	"glTextureBarrierNV\0"
+	"glTextureBuffer\0"
+	"glTextureBufferEXT\0"
+	"glTextureBufferRange\0"
+	"glTextureBufferRangeEXT\0"
+	"glTextureColorMaskSGIS\0"
+	"glTextureImage1DEXT\0"
+	"glTextureImage2DEXT\0"
+	"glTextureImage2DMultisampleCoverageNV\0"
+	"glTextureImage2DMultisampleNV\0"
+	"glTextureImage3DEXT\0"
+	"glTextureImage3DMultisampleCoverageNV\0"
+	"glTextureImage3DMultisampleNV\0"
+	"glTextureLightEXT\0"
+	"glTextureMaterialEXT\0"
+	"glTextureNormalEXT\0"
+	"glTexturePageCommitmentEXT\0"
+	"glTextureParameterIiv\0"
+	"glTextureParameterIivEXT\0"
+	"glTextureParameterIuiv\0"
+	"glTextureParameterIuivEXT\0"
+	"glTextureParameterf\0"
+	"glTextureParameterfEXT\0"
+	"glTextureParameterfv\0"
+	"glTextureParameterfvEXT\0"
+	"glTextureParameteri\0"
+	"glTextureParameteriEXT\0"
+	"glTextureParameteriv\0"
+	"glTextureParameterivEXT\0"
+	"glTextureRangeAPPLE\0"
+	"glTextureRenderbufferEXT\0"
+	"glTextureStorage1D\0"
+	"glTextureStorage1DEXT\0"
+	"glTextureStorage2D\0"
+	"glTextureStorage2DEXT\0"
+	"glTextureStorage2DMultisample\0"
+	"glTextureStorage2DMultisampleEXT\0"
+	"glTextureStorage3D\0"
+	"glTextureStorage3DEXT\0"
+	"glTextureStorage3DMultisample\0"
+	"glTextureStorage3DMultisampleEXT\0"
+	"glTextureStorageMem1DEXT\0"
+	"glTextureStorageMem2DEXT\0"
+	"glTextureStorageMem2DMultisampleEXT\0"
+	"glTextureStorageMem3DEXT\0"
+	"glTextureStorageMem3DMultisampleEXT\0"
+	"glTextureStorageSparseAMD\0"
+	"glTextureSubImage1D\0"
+	"glTextureSubImage1DEXT\0"
+	"glTextureSubImage2D\0"
+	"glTextureSubImage2DEXT\0"
+	"glTextureSubImage3D\0"
+	"glTextureSubImage3DEXT\0"
+	"glTextureView\0"
+	"glTrackMatrixNV\0"
+	"glTransformFeedbackAttribsNV\0"
+	"glTransformFeedbackBufferBase\0"
+	"glTransformFeedbackBufferRange\0"
+	"glTransformFeedbackStreamAttribsNV\0"
+	"glTransformFeedbackVaryings\0"
+	"glTransformFeedbackVaryingsEXT\0"
+	"glTransformFeedbackVaryingsNV\0"
+	"glTransformPathNV\0"
+	"glTranslated\0"
+	"glTranslatef\0"
+	"glTranslatexOES\0"
+	"glUniform1d\0"
+	"glUniform1dv\0"
+	"glUniform1f\0"
+	"glUniform1fARB\0"
+	"glUniform1fv\0"
+	"glUniform1fvARB\0"
+	"glUniform1i\0"
+	"glUniform1i64ARB\0"
+	"glUniform1i64NV\0"
+	"glUniform1i64vARB\0"
+	"glUniform1i64vNV\0"
+	"glUniform1iARB\0"
+	"glUniform1iv\0"
+	"glUniform1ivARB\0"
+	"glUniform1ui\0"
+	"glUniform1ui64ARB\0"
+	"glUniform1ui64NV\0"
+	"glUniform1ui64vARB\0"
+	"glUniform1ui64vNV\0"
+	"glUniform1uiEXT\0"
+	"glUniform1uiv\0"
+	"glUniform1uivEXT\0"
+	"glUniform2d\0"
+	"glUniform2dv\0"
+	"glUniform2f\0"
+	"glUniform2fARB\0"
+	"glUniform2fv\0"
+	"glUniform2fvARB\0"
+	"glUniform2i\0"
+	"glUniform2i64ARB\0"
+	"glUniform2i64NV\0"
+	"glUniform2i64vARB\0"
+	"glUniform2i64vNV\0"
+	"glUniform2iARB\0"
+	"glUniform2iv\0"
+	"glUniform2ivARB\0"
+	"glUniform2ui\0"
+	"glUniform2ui64ARB\0"
+	"glUniform2ui64NV\0"
+	"glUniform2ui64vARB\0"
+	"glUniform2ui64vNV\0"
+	"glUniform2uiEXT\0"
+	"glUniform2uiv\0"
+	"glUniform2uivEXT\0"
+	"glUniform3d\0"
+	"glUniform3dv\0"
+	"glUniform3f\0"
+	"glUniform3fARB\0"
+	"glUniform3fv\0"
+	"glUniform3fvARB\0"
+	"glUniform3i\0"
+	"glUniform3i64ARB\0"
+	"glUniform3i64NV\0"
+	"glUniform3i64vARB\0"
+	"glUniform3i64vNV\0"
+	"glUniform3iARB\0"
+	"glUniform3iv\0"
+	"glUniform3ivARB\0"
+	"glUniform3ui\0"
+	"glUniform3ui64ARB\0"
+	"glUniform3ui64NV\0"
+	"glUniform3ui64vARB\0"
+	"glUniform3ui64vNV\0"
+	"glUniform3uiEXT\0"
+	"glUniform3uiv\0"
+	"glUniform3uivEXT\0"
+	"glUniform4d\0"
+	"glUniform4dv\0"
+	"glUniform4f\0"
+	"glUniform4fARB\0"
+	"glUniform4fv\0"
+	"glUniform4fvARB\0"
+	"glUniform4i\0"
+	"glUniform4i64ARB\0"
+	"glUniform4i64NV\0"
+	"glUniform4i64vARB\0"
+	"glUniform4i64vNV\0"
+	"glUniform4iARB\0"
+	"glUniform4iv\0"
+	"glUniform4ivARB\0"
+	"glUniform4ui\0"
+	"glUniform4ui64ARB\0"
+	"glUniform4ui64NV\0"
+	"glUniform4ui64vARB\0"
+	"glUniform4ui64vNV\0"
+	"glUniform4uiEXT\0"
+	"glUniform4uiv\0"
+	"glUniform4uivEXT\0"
+	"glUniformBlockBinding\0"
+	"glUniformBufferEXT\0"
+	"glUniformHandleui64ARB\0"
+	"glUniformHandleui64NV\0"
+	"glUniformHandleui64vARB\0"
+	"glUniformHandleui64vNV\0"
+	"glUniformMatrix2dv\0"
+	"glUniformMatrix2fv\0"
+	"glUniformMatrix2fvARB\0"
+	"glUniformMatrix2x3dv\0"
+	"glUniformMatrix2x3fv\0"
+	"glUniformMatrix2x4dv\0"
+	"glUniformMatrix2x4fv\0"
+	"glUniformMatrix3dv\0"
+	"glUniformMatrix3fv\0"
+	"glUniformMatrix3fvARB\0"
+	"glUniformMatrix3x2dv\0"
+	"glUniformMatrix3x2fv\0"
+	"glUniformMatrix3x4dv\0"
+	"glUniformMatrix3x4fv\0"
+	"glUniformMatrix4dv\0"
+	"glUniformMatrix4fv\0"
+	"glUniformMatrix4fvARB\0"
+	"glUniformMatrix4x2dv\0"
+	"glUniformMatrix4x2fv\0"
+	"glUniformMatrix4x3dv\0"
+	"glUniformMatrix4x3fv\0"
+	"glUniformSubroutinesuiv\0"
+	"glUniformui64NV\0"
+	"glUniformui64vNV\0"
+	"glUnlockArraysEXT\0"
+	"glUnmapBuffer\0"
+	"glUnmapBufferARB\0"
+	"glUnmapNamedBuffer\0"
+	"glUnmapNamedBufferEXT\0"
+	"glUnmapObjectBufferATI\0"
+	"glUnmapTexture2DINTEL\0"
+	"glUpdateObjectBufferATI\0"
+	"glUploadGpuMaskNVX\0"
+	"glUseProgram\0"
+	"glUseProgramObjectARB\0"
+	"glUseProgramStages\0"
+	"glUseShaderProgramEXT\0"
+	"glVDPAUFiniNV\0"
+	"glVDPAUGetSurfaceivNV\0"
+	"glVDPAUInitNV\0"
+	"glVDPAUIsSurfaceNV\0"
+	"glVDPAUMapSurfacesNV\0"
+	"glVDPAURegisterOutputSurfaceNV\0"
+	"glVDPAURegisterVideoSurfaceNV\0"
+	"glVDPAURegisterVideoSurfaceWithPictureStructureNV\0"
+	"glVDPAUSurfaceAccessNV\0"
+	"glVDPAUUnmapSurfacesNV\0"
+	"glVDPAUUnregisterSurfaceNV\0"
+	"glValidateProgram\0"
+	"glValidateProgramARB\0"
+	"glValidateProgramPipeline\0"
+	"glVariantArrayObjectATI\0"
+	"glVariantPointerEXT\0"
+	"glVariantbvEXT\0"
+	"glVariantdvEXT\0"
+	"glVariantfvEXT\0"
+	"glVariantivEXT\0"
+	"glVariantsvEXT\0"
+	"glVariantubvEXT\0"
+	"glVariantuivEXT\0"
+	"glVariantusvEXT\0"
+	"glVertex2bOES\0"
+	"glVertex2bvOES\0"
+	"glVertex2d\0"
+	"glVertex2dv\0"
+	"glVertex2f\0"
+	"glVertex2fv\0"
+	"glVertex2hNV\0"
+	"glVertex2hvNV\0"
+	"glVertex2i\0"
+	"glVertex2iv\0"
+	"glVertex2s\0"
+	"glVertex2sv\0"
+	"glVertex2xOES\0"
+	"glVertex2xvOES\0"
+	"glVertex3bOES\0"
+	"glVertex3bvOES\0"
+	"glVertex3d\0"
+	"glVertex3dv\0"
+	"glVertex3f\0"
+	"glVertex3fv\0"
+	"glVertex3hNV\0"
+	"glVertex3hvNV\0"
+	"glVertex3i\0"
+	"glVertex3iv\0"
+	"glVertex3s\0"
+	"glVertex3sv\0"
+	"glVertex3xOES\0"
+	"glVertex3xvOES\0"
+	"glVertex4bOES\0"
+	"glVertex4bvOES\0"
+	"glVertex4d\0"
+	"glVertex4dv\0"
+	"glVertex4f\0"
+	"glVertex4fv\0"
+	"glVertex4hNV\0"
+	"glVertex4hvNV\0"
+	"glVertex4i\0"
+	"glVertex4iv\0"
+	"glVertex4s\0"
+	"glVertex4sv\0"
+	"glVertex4xOES\0"
+	"glVertex4xvOES\0"
+	"glVertexArrayAttribBinding\0"
+	"glVertexArrayAttribFormat\0"
+	"glVertexArrayAttribIFormat\0"
+	"glVertexArrayAttribLFormat\0"
+	"glVertexArrayBindVertexBufferEXT\0"
+	"glVertexArrayBindingDivisor\0"
+	"glVertexArrayColorOffsetEXT\0"
+	"glVertexArrayEdgeFlagOffsetEXT\0"
+	"glVertexArrayElementBuffer\0"
+	"glVertexArrayFogCoordOffsetEXT\0"
+	"glVertexArrayIndexOffsetEXT\0"
+	"glVertexArrayMultiTexCoordOffsetEXT\0"
+	"glVertexArrayNormalOffsetEXT\0"
+	"glVertexArrayParameteriAPPLE\0"
+	"glVertexArrayRangeAPPLE\0"
+	"glVertexArrayRangeNV\0"
+	"glVertexArraySecondaryColorOffsetEXT\0"
+	"glVertexArrayTexCoordOffsetEXT\0"
+	"glVertexArrayVertexAttribBindingEXT\0"
+	"glVertexArrayVertexAttribDivisorEXT\0"
+	"glVertexArrayVertexAttribFormatEXT\0"
+	"glVertexArrayVertexAttribIFormatEXT\0"
+	"glVertexArrayVertexAttribIOffsetEXT\0"
+	"glVertexArrayVertexAttribLFormatEXT\0"
+	"glVertexArrayVertexAttribLOffsetEXT\0"
+	"glVertexArrayVertexAttribOffsetEXT\0"
+	"glVertexArrayVertexBindingDivisorEXT\0"
+	"glVertexArrayVertexBuffer\0"
+	"glVertexArrayVertexBuffers\0"
+	"glVertexArrayVertexOffsetEXT\0"
+	"glVertexAttrib1d\0"
+	"glVertexAttrib1dARB\0"
+	"glVertexAttrib1dNV\0"
+	"glVertexAttrib1dv\0"
+	"glVertexAttrib1dvARB\0"
+	"glVertexAttrib1dvNV\0"
+	"glVertexAttrib1f\0"
+	"glVertexAttrib1fARB\0"
+	"glVertexAttrib1fNV\0"
+	"glVertexAttrib1fv\0"
+	"glVertexAttrib1fvARB\0"
+	"glVertexAttrib1fvNV\0"
+	"glVertexAttrib1hNV\0"
+	"glVertexAttrib1hvNV\0"
+	"glVertexAttrib1s\0"
+	"glVertexAttrib1sARB\0"
+	"glVertexAttrib1sNV\0"
+	"glVertexAttrib1sv\0"
+	"glVertexAttrib1svARB\0"
+	"glVertexAttrib1svNV\0"
+	"glVertexAttrib2d\0"
+	"glVertexAttrib2dARB\0"
+	"glVertexAttrib2dNV\0"
+	"glVertexAttrib2dv\0"
+	"glVertexAttrib2dvARB\0"
+	"glVertexAttrib2dvNV\0"
+	"glVertexAttrib2f\0"
+	"glVertexAttrib2fARB\0"
+	"glVertexAttrib2fNV\0"
+	"glVertexAttrib2fv\0"
+	"glVertexAttrib2fvARB\0"
+	"glVertexAttrib2fvNV\0"
+	"glVertexAttrib2hNV\0"
+	"glVertexAttrib2hvNV\0"
+	"glVertexAttrib2s\0"
+	"glVertexAttrib2sARB\0"
+	"glVertexAttrib2sNV\0"
+	"glVertexAttrib2sv\0"
+	"glVertexAttrib2svARB\0"
+	"glVertexAttrib2svNV\0"
+	"glVertexAttrib3d\0"
+	"glVertexAttrib3dARB\0"
+	"glVertexAttrib3dNV\0"
+	"glVertexAttrib3dv\0"
+	"glVertexAttrib3dvARB\0"
+	"glVertexAttrib3dvNV\0"
+	"glVertexAttrib3f\0"
+	"glVertexAttrib3fARB\0"
+	"glVertexAttrib3fNV\0"
+	"glVertexAttrib3fv\0"
+	"glVertexAttrib3fvARB\0"
+	"glVertexAttrib3fvNV\0"
+	"glVertexAttrib3hNV\0"
+	"glVertexAttrib3hvNV\0"
+	"glVertexAttrib3s\0"
+	"glVertexAttrib3sARB\0"
+	"glVertexAttrib3sNV\0"
+	"glVertexAttrib3sv\0"
+	"glVertexAttrib3svARB\0"
+	"glVertexAttrib3svNV\0"
+	"glVertexAttrib4Nbv\0"
+	"glVertexAttrib4NbvARB\0"
+	"glVertexAttrib4Niv\0"
+	"glVertexAttrib4NivARB\0"
+	"glVertexAttrib4Nsv\0"
+	"glVertexAttrib4NsvARB\0"
+	"glVertexAttrib4Nub\0"
+	"glVertexAttrib4NubARB\0"
+	"glVertexAttrib4Nubv\0"
+	"glVertexAttrib4NubvARB\0"
+	"glVertexAttrib4Nuiv\0"
+	"glVertexAttrib4NuivARB\0"
+	"glVertexAttrib4Nusv\0"
+	"glVertexAttrib4NusvARB\0"
+	"glVertexAttrib4bv\0"
+	"glVertexAttrib4bvARB\0"
+	"glVertexAttrib4d\0"
+	"glVertexAttrib4dARB\0"
+	"glVertexAttrib4dNV\0"
+	"glVertexAttrib4dv\0"
+	"glVertexAttrib4dvARB\0"
+	"glVertexAttrib4dvNV\0"
+	"glVertexAttrib4f\0"
+	"glVertexAttrib4fARB\0"
+	"glVertexAttrib4fNV\0"
+	"glVertexAttrib4fv\0"
+	"glVertexAttrib4fvARB\0"
+	"glVertexAttrib4fvNV\0"
+	"glVertexAttrib4hNV\0"
+	"glVertexAttrib4hvNV\0"
+	"glVertexAttrib4iv\0"
+	"glVertexAttrib4ivARB\0"
+	"glVertexAttrib4s\0"
+	"glVertexAttrib4sARB\0"
+	"glVertexAttrib4sNV\0"
+	"glVertexAttrib4sv\0"
+	"glVertexAttrib4svARB\0"
+	"glVertexAttrib4svNV\0"
+	"glVertexAttrib4ubNV\0"
+	"glVertexAttrib4ubv\0"
+	"glVertexAttrib4ubvARB\0"
+	"glVertexAttrib4ubvNV\0"
+	"glVertexAttrib4uiv\0"
+	"glVertexAttrib4uivARB\0"
+	"glVertexAttrib4usv\0"
+	"glVertexAttrib4usvARB\0"
+	"glVertexAttribArrayObjectATI\0"
+	"glVertexAttribBinding\0"
+	"glVertexAttribDivisor\0"
+	"glVertexAttribDivisorARB\0"
+	"glVertexAttribFormat\0"
+	"glVertexAttribFormatNV\0"
+	"glVertexAttribI1i\0"
+	"glVertexAttribI1iEXT\0"
+	"glVertexAttribI1iv\0"
+	"glVertexAttribI1ivEXT\0"
+	"glVertexAttribI1ui\0"
+	"glVertexAttribI1uiEXT\0"
+	"glVertexAttribI1uiv\0"
+	"glVertexAttribI1uivEXT\0"
+	"glVertexAttribI2i\0"
+	"glVertexAttribI2iEXT\0"
+	"glVertexAttribI2iv\0"
+	"glVertexAttribI2ivEXT\0"
+	"glVertexAttribI2ui\0"
+	"glVertexAttribI2uiEXT\0"
+	"glVertexAttribI2uiv\0"
+	"glVertexAttribI2uivEXT\0"
+	"glVertexAttribI3i\0"
+	"glVertexAttribI3iEXT\0"
+	"glVertexAttribI3iv\0"
+	"glVertexAttribI3ivEXT\0"
+	"glVertexAttribI3ui\0"
+	"glVertexAttribI3uiEXT\0"
+	"glVertexAttribI3uiv\0"
+	"glVertexAttribI3uivEXT\0"
+	"glVertexAttribI4bv\0"
+	"glVertexAttribI4bvEXT\0"
+	"glVertexAttribI4i\0"
+	"glVertexAttribI4iEXT\0"
+	"glVertexAttribI4iv\0"
+	"glVertexAttribI4ivEXT\0"
+	"glVertexAttribI4sv\0"
+	"glVertexAttribI4svEXT\0"
+	"glVertexAttribI4ubv\0"
+	"glVertexAttribI4ubvEXT\0"
+	"glVertexAttribI4ui\0"
+	"glVertexAttribI4uiEXT\0"
+	"glVertexAttribI4uiv\0"
+	"glVertexAttribI4uivEXT\0"
+	"glVertexAttribI4usv\0"
+	"glVertexAttribI4usvEXT\0"
+	"glVertexAttribIFormat\0"
+	"glVertexAttribIFormatNV\0"
+	"glVertexAttribIPointer\0"
+	"glVertexAttribIPointerEXT\0"
+	"glVertexAttribL1d\0"
+	"glVertexAttribL1dEXT\0"
+	"glVertexAttribL1dv\0"
+	"glVertexAttribL1dvEXT\0"
+	"glVertexAttribL1i64NV\0"
+	"glVertexAttribL1i64vNV\0"
+	"glVertexAttribL1ui64ARB\0"
+	"glVertexAttribL1ui64NV\0"
+	"glVertexAttribL1ui64vARB\0"
+	"glVertexAttribL1ui64vNV\0"
+	"glVertexAttribL2d\0"
+	"glVertexAttribL2dEXT\0"
+	"glVertexAttribL2dv\0"
+	"glVertexAttribL2dvEXT\0"
+	"glVertexAttribL2i64NV\0"
+	"glVertexAttribL2i64vNV\0"
+	"glVertexAttribL2ui64NV\0"
+	"glVertexAttribL2ui64vNV\0"
+	"glVertexAttribL3d\0"
+	"glVertexAttribL3dEXT\0"
+	"glVertexAttribL3dv\0"
+	"glVertexAttribL3dvEXT\0"
+	"glVertexAttribL3i64NV\0"
+	"glVertexAttribL3i64vNV\0"
+	"glVertexAttribL3ui64NV\0"
+	"glVertexAttribL3ui64vNV\0"
+	"glVertexAttribL4d\0"
+	"glVertexAttribL4dEXT\0"
+	"glVertexAttribL4dv\0"
+	"glVertexAttribL4dvEXT\0"
+	"glVertexAttribL4i64NV\0"
+	"glVertexAttribL4i64vNV\0"
+	"glVertexAttribL4ui64NV\0"
+	"glVertexAttribL4ui64vNV\0"
+	"glVertexAttribLFormat\0"
+	"glVertexAttribLFormatNV\0"
+	"glVertexAttribLPointer\0"
+	"glVertexAttribLPointerEXT\0"
+	"glVertexAttribP1ui\0"
+	"glVertexAttribP1uiv\0"
+	"glVertexAttribP2ui\0"
+	"glVertexAttribP2uiv\0"
+	"glVertexAttribP3ui\0"
+	"glVertexAttribP3uiv\0"
+	"glVertexAttribP4ui\0"
+	"glVertexAttribP4uiv\0"
+	"glVertexAttribParameteriAMD\0"
+	"glVertexAttribPointer\0"
+	"glVertexAttribPointerARB\0"
+	"glVertexAttribPointerNV\0"
+	"glVertexAttribs1dvNV\0"
+	"glVertexAttribs1fvNV\0"
+	"glVertexAttribs1hvNV\0"
+	"glVertexAttribs1svNV\0"
+	"glVertexAttribs2dvNV\0"
+	"glVertexAttribs2fvNV\0"
+	"glVertexAttribs2hvNV\0"
+	"glVertexAttribs2svNV\0"
+	"glVertexAttribs3dvNV\0"
+	"glVertexAttribs3fvNV\0"
+	"glVertexAttribs3hvNV\0"
+	"glVertexAttribs3svNV\0"
+	"glVertexAttribs4dvNV\0"
+	"glVertexAttribs4fvNV\0"
+	"glVertexAttribs4hvNV\0"
+	"glVertexAttribs4svNV\0"
+	"glVertexAttribs4ubvNV\0"
+	"glVertexBindingDivisor\0"
+	"glVertexBlendARB\0"
+	"glVertexBlendEnvfATI\0"
+	"glVertexBlendEnviATI\0"
+	"glVertexFormatNV\0"
+	"glVertexP2ui\0"
+	"glVertexP2uiv\0"
+	"glVertexP3ui\0"
+	"glVertexP3uiv\0"
+	"glVertexP4ui\0"
+	"glVertexP4uiv\0"
+	"glVertexPointer\0"
+	"glVertexPointerEXT\0"
+	"glVertexPointerListIBM\0"
+	"glVertexPointervINTEL\0"
+	"glVertexStream1dATI\0"
+	"glVertexStream1dvATI\0"
+	"glVertexStream1fATI\0"
+	"glVertexStream1fvATI\0"
+	"glVertexStream1iATI\0"
+	"glVertexStream1ivATI\0"
+	"glVertexStream1sATI\0"
+	"glVertexStream1svATI\0"
+	"glVertexStream2dATI\0"
+	"glVertexStream2dvATI\0"
+	"glVertexStream2fATI\0"
+	"glVertexStream2fvATI\0"
+	"glVertexStream2iATI\0"
+	"glVertexStream2ivATI\0"
+	"glVertexStream2sATI\0"
+	"glVertexStream2svATI\0"
+	"glVertexStream3dATI\0"
+	"glVertexStream3dvATI\0"
+	"glVertexStream3fATI\0"
+	"glVertexStream3fvATI\0"
+	"glVertexStream3iATI\0"
+	"glVertexStream3ivATI\0"
+	"glVertexStream3sATI\0"
+	"glVertexStream3svATI\0"
+	"glVertexStream4dATI\0"
+	"glVertexStream4dvATI\0"
+	"glVertexStream4fATI\0"
+	"glVertexStream4fvATI\0"
+	"glVertexStream4iATI\0"
+	"glVertexStream4ivATI\0"
+	"glVertexStream4sATI\0"
+	"glVertexStream4svATI\0"
+	"glVertexWeightPointerEXT\0"
+	"glVertexWeightfEXT\0"
+	"glVertexWeightfvEXT\0"
+	"glVertexWeighthNV\0"
+	"glVertexWeighthvNV\0"
+	"glVideoCaptureNV\0"
+	"glVideoCaptureStreamParameterdvNV\0"
+	"glVideoCaptureStreamParameterfvNV\0"
+	"glVideoCaptureStreamParameterivNV\0"
+	"glViewport\0"
+	"glViewportArrayv\0"
+	"glViewportIndexedf\0"
+	"glViewportIndexedfv\0"
+	"glViewportPositionWScaleNV\0"
+	"glViewportSwizzleNV\0"
+	"glWaitSemaphoreEXT\0"
+	"glWaitSemaphoreui64NVX\0"
+	"glWaitSync\0"
+	"glWaitVkSemaphoreNV\0"
+	"glWeightPathsNV\0"
+	"glWeightPointerARB\0"
+	"glWeightbvARB\0"
+	"glWeightdvARB\0"
+	"glWeightfvARB\0"
+	"glWeightivARB\0"
+	"glWeightsvARB\0"
+	"glWeightubvARB\0"
+	"glWeightuivARB\0"
+	"glWeightusvARB\0"
+	"glWindowPos2d\0"
+	"glWindowPos2dARB\0"
+	"glWindowPos2dMESA\0"
+	"glWindowPos2dv\0"
+	"glWindowPos2dvARB\0"
+	"glWindowPos2dvMESA\0"
+	"glWindowPos2f\0"
+	"glWindowPos2fARB\0"
+	"glWindowPos2fMESA\0"
+	"glWindowPos2fv\0"
+	"glWindowPos2fvARB\0"
+	"glWindowPos2fvMESA\0"
+	"glWindowPos2i\0"
+	"glWindowPos2iARB\0"
+	"glWindowPos2iMESA\0"
+	"glWindowPos2iv\0"
+	"glWindowPos2ivARB\0"
+	"glWindowPos2ivMESA\0"
+	"glWindowPos2s\0"
+	"glWindowPos2sARB\0"
+	"glWindowPos2sMESA\0"
+	"glWindowPos2sv\0"
+	"glWindowPos2svARB\0"
+	"glWindowPos2svMESA\0"
+	"glWindowPos3d\0"
+	"glWindowPos3dARB\0"
+	"glWindowPos3dMESA\0"
+	"glWindowPos3dv\0"
+	"glWindowPos3dvARB\0"
+	"glWindowPos3dvMESA\0"
+	"glWindowPos3f\0"
+	"glWindowPos3fARB\0"
+	"glWindowPos3fMESA\0"
+	"glWindowPos3fv\0"
+	"glWindowPos3fvARB\0"
+	"glWindowPos3fvMESA\0"
+	"glWindowPos3i\0"
+	"glWindowPos3iARB\0"
+	"glWindowPos3iMESA\0"
+	"glWindowPos3iv\0"
+	"glWindowPos3ivARB\0"
+	"glWindowPos3ivMESA\0"
+	"glWindowPos3s\0"
+	"glWindowPos3sARB\0"
+	"glWindowPos3sMESA\0"
+	"glWindowPos3sv\0"
+	"glWindowPos3svARB\0"
+	"glWindowPos3svMESA\0"
+	"glWindowPos4dMESA\0"
+	"glWindowPos4dvMESA\0"
+	"glWindowPos4fMESA\0"
+	"glWindowPos4fvMESA\0"
+	"glWindowPos4iMESA\0"
+	"glWindowPos4ivMESA\0"
+	"glWindowPos4sMESA\0"
+	"glWindowPos4svMESA\0"
+	"glWindowRectanglesEXT\0"
+	"glWriteMaskEXT\0";
 
 static const struct emu_hl_type_layout arm64_types[] = {
 	{ 0, 0 }, { 0, 0 }, { 4, 4 }, { 4, 4 }, { 0, 0 }, { 4, 4 },
@@ -4048,7 +7723,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 const struct emu_hl_library emu_hl_lib_GL = {
 	"GL", "libGL.so.1",
 	types, sizeof(types) / sizeof(types[0]),
-	fields, params, anns,
+	fields, params, anns, strings,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),
 	named, 0,
 	&darwin_arm64,

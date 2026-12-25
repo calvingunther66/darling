@@ -42,37 +42,50 @@ enum { T_VOID, T_INT, T_CHAR, T_PCHAR, T_T, T_PT, T_S, T_PS, T_CB, T_COUNT };
 
 #define SZ(i386, host, ppc) { i386, host, ppc }
 // not flagged as the same bytes for a ppc guest: its integers are big-endian
-#define INT_TYPE { .kind = EMU_HL_SINT, .flags = EMU_HL_F_SAME, .size = SZ(4, 4, 4), .align = SZ(4, 4, 4), .name = "int" }
+#define INT_TYPE { .kind = EMU_HL_SINT, .flags = EMU_HL_F_SAME, .size = SZ(4, 4, 4), .align = SZ(4, 4, 4), .name = S_INT }
+
+// The names of the description, as offsets into its strings (emu_hl_str_t)
+enum {
+	S_INT = 1, S_VOID = S_INT + sizeof("int"), S_CHAR = S_VOID + sizeof("void"),
+	S_CHAR_PTR = S_CHAR + sizeof("char"), S_STRUCT_T = S_CHAR_PTR + sizeof("char *"),
+	S_STRUCT_T_PTR = S_STRUCT_T + sizeof("struct T"), S_STRUCT_S = S_STRUCT_T_PTR + sizeof("struct T *"),
+	S_STRUCT_S_PTR = S_STRUCT_S + sizeof("struct S"), S_CB_S = S_STRUCT_S_PTR + sizeof("struct S *"),
+	S_A = S_CB_S + sizeof("cb_s"), S_B = S_A + sizeof("a"), S_P = S_B + sizeof("b"), S_S = S_P + sizeof("p"),
+	S_N = S_S + sizeof("s"),
+};
+static const char g_strings[] = "\0"
+	"int\0" "void\0" "char\0" "char *\0" "struct T\0" "struct T *\0" "struct S\0" "struct S *\0" "cb_s\0" "a\0"
+	"b\0" "p\0" "s\0" "n\0";
 
 static const struct emu_hl_type g_types[T_COUNT] = {
-	[T_VOID] = { .kind = EMU_HL_VOID, .name = "void" },
+	[T_VOID] = { .kind = EMU_HL_VOID, .name = S_VOID },
 	[T_INT] = INT_TYPE,
 	[T_CHAR] = { .kind = EMU_HL_SINT, .flags = EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32 | EMU_HL_F_CHAR, .size = SZ(1, 1, 1),
-		.align = SZ(1, 1, 1), .name = "char" },
-	[T_PCHAR] = { .kind = EMU_HL_POINTER, .ref = T_CHAR, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "char *" },
+		.align = SZ(1, 1, 1), .name = S_CHAR },
+	[T_PCHAR] = { .kind = EMU_HL_POINTER, .ref = T_CHAR, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = S_CHAR_PTR },
 	// struct T { int a, b; }: converted field by field
-	[T_T] = { .kind = EMU_HL_STRUCT, .first = 0, .count = 2, .size = SZ(8, 8, 8), .align = SZ(4, 4, 4), .name = "struct T" },
-	[T_PT] = { .kind = EMU_HL_POINTER, .ref = T_T, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "struct T *" },
+	[T_T] = { .kind = EMU_HL_STRUCT, .first = 0, .count = 2, .size = SZ(8, 8, 8), .align = SZ(4, 4, 4), .name = S_STRUCT_T },
+	[T_PT] = { .kind = EMU_HL_POINTER, .ref = T_T, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = S_STRUCT_T_PTR },
 	// struct S { struct T *p; char *s; int n; }
 	[T_S] = { .kind = EMU_HL_STRUCT, .first = 2, .count = 3, .size = SZ(12, 24, 12), .align = SZ(4, 8, 4),
-		.name = "struct S" },
-	[T_PS] = { .kind = EMU_HL_POINTER, .ref = T_S, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "struct S *" },
-	[T_CB] = { .kind = EMU_HL_FUNCTION, .ref = T_INT, .first = 0, .count = 1, .name = "cb_s" },
+		.name = S_STRUCT_S },
+	[T_PS] = { .kind = EMU_HL_POINTER, .ref = T_S, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = S_STRUCT_S_PTR },
+	[T_CB] = { .kind = EMU_HL_FUNCTION, .ref = T_INT, .first = 0, .count = 1, .name = S_CB_S },
 };
 
 static const struct emu_hl_field g_fields[] = {
-	{ .type = T_INT, .offset_bits = SZ(0, 0, 0), .name = "a" },
-	{ .type = T_INT, .offset_bits = SZ(32, 32, 32), .name = "b" },
-	{ .type = T_PT, .offset_bits = SZ(0, 0, 0), .name = "p" },
-	{ .type = T_PCHAR, .offset_bits = SZ(32, 64, 32), .name = "s" },
-	{ .type = T_INT, .offset_bits = SZ(64, 128, 64), .name = "n" },
+	{ .type = T_INT, .offset_bits = SZ(0, 0, 0), .name = S_A },
+	{ .type = T_INT, .offset_bits = SZ(32, 32, 32), .name = S_B },
+	{ .type = T_PT, .offset_bits = SZ(0, 0, 0), .name = S_P },
+	{ .type = T_PCHAR, .offset_bits = SZ(32, 64, 32), .name = S_S },
+	{ .type = T_INT, .offset_bits = SZ(64, 128, 64), .name = S_N },
 };
 
 static const uint16_t g_params[] = { T_PS };
 
 static const struct emu_hl_library g_lib = {
 	.name = "indeterminate_test", .soname = "libtest.so", .types = g_types, .ntypes = T_COUNT, .fields = g_fields,
-	.params = g_params,
+	.params = g_params, .strings = g_strings,
 };
 
 enum { FN_S = 0x1000 };

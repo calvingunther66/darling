@@ -80,6 +80,17 @@ static void run(const char* abi_name, int abi, int string_functions_wrap)
 	check(abi == EMU_HL_ABI_PPC32 ? sincos_stub == 0 && strstr(err, "pointer arguments") != NULL : sincos_stub != 0, what);
 }
 
+// Every row of a signature table has NUL-terminated strings that are not empty, and the rows are sorted by name
+static void check_sigs(const char* what, const struct emu_dlsym32_sig* sigs, size_t count)
+{
+	int ok = count != 0;
+	for (size_t i = 0; i < count; i++)
+		ok = ok && sigs[i].name[0] != '\0' && memchr(sigs[i].name, '\0', sizeof(sigs[i].name)) != NULL &&
+			memchr(sigs[i].sig, '\0', sizeof(sigs[i].sig)) != NULL && emu_dlsym32_sig_valid(sigs[i].sig) &&
+			(i == 0 || strcmp(sigs[i - 1].name, sigs[i].name) < 0);
+	check(ok, what);
+}
+
 int main(void)
 {
 	setvbuf(stdout, NULL, _IONBF, 0);
@@ -87,6 +98,11 @@ int main(void)
 		sig_is("sincos", "v:dpp"), "string arguments are s, pointers to other data stay p");
 	check(emu_dlsym32_sig_valid("i:ssi") && emu_dlsym32_sig_valid("p:siU") && !emu_dlsym32_sig_valid("i:xs") &&
 		!emu_dlsym32_sig_valid("s:i"), "s is a valid argument letter and not a result letter");
+	size_t count;
+	const struct emu_dlsym32_sig* sigs = emu_dlsym32_base_sigs(&count);
+	check_sigs("the rows of the C library's signatures are whole and sorted", sigs, count);
+	sigs = emu_dlsym32_gl_sigs(&count);
+	check_sigs("the rows of the GL signatures are whole and sorted", sigs, count);
 	run("i386", EMU_HL_ABI_I386, 1);
 	run("ppc32", EMU_HL_ABI_PPC32, 1);
 	if (failures) {
