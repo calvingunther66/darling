@@ -4,391 +4,391 @@
 #include "../../emu_hostlib.h"
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void)" },
-	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 2 */ { EMU_HL_FUNCTION, 0, 3, 0, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, const char *)" },
-	/* 3 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 4 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_struct_def *" },
-	/* 5 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const struct png_struct_def" },
-	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 8 */ { EMU_HL_FUNCTION, 0, 3, 2, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, struct png_color_struct *)" },
-	/* 9 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_color_struct *" },
-	/* 11 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 3, { 3, 3, 3 }, { 1, 1, 1 }, "struct png_color_struct" },
-	/* 12 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "unsigned char" },
-	/* 13 */ { EMU_HL_FUNCTION, 0, 14, 4, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(const struct png_struct_def *, unsigned long)" },
-	/* 14 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 15 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 16 */ { EMU_HL_FUNCTION, 0, 3, 6, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, const char *) __attribute__((noreturn))" },
-	/* 17 */ { EMU_HL_FUNCTION, 0, 3, 8, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_time_struct *, const struct tm *)" },
-	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_time_struct *" },
-	/* 19 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 3, 6, { 8, 8, 8 }, { 2, 2, 2 }, "struct png_time_struct" },
-	/* 20 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "unsigned short" },
-	/* 21 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct tm *" },
-	/* 22 */ { EMU_HL_STRUCT, 0, 0, 9, 11, { 44, 56, 44 }, { 4, 8, 4 }, "const struct tm" },
-	/* 23 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 24 */ { EMU_HL_FUNCTION, 0, 3, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_time_struct *, long)" },
-	/* 25 */ { EMU_HL_FUNCTION, 0, 6, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct png_struct_def *, const struct png_time_struct *)" },
-	/* 26 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_struct_def *" },
-	/* 27 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_time_struct *" },
-	/* 28 */ { EMU_HL_FUNCTION, 0, 9, 14, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (char *, const struct png_time_struct *)" },
-	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 30 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 31 */ { EMU_HL_FUNCTION, 0, 32, 16, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct png_info_def *(const struct png_struct_def *)" },
-	/* 32 */ { EMU_HL_POINTER, 0, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_info_def *" },
-	/* 33 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct png_info_def" },
-	/* 34 */ { EMU_HL_FUNCTION, 0, 26, 19, 4, { 0, 0, 0 }, { 0, 0, 0 }, "struct png_struct_def *(const char *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *))" },
-	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *, const char *)" },
-	/* 36 */ { EMU_HL_FUNCTION, 0, 3, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const char *)" },
-	/* 37 */ { EMU_HL_FUNCTION, 0, 26, 27, 7, { 0, 0, 0 }, { 0, 0, 0 }, "struct png_struct_def *(const char *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *), void *, void *(*)(struct png_struct_def *, unsigned long), void (*)(struct png_struct_def *, void *))" },
-	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *(*)(struct png_struct_def *, unsigned long)" },
-	/* 39 */ { EMU_HL_FUNCTION, 0, 14, 23, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct png_struct_def *, unsigned long)" },
-	/* 40 */ { EMU_HL_POINTER, 0, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *, void *)" },
-	/* 41 */ { EMU_HL_FUNCTION, 0, 3, 25, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *)" },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 3, 34, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, unsigned int)" },
-	/* 43 */ { EMU_HL_FUNCTION, 0, 3, 38, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def **)" },
-	/* 44 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_info_def **" },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 3, 40, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def **, struct png_info_def **, struct png_info_def **)" },
-	/* 46 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_struct_def **" },
-	/* 47 */ { EMU_HL_FUNCTION, 0, 3, 43, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def **, struct png_info_def **)" },
-	/* 48 */ { EMU_HL_FUNCTION, 0, 3, 45, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, void *)" },
-	/* 49 */ { EMU_HL_FUNCTION, 0, 3, 47, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned int, int)" },
-	/* 50 */ { EMU_HL_FUNCTION, 0, 1, 51, 9, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *, int *, int *, int *, int *, int *)" },
-	/* 51 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_info_def *" },
-	/* 52 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int *" },
-	/* 53 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 54 */ { EMU_HL_FUNCTION, 0, 1, 60, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_struct **, int *)" },
-	/* 55 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_color_struct **" },
-	/* 56 */ { EMU_HL_FUNCTION, 0, 1, 64, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_16_struct **)" },
-	/* 57 */ { EMU_HL_POINTER, 0, 58, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_color_16_struct **" },
-	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_color_16_struct *" },
-	/* 59 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 20, 5, { 10, 10, 10 }, { 2, 2, 2 }, "struct png_color_16_struct" },
-	/* 60 */ { EMU_HL_FUNCTION, 0, 12, 67, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (const struct png_struct_def *, const struct png_info_def *)" },
-	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 69, 10, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *)" },
-	/* 62 */ { EMU_HL_POINTER, 0, 63, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "double *" },
-	/* 63 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "double" },
-	/* 64 */ { EMU_HL_FUNCTION, 0, 1, 79, 11, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *, double *)" },
-	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 90, 11, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *, int *)" },
-	/* 66 */ { EMU_HL_FUNCTION, 0, 1, 101, 10, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *)" },
-	/* 67 */ { EMU_HL_FUNCTION, 0, 1, 111, 6, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned char *, unsigned char *, unsigned char *, unsigned char *)" },
-	/* 68 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char *" },
-	/* 69 */ { EMU_HL_FUNCTION, 0, 1, 117, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *)" },
-	/* 70 */ { EMU_HL_FUNCTION, 0, 1, 121, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *)" },
-	/* 71 */ { EMU_HL_FUNCTION, 0, 1, 125, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *)" },
-	/* 72 */ { EMU_HL_FUNCTION, 0, 15, 126, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (const struct png_struct_def *)" },
-	/* 73 */ { EMU_HL_FUNCTION, 0, 6, 127, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(const struct png_struct_def *)" },
-	/* 74 */ { EMU_HL_FUNCTION, 0, 12, 128, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (const struct png_struct_def *)" },
-	/* 75 */ { EMU_HL_FUNCTION, 0, 1, 129, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned char **)" },
-	/* 76 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char **" },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 132, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned char **)" },
-	/* 78 */ { EMU_HL_FUNCTION, 0, 14, 136, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(const struct png_struct_def *)" },
-	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 137, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, double *)" },
-	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 140, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, int *)" },
-	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 143, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned short **)" },
-	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short **" },
-	/* 83 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short *" },
-	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 146, 6, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, char **, int *, unsigned char **, unsigned int *)" },
-	/* 85 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char **" },
-	/* 86 */ { EMU_HL_FUNCTION, 0, 1, 152, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *)" },
-	/* 87 */ { EMU_HL_FUNCTION, 0, 9, 154, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (const unsigned char *)" },
-	/* 88 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 89, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char *" },
-	/* 89 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const unsigned char" },
-	/* 90 */ { EMU_HL_FUNCTION, 0, 1, 155, 12, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *, double *, double *)" },
-	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 167, 12, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *, unsigned int *, unsigned int *)" },
-	/* 92 */ { EMU_HL_FUNCTION, 0, 1, 179, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *)" },
-	/* 93 */ { EMU_HL_FUNCTION, 0, 1, 184, 9, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, char **, int *, int *, int *, int *, char **, char ***)" },
-	/* 94 */ { EMU_HL_POINTER, 0, 85, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char ***" },
-	/* 95 */ { EMU_HL_FUNCTION, 0, 1, 193, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *, int *)" },
-	/* 96 */ { EMU_HL_FUNCTION, 0, 9, 198, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct png_struct_def *, const struct png_info_def *)" },
-	/* 97 */ { EMU_HL_FUNCTION, 0, 98, 200, 2, { 0, 0, 0 }, { 0, 0, 0 }, "float (const struct png_struct_def *, const struct png_info_def *)" },
-	/* 98 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "float" },
-	/* 99 */ { EMU_HL_FUNCTION, 0, 15, 202, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (const struct png_struct_def *, const struct png_info_def *)" },
-	/* 100 */ { EMU_HL_FUNCTION, 0, 76, 204, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char **(const struct png_struct_def *, const struct png_info_def *)" },
-	/* 101 */ { EMU_HL_FUNCTION, 0, 1, 206, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_8_struct **)" },
-	/* 102 */ { EMU_HL_POINTER, 0, 103, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_color_8_struct **" },
-	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_color_8_struct *" },
-	/* 104 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 25, 5, { 5, 5, 5 }, { 1, 1, 1 }, "struct png_color_8_struct" },
-	/* 105 */ { EMU_HL_FUNCTION, 0, 1, 209, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, double *, double *)" },
-	/* 106 */ { EMU_HL_FUNCTION, 0, 1, 214, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, char **, char **)" },
-	/* 107 */ { EMU_HL_FUNCTION, 0, 9, 219, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct png_struct_def *, struct png_info_def *, struct png_sPLT_struct **)" },
-	/* 108 */ { EMU_HL_POINTER, 0, 109, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_sPLT_struct **" },
-	/* 109 */ { EMU_HL_POINTER, 0, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_sPLT_struct *" },
-	/* 110 */ { EMU_HL_STRUCT, 0, 0, 35, 4, { 16, 32, 16 }, { 4, 8, 4 }, "struct png_sPLT_struct" },
-	/* 111 */ { EMU_HL_POINTER, 0, 112, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_sPLT_entry_struct *" },
-	/* 112 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 30, 5, { 10, 10, 10 }, { 2, 2, 2 }, "struct png_sPLT_entry_struct" },
-	/* 113 */ { EMU_HL_FUNCTION, 0, 88, 222, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const unsigned char *(const struct png_struct_def *, const struct png_info_def *)" },
-	/* 114 */ { EMU_HL_FUNCTION, 0, 1, 224, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_time_struct **)" },
-	/* 115 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_time_struct **" },
-	/* 116 */ { EMU_HL_FUNCTION, 0, 1, 227, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned char **, int *, struct png_color_16_struct **)" },
-	/* 117 */ { EMU_HL_FUNCTION, 0, 9, 232, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct png_struct_def *, struct png_info_def *, struct png_text_struct **, int *)" },
-	/* 118 */ { EMU_HL_POINTER, 0, 119, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_text_struct **" },
-	/* 119 */ { EMU_HL_POINTER, 0, 120, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_text_struct *" },
-	/* 120 */ { EMU_HL_STRUCT, 0, 0, 39, 7, { 28, 56, 28 }, { 4, 8, 4 }, "struct png_text_struct" },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 20, 236, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned short (const unsigned char *)" },
-	/* 122 */ { EMU_HL_FUNCTION, 0, 1, 237, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const unsigned char *)" },
-	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 239, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const unsigned char *)" },
-	/* 124 */ { EMU_HL_FUNCTION, 0, 9, 240, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct png_struct_def *, struct png_info_def *, struct png_unknown_chunk_t **)" },
-	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_unknown_chunk_t **" },
-	/* 126 */ { EMU_HL_POINTER, 0, 127, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_unknown_chunk_t *" },
-	/* 127 */ { EMU_HL_STRUCT, 0, 0, 46, 4, { 20, 32, 20 }, { 4, 8, 4 }, "struct png_unknown_chunk_t" },
-	/* 128 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 12, 0, 5, { 5, 5, 5 }, { 1, 1, 1 }, "unsigned char[5]" },
-	/* 129 */ { EMU_HL_FUNCTION, 0, 1, 243, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int)" },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 9, 246, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct png_struct_def *, const unsigned char *)" },
-	/* 131 */ { EMU_HL_FUNCTION, 0, 9, 248, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (png_image *, const char *)" },
-	/* 132 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "png_image *" },
-	/* 133 */ { EMU_HL_STRUCT, 0, 0, 50, 9, { 96, 104, 96 }, { 4, 8, 4 }, "png_image" },
-	/* 134 */ { EMU_HL_POINTER, 0, 135, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_control *" },
-	/* 135 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct png_control" },
-	/* 136 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 30, 0, 64, { 64, 64, 64 }, { 1, 1, 1 }, "char[64]" },
-	/* 137 */ { EMU_HL_FUNCTION, 0, 9, 250, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (png_image *, const void *, unsigned long)" },
-	/* 138 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 139, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void *" },
-	/* 139 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const void" },
-	/* 140 */ { EMU_HL_FUNCTION, 0, 9, 253, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (png_image *, struct _IO_FILE *)" },
-	/* 141 */ { EMU_HL_POINTER, 0, 142, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_FILE *" },
-	/* 142 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 59, 32, { 148, 216, 128 }, { 4, 8, 4 }, "struct _IO_FILE" },
-	/* 143 */ { EMU_HL_POINTER, 0, 144, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_marker *" },
-	/* 144 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_marker" },
-	/* 145 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 30, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, "char[1]" },
-	/* 146 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "signed char" },
-	/* 147 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "long" },
-	/* 148 */ { EMU_HL_POINTER, 0, 149, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_codecvt *" },
-	/* 149 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_codecvt" },
-	/* 150 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_wide_data *" },
-	/* 151 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_wide_data" },
-	/* 152 */ { EMU_HL_POINTER, 0, 141, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_FILE **" },
-	/* 153 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, "int" },
-	/* 154 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 155 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 30, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, "char[8]" },
-	/* 156 */ { EMU_HL_FUNCTION, 0, 9, 255, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (png_image *, const struct png_color_struct *, void *, int, void *)" },
-	/* 157 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_color_struct *" },
-	/* 158 */ { EMU_HL_FUNCTION, 0, 3, 260, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (png_image *)" },
-	/* 159 */ { EMU_HL_FUNCTION, 0, 9, 261, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (png_image *, const char *, int, const void *, int, const void *)" },
-	/* 160 */ { EMU_HL_FUNCTION, 0, 9, 267, 7, { 0, 0, 0 }, { 0, 0, 0 }, "int (png_image *, void *, unsigned long *, int, const void *, int, const void *)" },
-	/* 161 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long *" },
-	/* 162 */ { EMU_HL_FUNCTION, 0, 9, 274, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (png_image *, struct _IO_FILE *, int, const void *, int, const void *)" },
-	/* 163 */ { EMU_HL_FUNCTION, 0, 3, 280, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_info_def **, unsigned long)" },
-	/* 164 */ { EMU_HL_FUNCTION, 0, 3, 282, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct _IO_FILE *)" },
-	/* 165 */ { EMU_HL_FUNCTION, 0, 3, 284, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, int) __attribute__((noreturn))" },
-	/* 166 */ { EMU_HL_FUNCTION, 0, 1, 286, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct png_struct_def *, unsigned int)" },
-	/* 167 */ { EMU_HL_FUNCTION, 0, 3, 288, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct png_info_def *, unsigned char *, unsigned long)" },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 15, 292, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct png_struct_def *, int)" },
-	/* 169 */ { EMU_HL_FUNCTION, 0, 1, 294, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct png_struct_def *)" },
-	/* 170 */ { EMU_HL_FUNCTION, 0, 3, 295, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, unsigned char *, const unsigned char *)" },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 3, 298, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct png_info_def *)" },
-	/* 172 */ { EMU_HL_FUNCTION, 0, 3, 300, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned char **)" },
-	/* 173 */ { EMU_HL_FUNCTION, 0, 3, 302, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct png_info_def *, int, void *)" },
-	/* 174 */ { EMU_HL_FUNCTION, 0, 3, 306, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned char *, unsigned char *)" },
-	/* 175 */ { EMU_HL_FUNCTION, 0, 3, 309, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned char **, unsigned char **, unsigned int)" },
-	/* 176 */ { EMU_HL_FUNCTION, 0, 9, 313, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct png_struct_def *)" },
-	/* 177 */ { EMU_HL_FUNCTION, 0, 3, 314, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char *, int)" },
-	/* 178 */ { EMU_HL_FUNCTION, 0, 3, 316, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char *, unsigned int)" },
-	/* 179 */ { EMU_HL_FUNCTION, 0, 3, 318, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int, int, int, int, int, int)" },
-	/* 180 */ { EMU_HL_FUNCTION, 0, 3, 327, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct png_info_def *, const struct png_color_struct *, int)" },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 3, 331, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned int, int)" },
-	/* 182 */ { EMU_HL_FUNCTION, 0, 3, 334, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int, double)" },
-	/* 183 */ { EMU_HL_FUNCTION, 0, 3, 337, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int, int)" },
-	/* 184 */ { EMU_HL_FUNCTION, 0, 3, 340, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const struct png_color_16_struct *)" },
-	/* 185 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_color_16_struct *" },
-	/* 186 */ { EMU_HL_FUNCTION, 0, 3, 343, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const struct png_color_16_struct *, int, int, double)" },
-	/* 187 */ { EMU_HL_FUNCTION, 0, 3, 348, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const struct png_color_16_struct *, int, int, int)" },
-	/* 188 */ { EMU_HL_FUNCTION, 0, 3, 353, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int)" },
-	/* 189 */ { EMU_HL_FUNCTION, 0, 3, 355, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *)" },
-	/* 190 */ { EMU_HL_FUNCTION, 0, 3, 356, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double)" },
-	/* 191 */ { EMU_HL_FUNCTION, 0, 3, 366, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double, double)" },
-	/* 192 */ { EMU_HL_FUNCTION, 0, 3, 377, 11, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int, int)" },
-	/* 193 */ { EMU_HL_FUNCTION, 0, 3, 388, 10, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int)" },
-	/* 194 */ { EMU_HL_FUNCTION, 0, 3, 398, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned char, unsigned char, unsigned char, unsigned char)" },
-	/* 195 */ { EMU_HL_FUNCTION, 0, 3, 404, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, double, double)" },
-	/* 196 */ { EMU_HL_FUNCTION, 0, 3, 408, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int)" },
-	/* 197 */ { EMU_HL_FUNCTION, 0, 3, 412, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned int)" },
-	/* 198 */ { EMU_HL_FUNCTION, 0, 3, 414, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned long)" },
-	/* 199 */ { EMU_HL_FUNCTION, 0, 3, 416, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned char *)" },
-	/* 200 */ { EMU_HL_FUNCTION, 0, 3, 419, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned char *)" },
-	/* 201 */ { EMU_HL_FUNCTION, 0, 3, 423, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *))" },
-	/* 202 */ { EMU_HL_FUNCTION, 0, 3, 427, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int, int, const double *, const double *)" },
-	/* 203 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 204, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const double *" },
-	/* 204 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "const double" },
-	/* 205 */ { EMU_HL_FUNCTION, 0, 3, 432, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int, int, const int *, const int *)" },
-	/* 206 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 207, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const int *" },
-	/* 207 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "const int" },
-	/* 208 */ { EMU_HL_FUNCTION, 0, 3, 437, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, double)" },
-	/* 209 */ { EMU_HL_FUNCTION, 0, 3, 440, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int)" },
-	/* 210 */ { EMU_HL_FUNCTION, 0, 3, 443, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, double, double)" },
-	/* 211 */ { EMU_HL_FUNCTION, 0, 3, 446, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const unsigned short *)" },
-	/* 212 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 213, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned short *" },
-	/* 213 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "const unsigned short" },
-	/* 214 */ { EMU_HL_FUNCTION, 0, 3, 449, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const char *, int, const unsigned char *, unsigned int)" },
-	/* 215 */ { EMU_HL_FUNCTION, 0, 3, 455, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int, const unsigned char *, int)" },
-	/* 216 */ { EMU_HL_FUNCTION, 0, 217, 461, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct __jmp_buf_tag (*(struct png_struct_def *, void (*)(struct __jmp_buf_tag *, int), unsigned long))[1]" },
-	/* 217 */ { EMU_HL_POINTER, 0, 218, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct __jmp_buf_tag (*)[1]" },
-	/* 218 */ { EMU_HL_ARRAY, 0, 219, 0, 1, { 156, 200, 100 }, { 4, 8, 4 }, "struct __jmp_buf_tag[1]" },
-	/* 219 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 92, 3, { 156, 200, 100 }, { 4, 8, 4 }, "struct __jmp_buf_tag" },
-	/* 220 */ { EMU_HL_ARRAY, 0, 221, 0, 8, { 24, 64, 32 }, { 4, 8, 4 }, "long[8]" },
-	/* 221 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 222 */ { EMU_HL_STRUCT, 0, 0, 91, 1, { 128, 128, 64 }, { 4, 8, 4 }, "__sigset_t" },
-	/* 223 */ { EMU_HL_ARRAY, 0, 224, 0, 16, { 128, 128, 64 }, { 4, 8, 4 }, "unsigned long[16]" },
-	/* 224 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 225 */ { EMU_HL_POINTER, 0, 226, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct __jmp_buf_tag *, int)" },
-	/* 226 */ { EMU_HL_FUNCTION, 0, 3, 459, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct __jmp_buf_tag *, int)" },
-	/* 227 */ { EMU_HL_POINTER, 0, 219, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct __jmp_buf_tag *" },
-	/* 228 */ { EMU_HL_FUNCTION, 0, 3, 464, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double, double, double)" },
-	/* 229 */ { EMU_HL_FUNCTION, 0, 3, 476, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int, unsigned int, unsigned int)" },
-	/* 230 */ { EMU_HL_FUNCTION, 0, 3, 488, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *, void *(*)(struct png_struct_def *, unsigned long), void (*)(struct png_struct_def *, void *))" },
-	/* 231 */ { EMU_HL_FUNCTION, 0, 3, 492, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, int, int)" },
-	/* 232 */ { EMU_HL_FUNCTION, 0, 9, 497, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct png_struct_def *, int, int)" },
-	/* 233 */ { EMU_HL_FUNCTION, 0, 3, 500, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const char *, int, int, int, int, const char *, char **)" },
-	/* 234 */ { EMU_HL_FUNCTION, 0, 3, 509, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int, int)" },
-	/* 235 */ { EMU_HL_FUNCTION, 0, 3, 518, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, struct png_info_def *), void (*)(struct png_struct_def *, unsigned char *, unsigned int, int), void (*)(struct png_struct_def *, struct png_info_def *))" },
-	/* 236 */ { EMU_HL_POINTER, 0, 171, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *, struct png_info_def *)" },
-	/* 237 */ { EMU_HL_POINTER, 0, 238, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *, unsigned char *, unsigned int, int)" },
-	/* 238 */ { EMU_HL_FUNCTION, 0, 3, 514, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned char *, unsigned int, int)" },
-	/* 239 */ { EMU_HL_FUNCTION, 0, 3, 523, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct png_color_struct *, int, int, const unsigned short *, int)" },
-	/* 240 */ { EMU_HL_FUNCTION, 0, 3, 532, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, unsigned char *, unsigned long))" },
-	/* 241 */ { EMU_HL_POINTER, 0, 242, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *, unsigned char *, unsigned long)" },
-	/* 242 */ { EMU_HL_FUNCTION, 0, 3, 529, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned char *, unsigned long)" },
-	/* 243 */ { EMU_HL_FUNCTION, 0, 3, 535, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void (*)(struct png_struct_def *, unsigned int, int))" },
-	/* 244 */ { EMU_HL_POINTER, 0, 181, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *, unsigned int, int)" },
-	/* 245 */ { EMU_HL_FUNCTION, 0, 3, 539, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *, int (*)(struct png_struct_def *, struct png_unknown_chunk_t *))" },
-	/* 246 */ { EMU_HL_POINTER, 0, 247, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct png_struct_def *, struct png_unknown_chunk_t *)" },
-	/* 247 */ { EMU_HL_FUNCTION, 0, 9, 537, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct png_struct_def *, struct png_unknown_chunk_t *)" },
-	/* 248 */ { EMU_HL_FUNCTION, 0, 3, 545, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void (*)(struct png_struct_def *, struct png_row_info_struct *, unsigned char *))" },
-	/* 249 */ { EMU_HL_POINTER, 0, 250, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *, struct png_row_info_struct *, unsigned char *)" },
-	/* 250 */ { EMU_HL_FUNCTION, 0, 3, 542, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct png_row_info_struct *, unsigned char *)" },
-	/* 251 */ { EMU_HL_POINTER, 0, 252, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct png_row_info_struct *" },
-	/* 252 */ { EMU_HL_STRUCT, 0, 0, 95, 6, { 12, 24, 12 }, { 4, 8, 4 }, "struct png_row_info_struct" },
-	/* 253 */ { EMU_HL_FUNCTION, 0, 3, 547, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int, double, double)" },
-	/* 254 */ { EMU_HL_FUNCTION, 0, 3, 551, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, int, int, int)" },
-	/* 255 */ { EMU_HL_FUNCTION, 0, 3, 555, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, unsigned char **)" },
-	/* 256 */ { EMU_HL_FUNCTION, 0, 3, 558, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const struct png_color_8_struct *)" },
-	/* 257 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_color_8_struct *" },
-	/* 258 */ { EMU_HL_FUNCTION, 0, 3, 561, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, double, double)" },
-	/* 259 */ { EMU_HL_FUNCTION, 0, 3, 566, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, const char *, const char *)" },
-	/* 260 */ { EMU_HL_FUNCTION, 0, 3, 571, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const struct png_sPLT_struct *, int)" },
-	/* 261 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_sPLT_struct *" },
-	/* 262 */ { EMU_HL_FUNCTION, 0, 3, 575, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const struct png_color_8_struct *)" },
-	/* 263 */ { EMU_HL_FUNCTION, 0, 3, 577, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const struct png_time_struct *)" },
-	/* 264 */ { EMU_HL_FUNCTION, 0, 3, 580, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, struct png_info_def *, const unsigned char *, int, const struct png_color_16_struct *)" },
-	/* 265 */ { EMU_HL_FUNCTION, 0, 3, 585, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const struct png_text_struct *, int)" },
-	/* 266 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 120, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_text_struct *" },
-	/* 267 */ { EMU_HL_FUNCTION, 0, 3, 589, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, int, int)" },
-	/* 268 */ { EMU_HL_FUNCTION, 0, 3, 593, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct png_struct_def *, struct png_info_def *, const struct png_unknown_chunk_t *, int)" },
-	/* 269 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 127, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct png_unknown_chunk_t *" },
-	/* 270 */ { EMU_HL_FUNCTION, 0, 3, 597, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned int, unsigned int)" },
-	/* 271 */ { EMU_HL_FUNCTION, 0, 3, 600, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *, int, int)" },
-	/* 272 */ { EMU_HL_FUNCTION, 0, 3, 604, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, unsigned char *, unsigned long), void (*)(struct png_struct_def *))" },
-	/* 273 */ { EMU_HL_POINTER, 0, 189, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct png_struct_def *)" },
-	/* 274 */ { EMU_HL_FUNCTION, 0, 9, 608, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (const unsigned char *, unsigned long, unsigned long)" },
-	/* 275 */ { EMU_HL_FUNCTION, 0, 3, 611, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const unsigned char *, const unsigned char *, unsigned long)" },
-	/* 276 */ { EMU_HL_FUNCTION, 0, 3, 615, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const unsigned char *, unsigned long)" },
-	/* 277 */ { EMU_HL_FUNCTION, 0, 3, 618, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const unsigned char *, unsigned int)" },
-	/* 278 */ { EMU_HL_FUNCTION, 0, 3, 621, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const struct png_info_def *)" },
-	/* 279 */ { EMU_HL_FUNCTION, 0, 3, 623, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, const unsigned char *)" },
-	/* 280 */ { EMU_HL_FUNCTION, 0, 3, 625, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct png_struct_def *, unsigned char **, unsigned int)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1 }, // unsigned int (void)
+	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 21 }, // unsigned int
+	/* 2 */ { EMU_HL_FUNCTION, 0, 3, 0, 2, { 0, 0, 0 }, { 0, 0, 0 }, 34 }, // void (const struct png_struct_def *, const char *)
+	/* 3 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 85 }, // void
+	/* 4 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 90 }, // const struct png_struct_def *
+	/* 5 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 120 }, // const struct png_struct_def
+	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 148 }, // const char *
+	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 161 }, // const char
+	/* 8 */ { EMU_HL_FUNCTION, 0, 3, 2, 2, { 0, 0, 0 }, { 0, 0, 0 }, 172 }, // void (int, struct png_color_struct *)
+	/* 9 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 210 }, // int
+	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 214 }, // struct png_color_struct *
+	/* 11 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 3, { 3, 3, 3 }, { 1, 1, 1 }, 240 }, // struct png_color_struct
+	/* 12 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 264 }, // unsigned char
+	/* 13 */ { EMU_HL_FUNCTION, 0, 14, 4, 2, { 0, 0, 0 }, { 0, 0, 0 }, 278 }, // void *(const struct png_struct_def *, unsigned long)
+	/* 14 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 331 }, // void *
+	/* 15 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 338 }, // unsigned long
+	/* 16 */ { EMU_HL_FUNCTION, 0, 3, 6, 2, { 0, 0, 0 }, { 0, 0, 0 }, 352 }, // void (const struct png_struct_def *, const char *) __attribute__((noreturn))
+	/* 17 */ { EMU_HL_FUNCTION, 0, 3, 8, 2, { 0, 0, 0 }, { 0, 0, 0 }, 429 }, // void (struct png_time_struct *, const struct tm *)
+	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 480 }, // struct png_time_struct *
+	/* 19 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 3, 6, { 8, 8, 8 }, { 2, 2, 2 }, 505 }, // struct png_time_struct
+	/* 20 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 528 }, // unsigned short
+	/* 21 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 543 }, // const struct tm *
+	/* 22 */ { EMU_HL_STRUCT, 0, 0, 9, 11, { 44, 56, 44 }, { 4, 8, 4 }, 561 }, // const struct tm
+	/* 23 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 577 }, // long
+	/* 24 */ { EMU_HL_FUNCTION, 0, 3, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, 582 }, // void (struct png_time_struct *, long)
+	/* 25 */ { EMU_HL_FUNCTION, 0, 6, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, 620 }, // const char *(struct png_struct_def *, const struct png_time_struct *)
+	/* 26 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 690 }, // struct png_struct_def *
+	/* 27 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 714 }, // const struct png_time_struct *
+	/* 28 */ { EMU_HL_FUNCTION, 0, 9, 14, 2, { 0, 0, 0 }, { 0, 0, 0 }, 745 }, // int (char *, const struct png_time_struct *)
+	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 790 }, // char *
+	/* 30 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 797 }, // char
+	/* 31 */ { EMU_HL_FUNCTION, 0, 32, 16, 1, { 0, 0, 0 }, { 0, 0, 0 }, 802 }, // struct png_info_def *(const struct png_struct_def *)
+	/* 32 */ { EMU_HL_POINTER, 0, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 855 }, // struct png_info_def *
+	/* 33 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 877 }, // struct png_info_def
+	/* 34 */ { EMU_HL_FUNCTION, 0, 26, 19, 4, { 0, 0, 0 }, { 0, 0, 0 }, 897 }, // struct png_struct_def *(const char *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *))
+	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1041 }, // void (*)(struct png_struct_def *, const char *)
+	/* 36 */ { EMU_HL_FUNCTION, 0, 3, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1089 }, // void (struct png_struct_def *, const char *)
+	/* 37 */ { EMU_HL_FUNCTION, 0, 26, 27, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1134 }, // struct png_struct_def *(const char *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *), void *, void *(*)(struct png_struct_def *, unsigned long), void (*)(struct png_struct_def *, void *))
+	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1380 }, // void *(*)(struct png_struct_def *, unsigned long)
+	/* 39 */ { EMU_HL_FUNCTION, 0, 14, 23, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1430 }, // void *(struct png_struct_def *, unsigned long)
+	/* 40 */ { EMU_HL_POINTER, 0, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1477 }, // void (*)(struct png_struct_def *, void *)
+	/* 41 */ { EMU_HL_FUNCTION, 0, 3, 25, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1519 }, // void (struct png_struct_def *, void *)
+	/* 42 */ { EMU_HL_FUNCTION, 0, 3, 34, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1558 }, // void (const struct png_struct_def *, struct png_info_def *, int, unsigned int)
+	/* 43 */ { EMU_HL_FUNCTION, 0, 3, 38, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1637 }, // void (const struct png_struct_def *, struct png_info_def **)
+	/* 44 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1698 }, // struct png_info_def **
+	/* 45 */ { EMU_HL_FUNCTION, 0, 3, 40, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1721 }, // void (struct png_struct_def **, struct png_info_def **, struct png_info_def **)
+	/* 46 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1801 }, // struct png_struct_def **
+	/* 47 */ { EMU_HL_FUNCTION, 0, 3, 43, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1826 }, // void (struct png_struct_def **, struct png_info_def **)
+	/* 48 */ { EMU_HL_FUNCTION, 0, 3, 45, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1882 }, // void (const struct png_struct_def *, void *)
+	/* 49 */ { EMU_HL_FUNCTION, 0, 3, 47, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1927 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned int, int)
+	/* 50 */ { EMU_HL_FUNCTION, 0, 1, 51, 9, { 0, 0, 0 }, { 0, 0, 0 }, 2006 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *, int *, int *, int *, int *, int *)
+	/* 51 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2147 }, // const struct png_info_def *
+	/* 52 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2175 }, // unsigned int *
+	/* 53 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2190 }, // int *
+	/* 54 */ { EMU_HL_FUNCTION, 0, 1, 60, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2196 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_struct **, int *)
+	/* 55 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2299 }, // struct png_color_struct **
+	/* 56 */ { EMU_HL_FUNCTION, 0, 1, 64, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2326 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_16_struct **)
+	/* 57 */ { EMU_HL_POINTER, 0, 58, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2425 }, // struct png_color_16_struct **
+	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2455 }, // struct png_color_16_struct *
+	/* 59 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 20, 5, { 10, 10, 10 }, { 2, 2, 2 }, 2484 }, // struct png_color_16_struct
+	/* 60 */ { EMU_HL_FUNCTION, 0, 12, 67, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2511 }, // unsigned char (const struct png_struct_def *, const struct png_info_def *)
+	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 69, 10, { 0, 0, 0 }, { 0, 0, 0 }, 2586 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *)
+	/* 62 */ { EMU_HL_POINTER, 0, 63, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2740 }, // double *
+	/* 63 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 2749 }, // double
+	/* 64 */ { EMU_HL_FUNCTION, 0, 1, 79, 11, { 0, 0, 0 }, { 0, 0, 0 }, 2756 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *, double *)
+	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 90, 11, { 0, 0, 0 }, { 0, 0, 0 }, 2920 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *, int *)
+	/* 66 */ { EMU_HL_FUNCTION, 0, 1, 101, 10, { 0, 0, 0 }, { 0, 0, 0 }, 3057 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *)
+	/* 67 */ { EMU_HL_FUNCTION, 0, 1, 111, 6, { 0, 0, 0 }, { 0, 0, 0 }, 3187 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned char *, unsigned char *, unsigned char *, unsigned char *)
+	/* 68 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3329 }, // unsigned char *
+	/* 69 */ { EMU_HL_FUNCTION, 0, 1, 117, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3345 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *)
+	/* 70 */ { EMU_HL_FUNCTION, 0, 1, 121, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3439 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *)
+	/* 71 */ { EMU_HL_FUNCTION, 0, 1, 125, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3545 }, // unsigned int (const struct png_struct_def *)
+	/* 72 */ { EMU_HL_FUNCTION, 0, 15, 126, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3590 }, // unsigned long (const struct png_struct_def *)
+	/* 73 */ { EMU_HL_FUNCTION, 0, 6, 127, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3636 }, // const char *(const struct png_struct_def *)
+	/* 74 */ { EMU_HL_FUNCTION, 0, 12, 128, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3680 }, // unsigned char (const struct png_struct_def *)
+	/* 75 */ { EMU_HL_FUNCTION, 0, 1, 129, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3726 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned char **)
+	/* 76 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3812 }, // unsigned char **
+	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 132, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3829 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned char **)
+	/* 78 */ { EMU_HL_FUNCTION, 0, 14, 136, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3937 }, // void *(const struct png_struct_def *)
+	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 137, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3975 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, double *)
+	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 140, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4059 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, int *)
+	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 143, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4140 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned short **)
+	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4227 }, // unsigned short **
+	/* 83 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4245 }, // unsigned short *
+	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 146, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4262 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, char **, int *, unsigned char **, unsigned int *)
+	/* 85 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4380 }, // char **
+	/* 86 */ { EMU_HL_FUNCTION, 0, 1, 152, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4388 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *)
+	/* 87 */ { EMU_HL_FUNCTION, 0, 9, 154, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4462 }, // int (const unsigned char *)
+	/* 88 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 89, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4490 }, // const unsigned char *
+	/* 89 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 4512 }, // const unsigned char
+	/* 90 */ { EMU_HL_FUNCTION, 0, 1, 155, 12, { 0, 0, 0 }, { 0, 0, 0 }, 4532 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *, double *, double *)
+	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 167, 12, { 0, 0, 0 }, { 0, 0, 0 }, 4706 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *, unsigned int *, unsigned int *)
+	/* 92 */ { EMU_HL_FUNCTION, 0, 1, 179, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4868 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *)
+	/* 93 */ { EMU_HL_FUNCTION, 0, 1, 184, 9, { 0, 0, 0 }, { 0, 0, 0 }, 4963 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, char **, int *, int *, int *, int *, char **, char ***)
+	/* 94 */ { EMU_HL_POINTER, 0, 85, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5087 }, // char ***
+	/* 95 */ { EMU_HL_FUNCTION, 0, 1, 193, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5096 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *, int *)
+	/* 96 */ { EMU_HL_FUNCTION, 0, 9, 198, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5209 }, // int (const struct png_struct_def *, const struct png_info_def *)
+	/* 97 */ { EMU_HL_FUNCTION, 0, 98, 200, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5274 }, // float (const struct png_struct_def *, const struct png_info_def *)
+	/* 98 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5341 }, // float
+	/* 99 */ { EMU_HL_FUNCTION, 0, 15, 202, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5347 }, // unsigned long (const struct png_struct_def *, const struct png_info_def *)
+	/* 100 */ { EMU_HL_FUNCTION, 0, 76, 204, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5422 }, // unsigned char **(const struct png_struct_def *, const struct png_info_def *)
+	/* 101 */ { EMU_HL_FUNCTION, 0, 1, 206, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5499 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_8_struct **)
+	/* 102 */ { EMU_HL_POINTER, 0, 103, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5597 }, // struct png_color_8_struct **
+	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5626 }, // struct png_color_8_struct *
+	/* 104 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 25, 5, { 5, 5, 5 }, { 1, 1, 1 }, 5654 }, // struct png_color_8_struct
+	/* 105 */ { EMU_HL_FUNCTION, 0, 1, 209, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5680 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, double *, double *)
+	/* 106 */ { EMU_HL_FUNCTION, 0, 1, 214, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5781 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, char **, char **)
+	/* 107 */ { EMU_HL_FUNCTION, 0, 9, 219, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5880 }, // int (const struct png_struct_def *, struct png_info_def *, struct png_sPLT_struct **)
+	/* 108 */ { EMU_HL_POINTER, 0, 109, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5966 }, // struct png_sPLT_struct **
+	/* 109 */ { EMU_HL_POINTER, 0, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5992 }, // struct png_sPLT_struct *
+	/* 110 */ { EMU_HL_STRUCT, 0, 0, 35, 4, { 16, 32, 16 }, { 4, 8, 4 }, 6017 }, // struct png_sPLT_struct
+	/* 111 */ { EMU_HL_POINTER, 0, 112, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6040 }, // struct png_sPLT_entry_struct *
+	/* 112 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 30, 5, { 10, 10, 10 }, { 2, 2, 2 }, 6071 }, // struct png_sPLT_entry_struct
+	/* 113 */ { EMU_HL_FUNCTION, 0, 88, 222, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6100 }, // const unsigned char *(const struct png_struct_def *, const struct png_info_def *)
+	/* 114 */ { EMU_HL_FUNCTION, 0, 1, 224, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6182 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_time_struct **)
+	/* 115 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6277 }, // struct png_time_struct **
+	/* 116 */ { EMU_HL_FUNCTION, 0, 1, 227, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6303 }, // unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned char **, int *, struct png_color_16_struct **)
+	/* 117 */ { EMU_HL_FUNCTION, 0, 9, 232, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6427 }, // int (const struct png_struct_def *, struct png_info_def *, struct png_text_struct **, int *)
+	/* 118 */ { EMU_HL_POINTER, 0, 119, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6520 }, // struct png_text_struct **
+	/* 119 */ { EMU_HL_POINTER, 0, 120, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6546 }, // struct png_text_struct *
+	/* 120 */ { EMU_HL_STRUCT, 0, 0, 39, 7, { 28, 56, 28 }, { 4, 8, 4 }, 6571 }, // struct png_text_struct
+	/* 121 */ { EMU_HL_FUNCTION, 0, 20, 236, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6594 }, // unsigned short (const unsigned char *)
+	/* 122 */ { EMU_HL_FUNCTION, 0, 1, 237, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6633 }, // unsigned int (const struct png_struct_def *, const unsigned char *)
+	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 239, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6701 }, // unsigned int (const unsigned char *)
+	/* 124 */ { EMU_HL_FUNCTION, 0, 9, 240, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6738 }, // int (const struct png_struct_def *, struct png_info_def *, struct png_unknown_chunk_t **)
+	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6828 }, // struct png_unknown_chunk_t **
+	/* 126 */ { EMU_HL_POINTER, 0, 127, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6858 }, // struct png_unknown_chunk_t *
+	/* 127 */ { EMU_HL_STRUCT, 0, 0, 46, 4, { 20, 32, 20 }, { 4, 8, 4 }, 6887 }, // struct png_unknown_chunk_t
+	/* 128 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 12, 0, 5, { 5, 5, 5 }, { 1, 1, 1 }, 6914 }, // unsigned char[5]
+	/* 129 */ { EMU_HL_FUNCTION, 0, 1, 243, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6931 }, // unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int)
+	/* 130 */ { EMU_HL_FUNCTION, 0, 9, 246, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7019 }, // int (const struct png_struct_def *, const unsigned char *)
+	/* 131 */ { EMU_HL_FUNCTION, 0, 9, 248, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7078 }, // int (png_image *, const char *)
+	/* 132 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7110 }, // png_image *
+	/* 133 */ { EMU_HL_STRUCT, 0, 0, 50, 9, { 96, 104, 96 }, { 4, 8, 4 }, 7122 }, // png_image
+	/* 134 */ { EMU_HL_POINTER, 0, 135, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7132 }, // struct png_control *
+	/* 135 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7153 }, // struct png_control
+	/* 136 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 30, 0, 64, { 64, 64, 64 }, { 1, 1, 1 }, 7172 }, // char[64]
+	/* 137 */ { EMU_HL_FUNCTION, 0, 9, 250, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7181 }, // int (png_image *, const void *, unsigned long)
+	/* 138 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 139, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7228 }, // const void *
+	/* 139 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7241 }, // const void
+	/* 140 */ { EMU_HL_FUNCTION, 0, 9, 253, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7252 }, // int (png_image *, struct _IO_FILE *)
+	/* 141 */ { EMU_HL_POINTER, 0, 142, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7289 }, // struct _IO_FILE *
+	/* 142 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 59, 32, { 148, 216, 128 }, { 4, 8, 4 }, 7307 }, // struct _IO_FILE
+	/* 143 */ { EMU_HL_POINTER, 0, 144, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7323 }, // struct _IO_marker *
+	/* 144 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7343 }, // struct _IO_marker
+	/* 145 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 30, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, 7361 }, // char[1]
+	/* 146 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 7369 }, // signed char
+	/* 147 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 577 }, // long
+	/* 148 */ { EMU_HL_POINTER, 0, 149, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7381 }, // struct _IO_codecvt *
+	/* 149 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7402 }, // struct _IO_codecvt
+	/* 150 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7421 }, // struct _IO_wide_data *
+	/* 151 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7444 }, // struct _IO_wide_data
+	/* 152 */ { EMU_HL_POINTER, 0, 141, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7465 }, // struct _IO_FILE **
+	/* 153 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, 210 }, // int
+	/* 154 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 338 }, // unsigned long
+	/* 155 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 30, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, 7484 }, // char[8]
+	/* 156 */ { EMU_HL_FUNCTION, 0, 9, 255, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7492 }, // int (png_image *, const struct png_color_struct *, void *, int, void *)
+	/* 157 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7564 }, // const struct png_color_struct *
+	/* 158 */ { EMU_HL_FUNCTION, 0, 3, 260, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7596 }, // void (png_image *)
+	/* 159 */ { EMU_HL_FUNCTION, 0, 9, 261, 6, { 0, 0, 0 }, { 0, 0, 0 }, 7615 }, // int (png_image *, const char *, int, const void *, int, const void *)
+	/* 160 */ { EMU_HL_FUNCTION, 0, 9, 267, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7685 }, // int (png_image *, void *, unsigned long *, int, const void *, int, const void *)
+	/* 161 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7766 }, // unsigned long *
+	/* 162 */ { EMU_HL_FUNCTION, 0, 9, 274, 6, { 0, 0, 0 }, { 0, 0, 0 }, 7782 }, // int (png_image *, struct _IO_FILE *, int, const void *, int, const void *)
+	/* 163 */ { EMU_HL_FUNCTION, 0, 3, 280, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7857 }, // void (struct png_info_def **, unsigned long)
+	/* 164 */ { EMU_HL_FUNCTION, 0, 3, 282, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7902 }, // void (struct png_struct_def *, struct _IO_FILE *)
+	/* 165 */ { EMU_HL_FUNCTION, 0, 3, 284, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7952 }, // void (const struct png_struct_def *, int) __attribute__((noreturn))
+	/* 166 */ { EMU_HL_FUNCTION, 0, 1, 286, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8020 }, // unsigned int (struct png_struct_def *, unsigned int)
+	/* 167 */ { EMU_HL_FUNCTION, 0, 3, 288, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8073 }, // void (struct png_struct_def *, struct png_info_def *, unsigned char *, unsigned long)
+	/* 168 */ { EMU_HL_FUNCTION, 0, 15, 292, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8159 }, // unsigned long (struct png_struct_def *, int)
+	/* 169 */ { EMU_HL_FUNCTION, 0, 1, 294, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8204 }, // unsigned int (struct png_struct_def *)
+	/* 170 */ { EMU_HL_FUNCTION, 0, 3, 295, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8243 }, // void (const struct png_struct_def *, unsigned char *, const unsigned char *)
+	/* 171 */ { EMU_HL_FUNCTION, 0, 3, 298, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8320 }, // void (struct png_struct_def *, struct png_info_def *)
+	/* 172 */ { EMU_HL_FUNCTION, 0, 3, 300, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8374 }, // void (struct png_struct_def *, unsigned char **)
+	/* 173 */ { EMU_HL_FUNCTION, 0, 3, 302, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8423 }, // void (struct png_struct_def *, struct png_info_def *, int, void *)
+	/* 174 */ { EMU_HL_FUNCTION, 0, 3, 306, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8490 }, // void (struct png_struct_def *, unsigned char *, unsigned char *)
+	/* 175 */ { EMU_HL_FUNCTION, 0, 3, 309, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8555 }, // void (struct png_struct_def *, unsigned char **, unsigned char **, unsigned int)
+	/* 176 */ { EMU_HL_FUNCTION, 0, 9, 313, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8636 }, // int (struct png_struct_def *)
+	/* 177 */ { EMU_HL_FUNCTION, 0, 3, 314, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8666 }, // void (unsigned char *, int)
+	/* 178 */ { EMU_HL_FUNCTION, 0, 3, 316, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8694 }, // void (unsigned char *, unsigned int)
+	/* 179 */ { EMU_HL_FUNCTION, 0, 3, 318, 9, { 0, 0, 0 }, { 0, 0, 0 }, 8731 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int, int, int, int, int, int)
+	/* 180 */ { EMU_HL_FUNCTION, 0, 3, 327, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8844 }, // void (struct png_struct_def *, struct png_info_def *, const struct png_color_struct *, int)
+	/* 181 */ { EMU_HL_FUNCTION, 0, 3, 331, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8936 }, // void (struct png_struct_def *, unsigned int, int)
+	/* 182 */ { EMU_HL_FUNCTION, 0, 3, 334, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8986 }, // void (struct png_struct_def *, int, double)
+	/* 183 */ { EMU_HL_FUNCTION, 0, 3, 337, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9030 }, // void (struct png_struct_def *, int, int)
+	/* 184 */ { EMU_HL_FUNCTION, 0, 3, 340, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9071 }, // void (const struct png_struct_def *, struct png_info_def *, const struct png_color_16_struct *)
+	/* 185 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9167 }, // const struct png_color_16_struct *
+	/* 186 */ { EMU_HL_FUNCTION, 0, 3, 343, 5, { 0, 0, 0 }, { 0, 0, 0 }, 9202 }, // void (struct png_struct_def *, const struct png_color_16_struct *, int, int, double)
+	/* 187 */ { EMU_HL_FUNCTION, 0, 3, 348, 5, { 0, 0, 0 }, { 0, 0, 0 }, 9287 }, // void (struct png_struct_def *, const struct png_color_16_struct *, int, int, int)
+	/* 188 */ { EMU_HL_FUNCTION, 0, 3, 353, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9369 }, // void (struct png_struct_def *, int)
+	/* 189 */ { EMU_HL_FUNCTION, 0, 3, 355, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9405 }, // void (struct png_struct_def *)
+	/* 190 */ { EMU_HL_FUNCTION, 0, 3, 356, 10, { 0, 0, 0 }, { 0, 0, 0 }, 9436 }, // void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double)
+	/* 191 */ { EMU_HL_FUNCTION, 0, 3, 366, 11, { 0, 0, 0 }, { 0, 0, 0 }, 9560 }, // void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double, double)
+	/* 192 */ { EMU_HL_FUNCTION, 0, 3, 377, 11, { 0, 0, 0 }, { 0, 0, 0 }, 9692 }, // void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int, int)
+	/* 193 */ { EMU_HL_FUNCTION, 0, 3, 388, 10, { 0, 0, 0 }, { 0, 0, 0 }, 9797 }, // void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int)
+	/* 194 */ { EMU_HL_FUNCTION, 0, 3, 398, 6, { 0, 0, 0 }, { 0, 0, 0 }, 9897 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned char, unsigned char, unsigned char, unsigned char)
+	/* 195 */ { EMU_HL_FUNCTION, 0, 3, 404, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10017 }, // void (const struct png_struct_def *, struct png_info_def *, double, double)
+	/* 196 */ { EMU_HL_FUNCTION, 0, 3, 408, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10093 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int)
+	/* 197 */ { EMU_HL_FUNCTION, 0, 3, 412, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10181 }, // void (struct png_struct_def *, unsigned int)
+	/* 198 */ { EMU_HL_FUNCTION, 0, 3, 414, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10226 }, // void (struct png_struct_def *, unsigned long)
+	/* 199 */ { EMU_HL_FUNCTION, 0, 3, 416, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10272 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned char *)
+	/* 200 */ { EMU_HL_FUNCTION, 0, 3, 419, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10349 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned char *)
+	/* 201 */ { EMU_HL_FUNCTION, 0, 3, 423, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10440 }, // void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *))
+	/* 202 */ { EMU_HL_FUNCTION, 0, 3, 427, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10577 }, // void (struct png_struct_def *, int, int, const double *, const double *)
+	/* 203 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 204, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10650 }, // const double *
+	/* 204 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 10665 }, // const double
+	/* 205 */ { EMU_HL_FUNCTION, 0, 3, 432, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10678 }, // void (struct png_struct_def *, int, int, const int *, const int *)
+	/* 206 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 207, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10745 }, // const int *
+	/* 207 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 10757 }, // const int
+	/* 208 */ { EMU_HL_FUNCTION, 0, 3, 437, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10767 }, // void (const struct png_struct_def *, struct png_info_def *, double)
+	/* 209 */ { EMU_HL_FUNCTION, 0, 3, 440, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10835 }, // void (const struct png_struct_def *, struct png_info_def *, int)
+	/* 210 */ { EMU_HL_FUNCTION, 0, 3, 443, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10900 }, // void (struct png_struct_def *, double, double)
+	/* 211 */ { EMU_HL_FUNCTION, 0, 3, 446, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10947 }, // void (const struct png_struct_def *, struct png_info_def *, const unsigned short *)
+	/* 212 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 213, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11031 }, // const unsigned short *
+	/* 213 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 11054 }, // const unsigned short
+	/* 214 */ { EMU_HL_FUNCTION, 0, 3, 449, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11075 }, // void (const struct png_struct_def *, struct png_info_def *, const char *, int, const unsigned char *, unsigned int)
+	/* 215 */ { EMU_HL_FUNCTION, 0, 3, 455, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11191 }, // void (struct png_struct_def *, int, const unsigned char *, int)
+	/* 216 */ { EMU_HL_FUNCTION, 0, 217, 461, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11255 }, // struct __jmp_buf_tag (*(struct png_struct_def *, void (*)(struct __jmp_buf_tag *, int), unsigned long))[1]
+	/* 217 */ { EMU_HL_POINTER, 0, 218, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11362 }, // struct __jmp_buf_tag (*)[1]
+	/* 218 */ { EMU_HL_ARRAY, 0, 219, 0, 1, { 156, 200, 100 }, { 4, 8, 4 }, 11390 }, // struct __jmp_buf_tag[1]
+	/* 219 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 92, 3, { 156, 200, 100 }, { 4, 8, 4 }, 11414 }, // struct __jmp_buf_tag
+	/* 220 */ { EMU_HL_ARRAY, 0, 221, 0, 8, { 24, 64, 32 }, { 4, 8, 4 }, 11435 }, // long[8]
+	/* 221 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 577 }, // long
+	/* 222 */ { EMU_HL_STRUCT, 0, 0, 91, 1, { 128, 128, 64 }, { 4, 8, 4 }, 11443 }, // __sigset_t
+	/* 223 */ { EMU_HL_ARRAY, 0, 224, 0, 16, { 128, 128, 64 }, { 4, 8, 4 }, 11454 }, // unsigned long[16]
+	/* 224 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 338 }, // unsigned long
+	/* 225 */ { EMU_HL_POINTER, 0, 226, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11472 }, // void (*)(struct __jmp_buf_tag *, int)
+	/* 226 */ { EMU_HL_FUNCTION, 0, 3, 459, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11510 }, // void (struct __jmp_buf_tag *, int)
+	/* 227 */ { EMU_HL_POINTER, 0, 219, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11545 }, // struct __jmp_buf_tag *
+	/* 228 */ { EMU_HL_FUNCTION, 0, 3, 464, 12, { 0, 0, 0 }, { 0, 0, 0 }, 11568 }, // void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double, double, double)
+	/* 229 */ { EMU_HL_FUNCTION, 0, 3, 476, 12, { 0, 0, 0 }, { 0, 0, 0 }, 11708 }, // void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int, unsigned int, unsigned int)
+	/* 230 */ { EMU_HL_FUNCTION, 0, 3, 488, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11836 }, // void (struct png_struct_def *, void *, void *(*)(struct png_struct_def *, unsigned long), void (*)(struct png_struct_def *, void *))
+	/* 231 */ { EMU_HL_FUNCTION, 0, 3, 492, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11969 }, // void (const struct png_struct_def *, struct png_info_def *, int, int, int)
+	/* 232 */ { EMU_HL_FUNCTION, 0, 9, 497, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12044 }, // int (struct png_struct_def *, int, int)
+	/* 233 */ { EMU_HL_FUNCTION, 0, 3, 500, 9, { 0, 0, 0 }, { 0, 0, 0 }, 12084 }, // void (const struct png_struct_def *, struct png_info_def *, const char *, int, int, int, int, const char *, char **)
+	/* 234 */ { EMU_HL_FUNCTION, 0, 3, 509, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12201 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int, int)
+	/* 235 */ { EMU_HL_FUNCTION, 0, 3, 518, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12294 }, // void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, struct png_info_def *), void (*)(struct png_struct_def *, unsigned char *, unsigned int, int), void (*)(struct png_struct_def *, struct png_info_def *))
+	/* 236 */ { EMU_HL_POINTER, 0, 171, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12520 }, // void (*)(struct png_struct_def *, struct png_info_def *)
+	/* 237 */ { EMU_HL_POINTER, 0, 238, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12577 }, // void (*)(struct png_struct_def *, unsigned char *, unsigned int, int)
+	/* 238 */ { EMU_HL_FUNCTION, 0, 3, 514, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12647 }, // void (struct png_struct_def *, unsigned char *, unsigned int, int)
+	/* 239 */ { EMU_HL_FUNCTION, 0, 3, 523, 6, { 0, 0, 0 }, { 0, 0, 0 }, 12714 }, // void (struct png_struct_def *, struct png_color_struct *, int, int, const unsigned short *, int)
+	/* 240 */ { EMU_HL_FUNCTION, 0, 3, 532, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12811 }, // void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, unsigned char *, unsigned long))
+	/* 241 */ { EMU_HL_POINTER, 0, 242, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12917 }, // void (*)(struct png_struct_def *, unsigned char *, unsigned long)
+	/* 242 */ { EMU_HL_FUNCTION, 0, 3, 529, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12983 }, // void (struct png_struct_def *, unsigned char *, unsigned long)
+	/* 243 */ { EMU_HL_FUNCTION, 0, 3, 535, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13046 }, // void (struct png_struct_def *, void (*)(struct png_struct_def *, unsigned int, int))
+	/* 244 */ { EMU_HL_POINTER, 0, 181, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13131 }, // void (*)(struct png_struct_def *, unsigned int, int)
+	/* 245 */ { EMU_HL_FUNCTION, 0, 3, 539, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13184 }, // void (struct png_struct_def *, void *, int (*)(struct png_struct_def *, struct png_unknown_chunk_t *))
+	/* 246 */ { EMU_HL_POINTER, 0, 247, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13287 }, // int (*)(struct png_struct_def *, struct png_unknown_chunk_t *)
+	/* 247 */ { EMU_HL_FUNCTION, 0, 9, 537, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13350 }, // int (struct png_struct_def *, struct png_unknown_chunk_t *)
+	/* 248 */ { EMU_HL_FUNCTION, 0, 3, 545, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13410 }, // void (struct png_struct_def *, void (*)(struct png_struct_def *, struct png_row_info_struct *, unsigned char *))
+	/* 249 */ { EMU_HL_POINTER, 0, 250, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13523 }, // void (*)(struct png_struct_def *, struct png_row_info_struct *, unsigned char *)
+	/* 250 */ { EMU_HL_FUNCTION, 0, 3, 542, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13604 }, // void (struct png_struct_def *, struct png_row_info_struct *, unsigned char *)
+	/* 251 */ { EMU_HL_POINTER, 0, 252, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13682 }, // struct png_row_info_struct *
+	/* 252 */ { EMU_HL_STRUCT, 0, 0, 95, 6, { 12, 24, 12 }, { 4, 8, 4 }, 13711 }, // struct png_row_info_struct
+	/* 253 */ { EMU_HL_FUNCTION, 0, 3, 547, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13738 }, // void (struct png_struct_def *, int, double, double)
+	/* 254 */ { EMU_HL_FUNCTION, 0, 3, 551, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13790 }, // void (struct png_struct_def *, int, int, int)
+	/* 255 */ { EMU_HL_FUNCTION, 0, 3, 555, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13836 }, // void (const struct png_struct_def *, struct png_info_def *, unsigned char **)
+	/* 256 */ { EMU_HL_FUNCTION, 0, 3, 558, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13914 }, // void (const struct png_struct_def *, struct png_info_def *, const struct png_color_8_struct *)
+	/* 257 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14009 }, // const struct png_color_8_struct *
+	/* 258 */ { EMU_HL_FUNCTION, 0, 3, 561, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14043 }, // void (const struct png_struct_def *, struct png_info_def *, int, double, double)
+	/* 259 */ { EMU_HL_FUNCTION, 0, 3, 566, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14124 }, // void (const struct png_struct_def *, struct png_info_def *, int, const char *, const char *)
+	/* 260 */ { EMU_HL_FUNCTION, 0, 3, 571, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14217 }, // void (const struct png_struct_def *, struct png_info_def *, const struct png_sPLT_struct *, int)
+	/* 261 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14314 }, // const struct png_sPLT_struct *
+	/* 262 */ { EMU_HL_FUNCTION, 0, 3, 575, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14345 }, // void (struct png_struct_def *, const struct png_color_8_struct *)
+	/* 263 */ { EMU_HL_FUNCTION, 0, 3, 577, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14411 }, // void (const struct png_struct_def *, struct png_info_def *, const struct png_time_struct *)
+	/* 264 */ { EMU_HL_FUNCTION, 0, 3, 580, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14503 }, // void (struct png_struct_def *, struct png_info_def *, const unsigned char *, int, const struct png_color_16_struct *)
+	/* 265 */ { EMU_HL_FUNCTION, 0, 3, 585, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14621 }, // void (const struct png_struct_def *, struct png_info_def *, const struct png_text_struct *, int)
+	/* 266 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 120, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14718 }, // const struct png_text_struct *
+	/* 267 */ { EMU_HL_FUNCTION, 0, 3, 589, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14749 }, // void (const struct png_struct_def *, struct png_info_def *, int, int)
+	/* 268 */ { EMU_HL_FUNCTION, 0, 3, 593, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14819 }, // void (const struct png_struct_def *, struct png_info_def *, const struct png_unknown_chunk_t *, int)
+	/* 269 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 127, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14920 }, // const struct png_unknown_chunk_t *
+	/* 270 */ { EMU_HL_FUNCTION, 0, 3, 597, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14955 }, // void (struct png_struct_def *, unsigned int, unsigned int)
+	/* 271 */ { EMU_HL_FUNCTION, 0, 3, 600, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15014 }, // void (struct png_struct_def *, void *, int, int)
+	/* 272 */ { EMU_HL_FUNCTION, 0, 3, 604, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15063 }, // void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, unsigned char *, unsigned long), void (*)(struct png_struct_def *))
+	/* 273 */ { EMU_HL_POINTER, 0, 189, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15204 }, // void (*)(struct png_struct_def *)
+	/* 274 */ { EMU_HL_FUNCTION, 0, 9, 608, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15238 }, // int (const unsigned char *, unsigned long, unsigned long)
+	/* 275 */ { EMU_HL_FUNCTION, 0, 3, 611, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15296 }, // void (struct png_struct_def *, const unsigned char *, const unsigned char *, unsigned long)
+	/* 276 */ { EMU_HL_FUNCTION, 0, 3, 615, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15388 }, // void (struct png_struct_def *, const unsigned char *, unsigned long)
+	/* 277 */ { EMU_HL_FUNCTION, 0, 3, 618, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15457 }, // void (struct png_struct_def *, const unsigned char *, unsigned int)
+	/* 278 */ { EMU_HL_FUNCTION, 0, 3, 621, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15525 }, // void (struct png_struct_def *, const struct png_info_def *)
+	/* 279 */ { EMU_HL_FUNCTION, 0, 3, 623, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15585 }, // void (struct png_struct_def *, const unsigned char *)
+	/* 280 */ { EMU_HL_FUNCTION, 0, 3, 625, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15639 }, // void (struct png_struct_def *, unsigned char **, unsigned int)
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 12, 0, 0, 0, { 0, 0, 0 }, "red" },
-	{ 12, 0, 0, 0, { 8, 8, 8 }, "green" },
-	{ 12, 0, 0, 0, { 16, 16, 16 }, "blue" },
-	{ 20, 0, 0, 0, { 0, 0, 0 }, "year" },
-	{ 12, 0, 0, 0, { 16, 16, 16 }, "month" },
-	{ 12, 0, 0, 0, { 24, 24, 24 }, "day" },
-	{ 12, 0, 0, 0, { 32, 32, 32 }, "hour" },
-	{ 12, 0, 0, 0, { 40, 40, 40 }, "minute" },
-	{ 12, 0, 0, 0, { 48, 48, 48 }, "second" },
-	{ 9, 0, 0, 0, { 0, 0, 0 }, "tm_sec" },
-	{ 9, 0, 0, 0, { 32, 32, 32 }, "tm_min" },
-	{ 9, 0, 0, 0, { 64, 64, 64 }, "tm_hour" },
-	{ 9, 0, 0, 0, { 96, 96, 96 }, "tm_mday" },
-	{ 9, 0, 0, 0, { 128, 128, 128 }, "tm_mon" },
-	{ 9, 0, 0, 0, { 160, 160, 160 }, "tm_year" },
-	{ 9, 0, 0, 0, { 192, 192, 192 }, "tm_wday" },
-	{ 9, 0, 0, 0, { 224, 224, 224 }, "tm_yday" },
-	{ 9, 0, 0, 0, { 256, 256, 256 }, "tm_isdst" },
-	{ 23, 0, 0, 0, { 288, 320, 288 }, "tm_gmtoff" },
-	{ 6, 0, 0, 0, { 320, 384, 320 }, "tm_zone" },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, "index" },
-	{ 20, 0, 0, 0, { 16, 16, 16 }, "red" },
-	{ 20, 0, 0, 0, { 32, 32, 32 }, "green" },
-	{ 20, 0, 0, 0, { 48, 48, 48 }, "blue" },
-	{ 20, 0, 0, 0, { 64, 64, 64 }, "gray" },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, "red" },
-	{ 12, 0, 0, 0, { 8, 8, 8 }, "green" },
-	{ 12, 0, 0, 0, { 16, 16, 16 }, "blue" },
-	{ 12, 0, 0, 0, { 24, 24, 24 }, "gray" },
-	{ 12, 0, 0, 0, { 32, 32, 32 }, "alpha" },
-	{ 20, 0, 0, 0, { 0, 0, 0 }, "red" },
-	{ 20, 0, 0, 0, { 16, 16, 16 }, "green" },
-	{ 20, 0, 0, 0, { 32, 32, 32 }, "blue" },
-	{ 20, 0, 0, 0, { 48, 48, 48 }, "alpha" },
-	{ 20, 0, 0, 0, { 64, 64, 64 }, "frequency" },
-	{ 29, 0, 0, 0, { 0, 0, 0 }, "name" },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, "depth" },
-	{ 111, 0, 0, 0, { 64, 128, 64 }, "entries" },
-	{ 9, 0, 0, 0, { 96, 192, 96 }, "nentries" },
-	{ 9, 0, 0, 0, { 0, 0, 0 }, "compression" },
-	{ 29, 0, 0, 0, { 32, 64, 32 }, "key" },
-	{ 29, 0, 0, 0, { 64, 128, 64 }, "text" },
-	{ 15, 0, 0, 0, { 96, 192, 96 }, "text_length" },
-	{ 15, 0, 0, 0, { 128, 256, 128 }, "itxt_length" },
-	{ 29, 0, 0, 0, { 160, 320, 160 }, "lang" },
-	{ 29, 0, 0, 0, { 192, 384, 192 }, "lang_key" },
-	{ 128, 0, 0, 0, { 0, 0, 0 }, "name" },
-	{ 68, 0, 0, 0, { 64, 64, 64 }, "data" },
-	{ 15, 0, 0, 0, { 96, 128, 96 }, "size" },
-	{ 12, 0, 0, 0, { 128, 192, 128 }, "location" },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, "opaque" },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, "version" },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, "width" },
-	{ 1, 0, 0, 0, { 96, 128, 96 }, "height" },
-	{ 1, 0, 0, 0, { 128, 160, 128 }, "format" },
-	{ 1, 0, 0, 0, { 160, 192, 160 }, "flags" },
-	{ 1, 0, 0, 0, { 192, 224, 192 }, "colormap_entries" },
-	{ 1, 0, 0, 0, { 224, 256, 224 }, "warning_or_error" },
-	{ 136, 0, 0, 0, { 256, 288, 256 }, "message" },
-	{ 9, 0, 0, 0, { 0, 0, 0 }, "_flags" },
-	{ 29, 0, 0, 0, { 32, 64, 32 }, "_IO_read_ptr" },
-	{ 29, 0, 0, 0, { 64, 128, 64 }, "_IO_read_end" },
-	{ 29, 0, 0, 0, { 96, 192, 96 }, "_IO_read_base" },
-	{ 29, 0, 0, 0, { 128, 256, 128 }, "_IO_write_base" },
-	{ 29, 0, 0, 0, { 160, 320, 160 }, "_IO_write_ptr" },
-	{ 29, 0, 0, 0, { 192, 384, 192 }, "_IO_write_end" },
-	{ 29, 0, 0, 0, { 224, 448, 224 }, "_IO_buf_base" },
-	{ 29, 0, 0, 0, { 256, 512, 256 }, "_IO_buf_end" },
-	{ 29, 0, 0, 0, { 288, 576, 288 }, "_IO_save_base" },
-	{ 29, 0, 0, 0, { 320, 640, 320 }, "_IO_backup_base" },
-	{ 29, 0, 0, 0, { 352, 704, 352 }, "_IO_save_end" },
-	{ 143, 0, 0, 0, { 384, 768, 384 }, "_markers" },
-	{ 141, 0, 0, 0, { 416, 832, 416 }, "_chain" },
-	{ 9, 0, 0, 0, { 448, 896, 448 }, "_fileno" },
-	{ 9, 24, 0, 0, { 480, 928, 480 }, "_flags2" },
-	{ 145, 0, 0, 0, { 504, 952, 504 }, "_short_backupbuf" },
-	{ 23, 0, 0, 0, { 512, 960, 512 }, "_old_offset" },
-	{ 20, 0, 0, 0, { 544, 1024, 544 }, "_cur_column" },
-	{ 146, 0, 0, 0, { 560, 1040, 560 }, "_vtable_offset" },
-	{ 145, 0, 0, 0, { 568, 1048, 568 }, "_shortbuf" },
-	{ 14, 0, 0, 0, { 576, 1088, 576 }, "_lock" },
-	{ 147, 0, 0, 0, { 608, 1152, 608 }, "_offset" },
-	{ 148, 0, 0, 0, { 672, 1216, 672 }, "_codecvt" },
-	{ 150, 0, 0, 0, { 704, 1280, 704 }, "_wide_data" },
-	{ 141, 0, 0, 0, { 736, 1344, 736 }, "_freeres_list" },
-	{ 14, 0, 0, 0, { 768, 1408, 768 }, "_freeres_buf" },
-	{ 152, 0, 0, 0, { 800, 1472, 800 }, "_prevchain" },
-	{ 9, 0, 0, 0, { 832, 1536, 832 }, "_mode" },
-	{ 153, 0, 0, 0, { 864, 1568, 864 }, "_unused3" },
-	{ 154, 0, 0, 0, { 928, 1600, 928 }, "_total_written" },
-	{ 155, 0, 0, 0, { 960, 1664, 960 }, "_unused2" },
-	{ 223, 0, 0, 0, { 0, 0, 0 }, "__val" },
-	{ 220, 0, 0, 0, { 0, 0, 0 }, "__jmpbuf" },
-	{ 9, 0, 0, 0, { 192, 512, 256 }, "__mask_was_saved" },
-	{ 222, 0, 0, 0, { 224, 576, 288 }, "__saved_mask" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "width" },
-	{ 15, 0, 0, 0, { 32, 64, 32 }, "rowbytes" },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, "color_type" },
-	{ 12, 0, 0, 0, { 72, 136, 72 }, "bit_depth" },
-	{ 12, 0, 0, 0, { 80, 144, 80 }, "channels" },
-	{ 12, 0, 0, 0, { 88, 152, 88 }, "pixel_depth" },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 15702 }, // red
+	{ 12, 0, 0, 0, { 8, 8, 8 }, 15706 }, // green
+	{ 12, 0, 0, 0, { 16, 16, 16 }, 15712 }, // blue
+	{ 20, 0, 0, 0, { 0, 0, 0 }, 15717 }, // year
+	{ 12, 0, 0, 0, { 16, 16, 16 }, 15722 }, // month
+	{ 12, 0, 0, 0, { 24, 24, 24 }, 15728 }, // day
+	{ 12, 0, 0, 0, { 32, 32, 32 }, 15732 }, // hour
+	{ 12, 0, 0, 0, { 40, 40, 40 }, 15737 }, // minute
+	{ 12, 0, 0, 0, { 48, 48, 48 }, 15744 }, // second
+	{ 9, 0, 0, 0, { 0, 0, 0 }, 15751 }, // tm_sec
+	{ 9, 0, 0, 0, { 32, 32, 32 }, 15758 }, // tm_min
+	{ 9, 0, 0, 0, { 64, 64, 64 }, 15765 }, // tm_hour
+	{ 9, 0, 0, 0, { 96, 96, 96 }, 15773 }, // tm_mday
+	{ 9, 0, 0, 0, { 128, 128, 128 }, 15781 }, // tm_mon
+	{ 9, 0, 0, 0, { 160, 160, 160 }, 15788 }, // tm_year
+	{ 9, 0, 0, 0, { 192, 192, 192 }, 15796 }, // tm_wday
+	{ 9, 0, 0, 0, { 224, 224, 224 }, 15804 }, // tm_yday
+	{ 9, 0, 0, 0, { 256, 256, 256 }, 15812 }, // tm_isdst
+	{ 23, 0, 0, 0, { 288, 320, 288 }, 15821 }, // tm_gmtoff
+	{ 6, 0, 0, 0, { 320, 384, 320 }, 15831 }, // tm_zone
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 15839 }, // index
+	{ 20, 0, 0, 0, { 16, 16, 16 }, 15702 }, // red
+	{ 20, 0, 0, 0, { 32, 32, 32 }, 15706 }, // green
+	{ 20, 0, 0, 0, { 48, 48, 48 }, 15712 }, // blue
+	{ 20, 0, 0, 0, { 64, 64, 64 }, 15845 }, // gray
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 15702 }, // red
+	{ 12, 0, 0, 0, { 8, 8, 8 }, 15706 }, // green
+	{ 12, 0, 0, 0, { 16, 16, 16 }, 15712 }, // blue
+	{ 12, 0, 0, 0, { 24, 24, 24 }, 15845 }, // gray
+	{ 12, 0, 0, 0, { 32, 32, 32 }, 15850 }, // alpha
+	{ 20, 0, 0, 0, { 0, 0, 0 }, 15702 }, // red
+	{ 20, 0, 0, 0, { 16, 16, 16 }, 15706 }, // green
+	{ 20, 0, 0, 0, { 32, 32, 32 }, 15712 }, // blue
+	{ 20, 0, 0, 0, { 48, 48, 48 }, 15850 }, // alpha
+	{ 20, 0, 0, 0, { 64, 64, 64 }, 15856 }, // frequency
+	{ 29, 0, 0, 0, { 0, 0, 0 }, 15866 }, // name
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 15871 }, // depth
+	{ 111, 0, 0, 0, { 64, 128, 64 }, 15877 }, // entries
+	{ 9, 0, 0, 0, { 96, 192, 96 }, 15885 }, // nentries
+	{ 9, 0, 0, 0, { 0, 0, 0 }, 15894 }, // compression
+	{ 29, 0, 0, 0, { 32, 64, 32 }, 15906 }, // key
+	{ 29, 0, 0, 0, { 64, 128, 64 }, 15910 }, // text
+	{ 15, 0, 0, 0, { 96, 192, 96 }, 15915 }, // text_length
+	{ 15, 0, 0, 0, { 128, 256, 128 }, 15927 }, // itxt_length
+	{ 29, 0, 0, 0, { 160, 320, 160 }, 15939 }, // lang
+	{ 29, 0, 0, 0, { 192, 384, 192 }, 15944 }, // lang_key
+	{ 128, 0, 0, 0, { 0, 0, 0 }, 15866 }, // name
+	{ 68, 0, 0, 0, { 64, 64, 64 }, 15953 }, // data
+	{ 15, 0, 0, 0, { 96, 128, 96 }, 15958 }, // size
+	{ 12, 0, 0, 0, { 128, 192, 128 }, 15963 }, // location
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 15972 }, // opaque
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 15979 }, // version
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 15987 }, // width
+	{ 1, 0, 0, 0, { 96, 128, 96 }, 15993 }, // height
+	{ 1, 0, 0, 0, { 128, 160, 128 }, 16000 }, // format
+	{ 1, 0, 0, 0, { 160, 192, 160 }, 16007 }, // flags
+	{ 1, 0, 0, 0, { 192, 224, 192 }, 16013 }, // colormap_entries
+	{ 1, 0, 0, 0, { 224, 256, 224 }, 16030 }, // warning_or_error
+	{ 136, 0, 0, 0, { 256, 288, 256 }, 16047 }, // message
+	{ 9, 0, 0, 0, { 0, 0, 0 }, 16055 }, // _flags
+	{ 29, 0, 0, 0, { 32, 64, 32 }, 16062 }, // _IO_read_ptr
+	{ 29, 0, 0, 0, { 64, 128, 64 }, 16075 }, // _IO_read_end
+	{ 29, 0, 0, 0, { 96, 192, 96 }, 16088 }, // _IO_read_base
+	{ 29, 0, 0, 0, { 128, 256, 128 }, 16102 }, // _IO_write_base
+	{ 29, 0, 0, 0, { 160, 320, 160 }, 16117 }, // _IO_write_ptr
+	{ 29, 0, 0, 0, { 192, 384, 192 }, 16131 }, // _IO_write_end
+	{ 29, 0, 0, 0, { 224, 448, 224 }, 16145 }, // _IO_buf_base
+	{ 29, 0, 0, 0, { 256, 512, 256 }, 16158 }, // _IO_buf_end
+	{ 29, 0, 0, 0, { 288, 576, 288 }, 16170 }, // _IO_save_base
+	{ 29, 0, 0, 0, { 320, 640, 320 }, 16184 }, // _IO_backup_base
+	{ 29, 0, 0, 0, { 352, 704, 352 }, 16200 }, // _IO_save_end
+	{ 143, 0, 0, 0, { 384, 768, 384 }, 16213 }, // _markers
+	{ 141, 0, 0, 0, { 416, 832, 416 }, 16222 }, // _chain
+	{ 9, 0, 0, 0, { 448, 896, 448 }, 16229 }, // _fileno
+	{ 9, 24, 0, 0, { 480, 928, 480 }, 16237 }, // _flags2
+	{ 145, 0, 0, 0, { 504, 952, 504 }, 16245 }, // _short_backupbuf
+	{ 23, 0, 0, 0, { 512, 960, 512 }, 16262 }, // _old_offset
+	{ 20, 0, 0, 0, { 544, 1024, 544 }, 16274 }, // _cur_column
+	{ 146, 0, 0, 0, { 560, 1040, 560 }, 16286 }, // _vtable_offset
+	{ 145, 0, 0, 0, { 568, 1048, 568 }, 16301 }, // _shortbuf
+	{ 14, 0, 0, 0, { 576, 1088, 576 }, 16311 }, // _lock
+	{ 147, 0, 0, 0, { 608, 1152, 608 }, 16317 }, // _offset
+	{ 148, 0, 0, 0, { 672, 1216, 672 }, 16325 }, // _codecvt
+	{ 150, 0, 0, 0, { 704, 1280, 704 }, 16334 }, // _wide_data
+	{ 141, 0, 0, 0, { 736, 1344, 736 }, 16345 }, // _freeres_list
+	{ 14, 0, 0, 0, { 768, 1408, 768 }, 16359 }, // _freeres_buf
+	{ 152, 0, 0, 0, { 800, 1472, 800 }, 16372 }, // _prevchain
+	{ 9, 0, 0, 0, { 832, 1536, 832 }, 16383 }, // _mode
+	{ 153, 0, 0, 0, { 864, 1568, 864 }, 16389 }, // _unused3
+	{ 154, 0, 0, 0, { 928, 1600, 928 }, 16398 }, // _total_written
+	{ 155, 0, 0, 0, { 960, 1664, 960 }, 16413 }, // _unused2
+	{ 223, 0, 0, 0, { 0, 0, 0 }, 16422 }, // __val
+	{ 220, 0, 0, 0, { 0, 0, 0 }, 16428 }, // __jmpbuf
+	{ 9, 0, 0, 0, { 192, 512, 256 }, 16437 }, // __mask_was_saved
+	{ 222, 0, 0, 0, { 224, 576, 288 }, 16454 }, // __saved_mask
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 15987 }, // width
+	{ 15, 0, 0, 0, { 32, 64, 32 }, 16467 }, // rowbytes
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 16476 }, // color_type
+	{ 12, 0, 0, 0, { 72, 136, 72 }, 16487 }, // bit_depth
+	{ 12, 0, 0, 0, { 80, 144, 80 }, 16497 }, // channels
+	{ 12, 0, 0, 0, { 88, 152, 88 }, 16506 }, // pixel_depth
 };
 
 static const uint16_t params[] = {
@@ -460,263 +460,886 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "png_access_version_number", 0, 0, 0 },
-	{ "png_benign_error", 2, 0, 0 },
-	{ "png_build_grayscale_palette", 8, 0, 0 },
-	{ "png_calloc", 13, 0, 0 },
-	{ "png_chunk_benign_error", 2, 0, 0 },
-	{ "png_chunk_error", 16, 0, 0 },
-	{ "png_chunk_warning", 2, 0, 0 },
-	{ "png_convert_from_struct_tm", 17, 0, 0 },
-	{ "png_convert_from_time_t", 24, 0, 0 },
-	{ "png_convert_to_rfc1123", 25, 0, 0 },
-	{ "png_convert_to_rfc1123_buffer", 28, 0, 0 },
-	{ "png_create_info_struct", 31, 0, 0 },
-	{ "png_create_read_struct", 34, 0, 0 },
-	{ "png_create_read_struct_2", 37, 0, 0 },
-	{ "png_create_write_struct", 34, 0, 0 },
-	{ "png_create_write_struct_2", 37, 0, 0 },
-	{ "png_data_freer", 42, 0, 0 },
-	{ "png_destroy_info_struct", 43, 0, 0 },
-	{ "png_destroy_read_struct", 45, 0, 0 },
-	{ "png_destroy_write_struct", 47, 0, 0 },
-	{ "png_error", 16, 0, 0 },
-	{ "png_free", 48, 0, 0 },
-	{ "png_free_data", 49, 0, 0 },
-	{ "png_free_default", 48, 0, 0 },
-	{ "png_get_IHDR", 50, 0, 0 },
-	{ "png_get_PLTE", 54, 0, 0 },
-	{ "png_get_bKGD", 56, 0, 0 },
-	{ "png_get_bit_depth", 60, 0, 0 },
-	{ "png_get_cHRM", 61, 0, 0 },
-	{ "png_get_cHRM_XYZ", 64, 0, 0 },
-	{ "png_get_cHRM_XYZ_fixed", 65, 0, 0 },
-	{ "png_get_cHRM_fixed", 66, 0, 0 },
-	{ "png_get_cICP", 67, 0, 0 },
-	{ "png_get_cLLI", 69, 0, 0 },
-	{ "png_get_cLLI_fixed", 70, 0, 0 },
-	{ "png_get_channels", 60, 0, 0 },
-	{ "png_get_chunk_cache_max", 71, 0, 0 },
-	{ "png_get_chunk_malloc_max", 72, 0, 0 },
-	{ "png_get_color_type", 60, 0, 0 },
-	{ "png_get_compression_buffer_size", 72, 0, 0 },
-	{ "png_get_compression_type", 60, 0, 0 },
-	{ "png_get_copyright", 73, 0, 0 },
-	{ "png_get_current_pass_number", 74, 0, 0 },
-	{ "png_get_current_row_number", 71, 0, 0 },
-	{ "png_get_eXIf", 75, 0, 0 },
-	{ "png_get_eXIf_1", 77, 0, 0 },
-	{ "png_get_error_ptr", 78, 0, 0 },
-	{ "png_get_filter_type", 60, 0, 0 },
-	{ "png_get_gAMA", 79, 0, 0 },
-	{ "png_get_gAMA_fixed", 80, 0, 0 },
-	{ "png_get_hIST", 81, 0, 0 },
-	{ "png_get_header_ver", 73, 0, 0 },
-	{ "png_get_header_version", 73, 0, 0 },
-	{ "png_get_iCCP", 84, 0, 0 },
-	{ "png_get_image_height", 86, 0, 0 },
-	{ "png_get_image_width", 86, 0, 0 },
-	{ "png_get_int_32", 87, 0, 0 },
-	{ "png_get_interlace_type", 60, 0, 0 },
-	{ "png_get_io_chunk_type", 71, 0, 0 },
-	{ "png_get_io_ptr", 78, 0, 0 },
-	{ "png_get_io_state", 71, 0, 0 },
-	{ "png_get_libpng_ver", 73, 0, 0 },
-	{ "png_get_mDCV", 90, 0, 0 },
-	{ "png_get_mDCV_fixed", 91, 0, 0 },
-	{ "png_get_mem_ptr", 78, 0, 0 },
-	{ "png_get_oFFs", 92, 0, 0 },
-	{ "png_get_pCAL", 93, 0, 0 },
-	{ "png_get_pHYs", 95, 0, 0 },
-	{ "png_get_pHYs_dpi", 95, 0, 0 },
-	{ "png_get_palette_max", 96, 0, 0 },
-	{ "png_get_pixel_aspect_ratio", 97, 0, 0 },
-	{ "png_get_pixel_aspect_ratio_fixed", 96, 0, 0 },
-	{ "png_get_pixels_per_inch", 86, 0, 0 },
-	{ "png_get_pixels_per_meter", 86, 0, 0 },
-	{ "png_get_progressive_ptr", 78, 0, 0 },
-	{ "png_get_rgb_to_gray_status", 74, 0, 0 },
-	{ "png_get_rowbytes", 99, 0, 0 },
-	{ "png_get_rows", 100, 0, 0 },
-	{ "png_get_sBIT", 101, 0, 0 },
-	{ "png_get_sCAL", 105, 0, 0 },
-	{ "png_get_sCAL_fixed", 92, 0, 0 },
-	{ "png_get_sCAL_s", 106, 0, 0 },
-	{ "png_get_sPLT", 107, 0, 0 },
-	{ "png_get_sRGB", 80, 0, 0 },
-	{ "png_get_signature", 113, 0, 0 },
-	{ "png_get_tIME", 114, 0, 0 },
-	{ "png_get_tRNS", 116, 0, 0 },
-	{ "png_get_text", 117, 0, 0 },
-	{ "png_get_uint_16", 121, 0, 0 },
-	{ "png_get_uint_31", 122, 0, 0 },
-	{ "png_get_uint_32", 123, 0, 0 },
-	{ "png_get_unknown_chunks", 124, 0, 0 },
-	{ "png_get_user_chunk_ptr", 78, 0, 0 },
-	{ "png_get_user_height_max", 71, 0, 0 },
-	{ "png_get_user_transform_ptr", 78, 0, 0 },
-	{ "png_get_user_width_max", 71, 0, 0 },
-	{ "png_get_valid", 129, 0, 0 },
-	{ "png_get_x_offset_inches", 97, 0, 0 },
-	{ "png_get_x_offset_inches_fixed", 96, 0, 0 },
-	{ "png_get_x_offset_microns", 96, 0, 0 },
-	{ "png_get_x_offset_pixels", 96, 0, 0 },
-	{ "png_get_x_pixels_per_inch", 86, 0, 0 },
-	{ "png_get_x_pixels_per_meter", 86, 0, 0 },
-	{ "png_get_y_offset_inches", 97, 0, 0 },
-	{ "png_get_y_offset_inches_fixed", 96, 0, 0 },
-	{ "png_get_y_offset_microns", 96, 0, 0 },
-	{ "png_get_y_offset_pixels", 96, 0, 0 },
-	{ "png_get_y_pixels_per_inch", 86, 0, 0 },
-	{ "png_get_y_pixels_per_meter", 86, 0, 0 },
-	{ "png_handle_as_unknown", 130, 0, 0 },
-	{ "png_image_begin_read_from_file", 131, 0, 0 },
-	{ "png_image_begin_read_from_memory", 137, 0, 0 },
-	{ "png_image_begin_read_from_stdio", 140, 0, 0 },
-	{ "png_image_finish_read", 156, 0, 0 },
-	{ "png_image_free", 158, 0, 0 },
-	{ "png_image_write_to_file", 159, 0, 0 },
-	{ "png_image_write_to_memory", 160, 0, 0 },
-	{ "png_image_write_to_stdio", 162, 0, 0 },
-	{ "png_info_init_3", 163, 0, 0 },
-	{ "png_init_io", 164, 0, 0 },
-	{ "png_longjmp", 165, 0, 0 },
-	{ "png_malloc", 13, 0, 0 },
-	{ "png_malloc_default", 13, 0, 0 },
-	{ "png_malloc_warn", 13, 0, 0 },
-	{ "png_permit_mng_features", 166, 0, 0 },
-	{ "png_process_data", 167, 0, 0 },
-	{ "png_process_data_pause", 168, 0, 0 },
-	{ "png_process_data_skip", 169, 0, 0 },
-	{ "png_progressive_combine_row", 170, 0, 0 },
-	{ "png_read_end", 171, 0, 0 },
-	{ "png_read_image", 172, 0, 2 },
-	{ "png_read_info", 171, 2, 0 },
-	{ "png_read_png", 173, 2, 0 },
-	{ "png_read_row", 174, 2, 0 },
-	{ "png_read_rows", 175, 2, 4 },
-	{ "png_read_update_info", 171, 6, 0 },
-	{ "png_reset_zstream", 176, 6, 0 },
-	{ "png_save_int_32", 177, 6, 0 },
-	{ "png_save_uint_16", 178, 6, 0 },
-	{ "png_save_uint_32", 178, 6, 0 },
-	{ "png_set_IHDR", 179, 6, 0 },
-	{ "png_set_PLTE", 180, 6, 0 },
-	{ "png_set_add_alpha", 181, 6, 0 },
-	{ "png_set_alpha_mode", 182, 6, 0 },
-	{ "png_set_alpha_mode_fixed", 183, 6, 0 },
-	{ "png_set_bKGD", 184, 6, 0 },
-	{ "png_set_background", 186, 6, 0 },
-	{ "png_set_background_fixed", 187, 6, 0 },
-	{ "png_set_benign_errors", 188, 6, 0 },
-	{ "png_set_bgr", 189, 6, 0 },
-	{ "png_set_cHRM", 190, 6, 0 },
-	{ "png_set_cHRM_XYZ", 191, 6, 0 },
-	{ "png_set_cHRM_XYZ_fixed", 192, 6, 0 },
-	{ "png_set_cHRM_fixed", 193, 6, 0 },
-	{ "png_set_cICP", 194, 6, 0 },
-	{ "png_set_cLLI", 195, 6, 0 },
-	{ "png_set_cLLI_fixed", 196, 6, 0 },
-	{ "png_set_check_for_invalid_index", 188, 6, 0 },
-	{ "png_set_chunk_cache_max", 197, 6, 0 },
-	{ "png_set_chunk_malloc_max", 198, 6, 0 },
-	{ "png_set_compression_buffer_size", 198, 6, 0 },
-	{ "png_set_compression_level", 188, 6, 0 },
-	{ "png_set_compression_mem_level", 188, 6, 0 },
-	{ "png_set_compression_method", 188, 6, 0 },
-	{ "png_set_compression_strategy", 188, 6, 0 },
-	{ "png_set_compression_window_bits", 188, 6, 0 },
-	{ "png_set_crc_action", 183, 6, 0 },
-	{ "png_set_eXIf", 199, 6, 0 },
-	{ "png_set_eXIf_1", 200, 6, 0 },
-	{ "png_set_error_fn", 201, 6, 0 },
-	{ "png_set_expand", 189, 6, 0 },
-	{ "png_set_expand_16", 189, 6, 0 },
-	{ "png_set_expand_gray_1_2_4_to_8", 189, 6, 0 },
-	{ "png_set_filler", 181, 6, 0 },
-	{ "png_set_filter", 183, 6, 0 },
-	{ "png_set_filter_heuristics", 202, 6, 0 },
-	{ "png_set_filter_heuristics_fixed", 205, 6, 0 },
-	{ "png_set_flush", 188, 6, 0 },
-	{ "png_set_gAMA", 208, 6, 0 },
-	{ "png_set_gAMA_fixed", 209, 6, 0 },
-	{ "png_set_gamma", 210, 6, 0 },
-	{ "png_set_gamma_fixed", 183, 6, 0 },
-	{ "png_set_gray_to_rgb", 189, 6, 0 },
-	{ "png_set_hIST", 211, 6, 0 },
-	{ "png_set_iCCP", 214, 6, 0 },
-	{ "png_set_interlace_handling", 176, 6, 0 },
-	{ "png_set_invalid", 209, 6, 0 },
-	{ "png_set_invert_alpha", 189, 6, 0 },
-	{ "png_set_invert_mono", 189, 6, 0 },
-	{ "png_set_keep_unknown_chunks", 215, 6, 0 },
-	{ "png_set_longjmp_fn", 216, 6, 0 },
-	{ "png_set_mDCV", 228, 6, 0 },
-	{ "png_set_mDCV_fixed", 229, 6, 0 },
-	{ "png_set_mem_fn", 230, 6, 0 },
-	{ "png_set_oFFs", 231, 6, 0 },
-	{ "png_set_option", 232, 6, 0 },
-	{ "png_set_pCAL", 233, 6, 0 },
-	{ "png_set_pHYs", 234, 6, 0 },
-	{ "png_set_packing", 189, 6, 0 },
-	{ "png_set_packswap", 189, 6, 0 },
-	{ "png_set_palette_to_rgb", 189, 6, 0 },
-	{ "png_set_progressive_read_fn", 235, 6, 0 },
-	{ "png_set_quantize", 239, 6, 2 },
-	{ "png_set_read_fn", 240, 8, 0 },
-	{ "png_set_read_status_fn", 243, 8, 0 },
-	{ "png_set_read_user_chunk_fn", 245, 8, 0 },
-	{ "png_set_read_user_transform_fn", 248, 8, 0 },
-	{ "png_set_rgb_to_gray", 253, 8, 0 },
-	{ "png_set_rgb_to_gray_fixed", 254, 8, 0 },
-	{ "png_set_rows", 255, 8, 0 },
-	{ "png_set_sBIT", 256, 8, 0 },
-	{ "png_set_sCAL", 258, 8, 0 },
-	{ "png_set_sCAL_fixed", 231, 8, 0 },
-	{ "png_set_sCAL_s", 259, 8, 0 },
-	{ "png_set_sPLT", 260, 8, 2 },
-	{ "png_set_sRGB", 209, 10, 0 },
-	{ "png_set_sRGB_gAMA_and_cHRM", 209, 10, 0 },
-	{ "png_set_scale_16", 189, 10, 0 },
-	{ "png_set_shift", 262, 10, 0 },
-	{ "png_set_sig_bytes", 188, 10, 0 },
-	{ "png_set_strip_16", 189, 10, 0 },
-	{ "png_set_strip_alpha", 189, 10, 0 },
-	{ "png_set_swap", 189, 10, 0 },
-	{ "png_set_swap_alpha", 189, 10, 0 },
-	{ "png_set_tIME", 263, 10, 0 },
-	{ "png_set_tRNS", 264, 10, 0 },
-	{ "png_set_tRNS_to_alpha", 189, 10, 0 },
-	{ "png_set_text", 265, 10, 2 },
-	{ "png_set_text_compression_level", 188, 12, 0 },
-	{ "png_set_text_compression_mem_level", 188, 12, 0 },
-	{ "png_set_text_compression_method", 188, 12, 0 },
-	{ "png_set_text_compression_strategy", 188, 12, 0 },
-	{ "png_set_text_compression_window_bits", 188, 12, 0 },
-	{ "png_set_unknown_chunk_location", 267, 12, 0 },
-	{ "png_set_unknown_chunks", 268, 12, 2 },
-	{ "png_set_user_limits", 270, 14, 0 },
-	{ "png_set_user_transform_info", 271, 14, 0 },
-	{ "png_set_write_fn", 272, 14, 0 },
-	{ "png_set_write_status_fn", 243, 14, 0 },
-	{ "png_set_write_user_transform_fn", 248, 14, 0 },
-	{ "png_sig_cmp", 274, 14, 0 },
-	{ "png_start_read_image", 189, 14, 0 },
-	{ "png_warning", 2, 14, 0 },
-	{ "png_write_chunk", 275, 14, 0 },
-	{ "png_write_chunk_data", 276, 14, 0 },
-	{ "png_write_chunk_end", 189, 14, 0 },
-	{ "png_write_chunk_start", 277, 14, 0 },
-	{ "png_write_end", 171, 14, 0 },
-	{ "png_write_flush", 189, 14, 0 },
-	{ "png_write_image", 172, 14, 2 },
-	{ "png_write_info", 278, 16, 0 },
-	{ "png_write_info_before_PLTE", 278, 16, 0 },
-	{ "png_write_png", 173, 16, 0 },
-	{ "png_write_row", 279, 16, 0 },
-	{ "png_write_rows", 280, 16, 2 },
-	{ "png_write_sig", 189, 18, 0 },
+	{ 16518, 0, 0, 0 }, // png_access_version_number
+	{ 16544, 2, 0, 0 }, // png_benign_error
+	{ 16561, 8, 0, 0 }, // png_build_grayscale_palette
+	{ 16589, 13, 0, 0 }, // png_calloc
+	{ 16600, 2, 0, 0 }, // png_chunk_benign_error
+	{ 16623, 16, 0, 0 }, // png_chunk_error
+	{ 16639, 2, 0, 0 }, // png_chunk_warning
+	{ 16657, 17, 0, 0 }, // png_convert_from_struct_tm
+	{ 16684, 24, 0, 0 }, // png_convert_from_time_t
+	{ 16708, 25, 0, 0 }, // png_convert_to_rfc1123
+	{ 16731, 28, 0, 0 }, // png_convert_to_rfc1123_buffer
+	{ 16761, 31, 0, 0 }, // png_create_info_struct
+	{ 16784, 34, 0, 0 }, // png_create_read_struct
+	{ 16807, 37, 0, 0 }, // png_create_read_struct_2
+	{ 16832, 34, 0, 0 }, // png_create_write_struct
+	{ 16856, 37, 0, 0 }, // png_create_write_struct_2
+	{ 16882, 42, 0, 0 }, // png_data_freer
+	{ 16897, 43, 0, 0 }, // png_destroy_info_struct
+	{ 16921, 45, 0, 0 }, // png_destroy_read_struct
+	{ 16945, 47, 0, 0 }, // png_destroy_write_struct
+	{ 16970, 16, 0, 0 }, // png_error
+	{ 16980, 48, 0, 0 }, // png_free
+	{ 16989, 49, 0, 0 }, // png_free_data
+	{ 17003, 48, 0, 0 }, // png_free_default
+	{ 17020, 50, 0, 0 }, // png_get_IHDR
+	{ 17033, 54, 0, 0 }, // png_get_PLTE
+	{ 17046, 56, 0, 0 }, // png_get_bKGD
+	{ 17059, 60, 0, 0 }, // png_get_bit_depth
+	{ 17077, 61, 0, 0 }, // png_get_cHRM
+	{ 17090, 64, 0, 0 }, // png_get_cHRM_XYZ
+	{ 17107, 65, 0, 0 }, // png_get_cHRM_XYZ_fixed
+	{ 17130, 66, 0, 0 }, // png_get_cHRM_fixed
+	{ 17149, 67, 0, 0 }, // png_get_cICP
+	{ 17162, 69, 0, 0 }, // png_get_cLLI
+	{ 17175, 70, 0, 0 }, // png_get_cLLI_fixed
+	{ 17194, 60, 0, 0 }, // png_get_channels
+	{ 17211, 71, 0, 0 }, // png_get_chunk_cache_max
+	{ 17235, 72, 0, 0 }, // png_get_chunk_malloc_max
+	{ 17260, 60, 0, 0 }, // png_get_color_type
+	{ 17279, 72, 0, 0 }, // png_get_compression_buffer_size
+	{ 17311, 60, 0, 0 }, // png_get_compression_type
+	{ 17336, 73, 0, 0 }, // png_get_copyright
+	{ 17354, 74, 0, 0 }, // png_get_current_pass_number
+	{ 17382, 71, 0, 0 }, // png_get_current_row_number
+	{ 17409, 75, 0, 0 }, // png_get_eXIf
+	{ 17422, 77, 0, 0 }, // png_get_eXIf_1
+	{ 17437, 78, 0, 0 }, // png_get_error_ptr
+	{ 17455, 60, 0, 0 }, // png_get_filter_type
+	{ 17475, 79, 0, 0 }, // png_get_gAMA
+	{ 17488, 80, 0, 0 }, // png_get_gAMA_fixed
+	{ 17507, 81, 0, 0 }, // png_get_hIST
+	{ 17520, 73, 0, 0 }, // png_get_header_ver
+	{ 17539, 73, 0, 0 }, // png_get_header_version
+	{ 17562, 84, 0, 0 }, // png_get_iCCP
+	{ 17575, 86, 0, 0 }, // png_get_image_height
+	{ 17596, 86, 0, 0 }, // png_get_image_width
+	{ 17616, 87, 0, 0 }, // png_get_int_32
+	{ 17631, 60, 0, 0 }, // png_get_interlace_type
+	{ 17654, 71, 0, 0 }, // png_get_io_chunk_type
+	{ 17676, 78, 0, 0 }, // png_get_io_ptr
+	{ 17691, 71, 0, 0 }, // png_get_io_state
+	{ 17708, 73, 0, 0 }, // png_get_libpng_ver
+	{ 17727, 90, 0, 0 }, // png_get_mDCV
+	{ 17740, 91, 0, 0 }, // png_get_mDCV_fixed
+	{ 17759, 78, 0, 0 }, // png_get_mem_ptr
+	{ 17775, 92, 0, 0 }, // png_get_oFFs
+	{ 17788, 93, 0, 0 }, // png_get_pCAL
+	{ 17801, 95, 0, 0 }, // png_get_pHYs
+	{ 17814, 95, 0, 0 }, // png_get_pHYs_dpi
+	{ 17831, 96, 0, 0 }, // png_get_palette_max
+	{ 17851, 97, 0, 0 }, // png_get_pixel_aspect_ratio
+	{ 17878, 96, 0, 0 }, // png_get_pixel_aspect_ratio_fixed
+	{ 17911, 86, 0, 0 }, // png_get_pixels_per_inch
+	{ 17935, 86, 0, 0 }, // png_get_pixels_per_meter
+	{ 17960, 78, 0, 0 }, // png_get_progressive_ptr
+	{ 17984, 74, 0, 0 }, // png_get_rgb_to_gray_status
+	{ 18011, 99, 0, 0 }, // png_get_rowbytes
+	{ 18028, 100, 0, 0 }, // png_get_rows
+	{ 18041, 101, 0, 0 }, // png_get_sBIT
+	{ 18054, 105, 0, 0 }, // png_get_sCAL
+	{ 18067, 92, 0, 0 }, // png_get_sCAL_fixed
+	{ 18086, 106, 0, 0 }, // png_get_sCAL_s
+	{ 18101, 107, 0, 0 }, // png_get_sPLT
+	{ 18114, 80, 0, 0 }, // png_get_sRGB
+	{ 18127, 113, 0, 0 }, // png_get_signature
+	{ 18145, 114, 0, 0 }, // png_get_tIME
+	{ 18158, 116, 0, 0 }, // png_get_tRNS
+	{ 18171, 117, 0, 0 }, // png_get_text
+	{ 18184, 121, 0, 0 }, // png_get_uint_16
+	{ 18200, 122, 0, 0 }, // png_get_uint_31
+	{ 18216, 123, 0, 0 }, // png_get_uint_32
+	{ 18232, 124, 0, 0 }, // png_get_unknown_chunks
+	{ 18255, 78, 0, 0 }, // png_get_user_chunk_ptr
+	{ 18278, 71, 0, 0 }, // png_get_user_height_max
+	{ 18302, 78, 0, 0 }, // png_get_user_transform_ptr
+	{ 18329, 71, 0, 0 }, // png_get_user_width_max
+	{ 18352, 129, 0, 0 }, // png_get_valid
+	{ 18366, 97, 0, 0 }, // png_get_x_offset_inches
+	{ 18390, 96, 0, 0 }, // png_get_x_offset_inches_fixed
+	{ 18420, 96, 0, 0 }, // png_get_x_offset_microns
+	{ 18445, 96, 0, 0 }, // png_get_x_offset_pixels
+	{ 18469, 86, 0, 0 }, // png_get_x_pixels_per_inch
+	{ 18495, 86, 0, 0 }, // png_get_x_pixels_per_meter
+	{ 18522, 97, 0, 0 }, // png_get_y_offset_inches
+	{ 18546, 96, 0, 0 }, // png_get_y_offset_inches_fixed
+	{ 18576, 96, 0, 0 }, // png_get_y_offset_microns
+	{ 18601, 96, 0, 0 }, // png_get_y_offset_pixels
+	{ 18625, 86, 0, 0 }, // png_get_y_pixels_per_inch
+	{ 18651, 86, 0, 0 }, // png_get_y_pixels_per_meter
+	{ 18678, 130, 0, 0 }, // png_handle_as_unknown
+	{ 18700, 131, 0, 0 }, // png_image_begin_read_from_file
+	{ 18731, 137, 0, 0 }, // png_image_begin_read_from_memory
+	{ 18764, 140, 0, 0 }, // png_image_begin_read_from_stdio
+	{ 18796, 156, 0, 0 }, // png_image_finish_read
+	{ 18818, 158, 0, 0 }, // png_image_free
+	{ 18833, 159, 0, 0 }, // png_image_write_to_file
+	{ 18857, 160, 0, 0 }, // png_image_write_to_memory
+	{ 18883, 162, 0, 0 }, // png_image_write_to_stdio
+	{ 18908, 163, 0, 0 }, // png_info_init_3
+	{ 18924, 164, 0, 0 }, // png_init_io
+	{ 18936, 165, 0, 0 }, // png_longjmp
+	{ 18948, 13, 0, 0 }, // png_malloc
+	{ 18959, 13, 0, 0 }, // png_malloc_default
+	{ 18978, 13, 0, 0 }, // png_malloc_warn
+	{ 18994, 166, 0, 0 }, // png_permit_mng_features
+	{ 19018, 167, 0, 0 }, // png_process_data
+	{ 19035, 168, 0, 0 }, // png_process_data_pause
+	{ 19058, 169, 0, 0 }, // png_process_data_skip
+	{ 19080, 170, 0, 0 }, // png_progressive_combine_row
+	{ 19108, 171, 0, 0 }, // png_read_end
+	{ 19121, 172, 0, 2 }, // png_read_image
+	{ 19136, 171, 2, 0 }, // png_read_info
+	{ 19150, 173, 2, 0 }, // png_read_png
+	{ 19163, 174, 2, 0 }, // png_read_row
+	{ 19176, 175, 2, 4 }, // png_read_rows
+	{ 19190, 171, 6, 0 }, // png_read_update_info
+	{ 19211, 176, 6, 0 }, // png_reset_zstream
+	{ 19229, 177, 6, 0 }, // png_save_int_32
+	{ 19245, 178, 6, 0 }, // png_save_uint_16
+	{ 19262, 178, 6, 0 }, // png_save_uint_32
+	{ 19279, 179, 6, 0 }, // png_set_IHDR
+	{ 19292, 180, 6, 0 }, // png_set_PLTE
+	{ 19305, 181, 6, 0 }, // png_set_add_alpha
+	{ 19323, 182, 6, 0 }, // png_set_alpha_mode
+	{ 19342, 183, 6, 0 }, // png_set_alpha_mode_fixed
+	{ 19367, 184, 6, 0 }, // png_set_bKGD
+	{ 19380, 186, 6, 0 }, // png_set_background
+	{ 19399, 187, 6, 0 }, // png_set_background_fixed
+	{ 19424, 188, 6, 0 }, // png_set_benign_errors
+	{ 19446, 189, 6, 0 }, // png_set_bgr
+	{ 19458, 190, 6, 0 }, // png_set_cHRM
+	{ 19471, 191, 6, 0 }, // png_set_cHRM_XYZ
+	{ 19488, 192, 6, 0 }, // png_set_cHRM_XYZ_fixed
+	{ 19511, 193, 6, 0 }, // png_set_cHRM_fixed
+	{ 19530, 194, 6, 0 }, // png_set_cICP
+	{ 19543, 195, 6, 0 }, // png_set_cLLI
+	{ 19556, 196, 6, 0 }, // png_set_cLLI_fixed
+	{ 19575, 188, 6, 0 }, // png_set_check_for_invalid_index
+	{ 19607, 197, 6, 0 }, // png_set_chunk_cache_max
+	{ 19631, 198, 6, 0 }, // png_set_chunk_malloc_max
+	{ 19656, 198, 6, 0 }, // png_set_compression_buffer_size
+	{ 19688, 188, 6, 0 }, // png_set_compression_level
+	{ 19714, 188, 6, 0 }, // png_set_compression_mem_level
+	{ 19744, 188, 6, 0 }, // png_set_compression_method
+	{ 19771, 188, 6, 0 }, // png_set_compression_strategy
+	{ 19800, 188, 6, 0 }, // png_set_compression_window_bits
+	{ 19832, 183, 6, 0 }, // png_set_crc_action
+	{ 19851, 199, 6, 0 }, // png_set_eXIf
+	{ 19864, 200, 6, 0 }, // png_set_eXIf_1
+	{ 19879, 201, 6, 0 }, // png_set_error_fn
+	{ 19896, 189, 6, 0 }, // png_set_expand
+	{ 19911, 189, 6, 0 }, // png_set_expand_16
+	{ 19929, 189, 6, 0 }, // png_set_expand_gray_1_2_4_to_8
+	{ 19960, 181, 6, 0 }, // png_set_filler
+	{ 19975, 183, 6, 0 }, // png_set_filter
+	{ 19990, 202, 6, 0 }, // png_set_filter_heuristics
+	{ 20016, 205, 6, 0 }, // png_set_filter_heuristics_fixed
+	{ 20048, 188, 6, 0 }, // png_set_flush
+	{ 20062, 208, 6, 0 }, // png_set_gAMA
+	{ 20075, 209, 6, 0 }, // png_set_gAMA_fixed
+	{ 20094, 210, 6, 0 }, // png_set_gamma
+	{ 20108, 183, 6, 0 }, // png_set_gamma_fixed
+	{ 20128, 189, 6, 0 }, // png_set_gray_to_rgb
+	{ 20148, 211, 6, 0 }, // png_set_hIST
+	{ 20161, 214, 6, 0 }, // png_set_iCCP
+	{ 20174, 176, 6, 0 }, // png_set_interlace_handling
+	{ 20201, 209, 6, 0 }, // png_set_invalid
+	{ 20217, 189, 6, 0 }, // png_set_invert_alpha
+	{ 20238, 189, 6, 0 }, // png_set_invert_mono
+	{ 20258, 215, 6, 0 }, // png_set_keep_unknown_chunks
+	{ 20286, 216, 6, 0 }, // png_set_longjmp_fn
+	{ 20305, 228, 6, 0 }, // png_set_mDCV
+	{ 20318, 229, 6, 0 }, // png_set_mDCV_fixed
+	{ 20337, 230, 6, 0 }, // png_set_mem_fn
+	{ 20352, 231, 6, 0 }, // png_set_oFFs
+	{ 20365, 232, 6, 0 }, // png_set_option
+	{ 20380, 233, 6, 0 }, // png_set_pCAL
+	{ 20393, 234, 6, 0 }, // png_set_pHYs
+	{ 20406, 189, 6, 0 }, // png_set_packing
+	{ 20422, 189, 6, 0 }, // png_set_packswap
+	{ 20439, 189, 6, 0 }, // png_set_palette_to_rgb
+	{ 20462, 235, 6, 0 }, // png_set_progressive_read_fn
+	{ 20490, 239, 6, 2 }, // png_set_quantize
+	{ 20507, 240, 8, 0 }, // png_set_read_fn
+	{ 20523, 243, 8, 0 }, // png_set_read_status_fn
+	{ 20546, 245, 8, 0 }, // png_set_read_user_chunk_fn
+	{ 20573, 248, 8, 0 }, // png_set_read_user_transform_fn
+	{ 20604, 253, 8, 0 }, // png_set_rgb_to_gray
+	{ 20624, 254, 8, 0 }, // png_set_rgb_to_gray_fixed
+	{ 20650, 255, 8, 0 }, // png_set_rows
+	{ 20663, 256, 8, 0 }, // png_set_sBIT
+	{ 20676, 258, 8, 0 }, // png_set_sCAL
+	{ 20689, 231, 8, 0 }, // png_set_sCAL_fixed
+	{ 20708, 259, 8, 0 }, // png_set_sCAL_s
+	{ 20723, 260, 8, 2 }, // png_set_sPLT
+	{ 20736, 209, 10, 0 }, // png_set_sRGB
+	{ 20749, 209, 10, 0 }, // png_set_sRGB_gAMA_and_cHRM
+	{ 20776, 189, 10, 0 }, // png_set_scale_16
+	{ 20793, 262, 10, 0 }, // png_set_shift
+	{ 20807, 188, 10, 0 }, // png_set_sig_bytes
+	{ 20825, 189, 10, 0 }, // png_set_strip_16
+	{ 20842, 189, 10, 0 }, // png_set_strip_alpha
+	{ 20862, 189, 10, 0 }, // png_set_swap
+	{ 20875, 189, 10, 0 }, // png_set_swap_alpha
+	{ 20894, 263, 10, 0 }, // png_set_tIME
+	{ 20907, 264, 10, 0 }, // png_set_tRNS
+	{ 20920, 189, 10, 0 }, // png_set_tRNS_to_alpha
+	{ 20942, 265, 10, 2 }, // png_set_text
+	{ 20955, 188, 12, 0 }, // png_set_text_compression_level
+	{ 20986, 188, 12, 0 }, // png_set_text_compression_mem_level
+	{ 21021, 188, 12, 0 }, // png_set_text_compression_method
+	{ 21053, 188, 12, 0 }, // png_set_text_compression_strategy
+	{ 21087, 188, 12, 0 }, // png_set_text_compression_window_bits
+	{ 21124, 267, 12, 0 }, // png_set_unknown_chunk_location
+	{ 21155, 268, 12, 2 }, // png_set_unknown_chunks
+	{ 21178, 270, 14, 0 }, // png_set_user_limits
+	{ 21198, 271, 14, 0 }, // png_set_user_transform_info
+	{ 21226, 272, 14, 0 }, // png_set_write_fn
+	{ 21243, 243, 14, 0 }, // png_set_write_status_fn
+	{ 21267, 248, 14, 0 }, // png_set_write_user_transform_fn
+	{ 21299, 274, 14, 0 }, // png_sig_cmp
+	{ 21311, 189, 14, 0 }, // png_start_read_image
+	{ 21332, 2, 14, 0 }, // png_warning
+	{ 21344, 275, 14, 0 }, // png_write_chunk
+	{ 21360, 276, 14, 0 }, // png_write_chunk_data
+	{ 21381, 189, 14, 0 }, // png_write_chunk_end
+	{ 21401, 277, 14, 0 }, // png_write_chunk_start
+	{ 21423, 171, 14, 0 }, // png_write_end
+	{ 21437, 189, 14, 0 }, // png_write_flush
+	{ 21453, 172, 14, 2 }, // png_write_image
+	{ 21469, 278, 16, 0 }, // png_write_info
+	{ 21484, 278, 16, 0 }, // png_write_info_before_PLTE
+	{ 21511, 173, 16, 0 }, // png_write_png
+	{ 21525, 279, 16, 0 }, // png_write_row
+	{ 21539, 280, 16, 2 }, // png_write_rows
+	{ 21554, 189, 18, 0 }, // png_write_sig
 };
+
+static const char strings[] =
+	"\0"
+	"unsigned int (void)\0"
+	"unsigned int\0"
+	"void (const struct png_struct_def *, const char *)\0"
+	"void\0"
+	"const struct png_struct_def *\0"
+	"const struct png_struct_def\0"
+	"const char *\0"
+	"const char\0"
+	"void (int, struct png_color_struct *)\0"
+	"int\0"
+	"struct png_color_struct *\0"
+	"struct png_color_struct\0"
+	"unsigned char\0"
+	"void *(const struct png_struct_def *, unsigned long)\0"
+	"void *\0"
+	"unsigned long\0"
+	"void (const struct png_struct_def *, const char *) __attribute__((noreturn))\0"
+	"void (struct png_time_struct *, const struct tm *)\0"
+	"struct png_time_struct *\0"
+	"struct png_time_struct\0"
+	"unsigned short\0"
+	"const struct tm *\0"
+	"const struct tm\0"
+	"long\0"
+	"void (struct png_time_struct *, long)\0"
+	"const char *(struct png_struct_def *, const struct png_time_struct *)\0"
+	"struct png_struct_def *\0"
+	"const struct png_time_struct *\0"
+	"int (char *, const struct png_time_struct *)\0"
+	"char *\0"
+	"char\0"
+	"struct png_info_def *(const struct png_struct_def *)\0"
+	"struct png_info_def *\0"
+	"struct png_info_def\0"
+	"struct png_struct_def *(const char *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *))\0"
+	"void (*)(struct png_struct_def *, const char *)\0"
+	"void (struct png_struct_def *, const char *)\0"
+	"struct png_struct_def *(const char *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *), void *, void *(*)(struct png_struct_def *, unsigned long), void (*)(struct png_struct_def *, void *))\0"
+	"void *(*)(struct png_struct_def *, unsigned long)\0"
+	"void *(struct png_struct_def *, unsigned long)\0"
+	"void (*)(struct png_struct_def *, void *)\0"
+	"void (struct png_struct_def *, void *)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, unsigned int)\0"
+	"void (const struct png_struct_def *, struct png_info_def **)\0"
+	"struct png_info_def **\0"
+	"void (struct png_struct_def **, struct png_info_def **, struct png_info_def **)\0"
+	"struct png_struct_def **\0"
+	"void (struct png_struct_def **, struct png_info_def **)\0"
+	"void (const struct png_struct_def *, void *)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned int, int)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *, int *, int *, int *, int *, int *)\0"
+	"const struct png_info_def *\0"
+	"unsigned int *\0"
+	"int *\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_struct **, int *)\0"
+	"struct png_color_struct **\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_16_struct **)\0"
+	"struct png_color_16_struct **\0"
+	"struct png_color_16_struct *\0"
+	"struct png_color_16_struct\0"
+	"unsigned char (const struct png_struct_def *, const struct png_info_def *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *)\0"
+	"double *\0"
+	"double\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *, double *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *, int *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned char *, unsigned char *, unsigned char *, unsigned char *)\0"
+	"unsigned char *\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *)\0"
+	"unsigned int (const struct png_struct_def *)\0"
+	"unsigned long (const struct png_struct_def *)\0"
+	"const char *(const struct png_struct_def *)\0"
+	"unsigned char (const struct png_struct_def *)\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned char **)\0"
+	"unsigned char **\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned char **)\0"
+	"void *(const struct png_struct_def *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, double *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, int *)\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned short **)\0"
+	"unsigned short **\0"
+	"unsigned short *\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, char **, int *, unsigned char **, unsigned int *)\0"
+	"char **\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *)\0"
+	"int (const unsigned char *)\0"
+	"const unsigned char *\0"
+	"const unsigned char\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, double *, double *, double *, double *, double *, double *, double *, double *, double *, double *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *, int *, int *, int *, int *, int *, unsigned int *, unsigned int *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, int *, int *)\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, char **, int *, int *, int *, int *, char **, char ***)\0"
+	"char ***\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int *, unsigned int *, int *)\0"
+	"int (const struct png_struct_def *, const struct png_info_def *)\0"
+	"float (const struct png_struct_def *, const struct png_info_def *)\0"
+	"float\0"
+	"unsigned long (const struct png_struct_def *, const struct png_info_def *)\0"
+	"unsigned char **(const struct png_struct_def *, const struct png_info_def *)\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_color_8_struct **)\0"
+	"struct png_color_8_struct **\0"
+	"struct png_color_8_struct *\0"
+	"struct png_color_8_struct\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, double *, double *)\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, int *, char **, char **)\0"
+	"int (const struct png_struct_def *, struct png_info_def *, struct png_sPLT_struct **)\0"
+	"struct png_sPLT_struct **\0"
+	"struct png_sPLT_struct *\0"
+	"struct png_sPLT_struct\0"
+	"struct png_sPLT_entry_struct *\0"
+	"struct png_sPLT_entry_struct\0"
+	"const unsigned char *(const struct png_struct_def *, const struct png_info_def *)\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, struct png_time_struct **)\0"
+	"struct png_time_struct **\0"
+	"unsigned int (const struct png_struct_def *, struct png_info_def *, unsigned char **, int *, struct png_color_16_struct **)\0"
+	"int (const struct png_struct_def *, struct png_info_def *, struct png_text_struct **, int *)\0"
+	"struct png_text_struct **\0"
+	"struct png_text_struct *\0"
+	"struct png_text_struct\0"
+	"unsigned short (const unsigned char *)\0"
+	"unsigned int (const struct png_struct_def *, const unsigned char *)\0"
+	"unsigned int (const unsigned char *)\0"
+	"int (const struct png_struct_def *, struct png_info_def *, struct png_unknown_chunk_t **)\0"
+	"struct png_unknown_chunk_t **\0"
+	"struct png_unknown_chunk_t *\0"
+	"struct png_unknown_chunk_t\0"
+	"unsigned char[5]\0"
+	"unsigned int (const struct png_struct_def *, const struct png_info_def *, unsigned int)\0"
+	"int (const struct png_struct_def *, const unsigned char *)\0"
+	"int (png_image *, const char *)\0"
+	"png_image *\0"
+	"png_image\0"
+	"struct png_control *\0"
+	"struct png_control\0"
+	"char[64]\0"
+	"int (png_image *, const void *, unsigned long)\0"
+	"const void *\0"
+	"const void\0"
+	"int (png_image *, struct _IO_FILE *)\0"
+	"struct _IO_FILE *\0"
+	"struct _IO_FILE\0"
+	"struct _IO_marker *\0"
+	"struct _IO_marker\0"
+	"char[1]\0"
+	"signed char\0"
+	"struct _IO_codecvt *\0"
+	"struct _IO_codecvt\0"
+	"struct _IO_wide_data *\0"
+	"struct _IO_wide_data\0"
+	"struct _IO_FILE **\0"
+	"char[8]\0"
+	"int (png_image *, const struct png_color_struct *, void *, int, void *)\0"
+	"const struct png_color_struct *\0"
+	"void (png_image *)\0"
+	"int (png_image *, const char *, int, const void *, int, const void *)\0"
+	"int (png_image *, void *, unsigned long *, int, const void *, int, const void *)\0"
+	"unsigned long *\0"
+	"int (png_image *, struct _IO_FILE *, int, const void *, int, const void *)\0"
+	"void (struct png_info_def **, unsigned long)\0"
+	"void (struct png_struct_def *, struct _IO_FILE *)\0"
+	"void (const struct png_struct_def *, int) __attribute__((noreturn))\0"
+	"unsigned int (struct png_struct_def *, unsigned int)\0"
+	"void (struct png_struct_def *, struct png_info_def *, unsigned char *, unsigned long)\0"
+	"unsigned long (struct png_struct_def *, int)\0"
+	"unsigned int (struct png_struct_def *)\0"
+	"void (const struct png_struct_def *, unsigned char *, const unsigned char *)\0"
+	"void (struct png_struct_def *, struct png_info_def *)\0"
+	"void (struct png_struct_def *, unsigned char **)\0"
+	"void (struct png_struct_def *, struct png_info_def *, int, void *)\0"
+	"void (struct png_struct_def *, unsigned char *, unsigned char *)\0"
+	"void (struct png_struct_def *, unsigned char **, unsigned char **, unsigned int)\0"
+	"int (struct png_struct_def *)\0"
+	"void (unsigned char *, int)\0"
+	"void (unsigned char *, unsigned int)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int, int, int, int, int, int)\0"
+	"void (struct png_struct_def *, struct png_info_def *, const struct png_color_struct *, int)\0"
+	"void (struct png_struct_def *, unsigned int, int)\0"
+	"void (struct png_struct_def *, int, double)\0"
+	"void (struct png_struct_def *, int, int)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const struct png_color_16_struct *)\0"
+	"const struct png_color_16_struct *\0"
+	"void (struct png_struct_def *, const struct png_color_16_struct *, int, int, double)\0"
+	"void (struct png_struct_def *, const struct png_color_16_struct *, int, int, int)\0"
+	"void (struct png_struct_def *, int)\0"
+	"void (struct png_struct_def *)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double, double)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int, int)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned char, unsigned char, unsigned char, unsigned char)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, double, double)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int)\0"
+	"void (struct png_struct_def *, unsigned int)\0"
+	"void (struct png_struct_def *, unsigned long)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned char *)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned char *)\0"
+	"void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, const char *), void (*)(struct png_struct_def *, const char *))\0"
+	"void (struct png_struct_def *, int, int, const double *, const double *)\0"
+	"const double *\0"
+	"const double\0"
+	"void (struct png_struct_def *, int, int, const int *, const int *)\0"
+	"const int *\0"
+	"const int\0"
+	"void (const struct png_struct_def *, struct png_info_def *, double)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int)\0"
+	"void (struct png_struct_def *, double, double)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const unsigned short *)\0"
+	"const unsigned short *\0"
+	"const unsigned short\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const char *, int, const unsigned char *, unsigned int)\0"
+	"void (struct png_struct_def *, int, const unsigned char *, int)\0"
+	"struct __jmp_buf_tag (*(struct png_struct_def *, void (*)(struct __jmp_buf_tag *, int), unsigned long))[1]\0"
+	"struct __jmp_buf_tag (*)[1]\0"
+	"struct __jmp_buf_tag[1]\0"
+	"struct __jmp_buf_tag\0"
+	"long[8]\0"
+	"__sigset_t\0"
+	"unsigned long[16]\0"
+	"void (*)(struct __jmp_buf_tag *, int)\0"
+	"void (struct __jmp_buf_tag *, int)\0"
+	"struct __jmp_buf_tag *\0"
+	"void (const struct png_struct_def *, struct png_info_def *, double, double, double, double, double, double, double, double, double, double)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, int, int, int, int, int, int, int, unsigned int, unsigned int)\0"
+	"void (struct png_struct_def *, void *, void *(*)(struct png_struct_def *, unsigned long), void (*)(struct png_struct_def *, void *))\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, int, int)\0"
+	"int (struct png_struct_def *, int, int)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const char *, int, int, int, int, const char *, char **)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned int, unsigned int, int)\0"
+	"void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, struct png_info_def *), void (*)(struct png_struct_def *, unsigned char *, unsigned int, int), void (*)(struct png_struct_def *, struct png_info_def *))\0"
+	"void (*)(struct png_struct_def *, struct png_info_def *)\0"
+	"void (*)(struct png_struct_def *, unsigned char *, unsigned int, int)\0"
+	"void (struct png_struct_def *, unsigned char *, unsigned int, int)\0"
+	"void (struct png_struct_def *, struct png_color_struct *, int, int, const unsigned short *, int)\0"
+	"void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, unsigned char *, unsigned long))\0"
+	"void (*)(struct png_struct_def *, unsigned char *, unsigned long)\0"
+	"void (struct png_struct_def *, unsigned char *, unsigned long)\0"
+	"void (struct png_struct_def *, void (*)(struct png_struct_def *, unsigned int, int))\0"
+	"void (*)(struct png_struct_def *, unsigned int, int)\0"
+	"void (struct png_struct_def *, void *, int (*)(struct png_struct_def *, struct png_unknown_chunk_t *))\0"
+	"int (*)(struct png_struct_def *, struct png_unknown_chunk_t *)\0"
+	"int (struct png_struct_def *, struct png_unknown_chunk_t *)\0"
+	"void (struct png_struct_def *, void (*)(struct png_struct_def *, struct png_row_info_struct *, unsigned char *))\0"
+	"void (*)(struct png_struct_def *, struct png_row_info_struct *, unsigned char *)\0"
+	"void (struct png_struct_def *, struct png_row_info_struct *, unsigned char *)\0"
+	"struct png_row_info_struct *\0"
+	"struct png_row_info_struct\0"
+	"void (struct png_struct_def *, int, double, double)\0"
+	"void (struct png_struct_def *, int, int, int)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, unsigned char **)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const struct png_color_8_struct *)\0"
+	"const struct png_color_8_struct *\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, double, double)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, const char *, const char *)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const struct png_sPLT_struct *, int)\0"
+	"const struct png_sPLT_struct *\0"
+	"void (struct png_struct_def *, const struct png_color_8_struct *)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const struct png_time_struct *)\0"
+	"void (struct png_struct_def *, struct png_info_def *, const unsigned char *, int, const struct png_color_16_struct *)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const struct png_text_struct *, int)\0"
+	"const struct png_text_struct *\0"
+	"void (const struct png_struct_def *, struct png_info_def *, int, int)\0"
+	"void (const struct png_struct_def *, struct png_info_def *, const struct png_unknown_chunk_t *, int)\0"
+	"const struct png_unknown_chunk_t *\0"
+	"void (struct png_struct_def *, unsigned int, unsigned int)\0"
+	"void (struct png_struct_def *, void *, int, int)\0"
+	"void (struct png_struct_def *, void *, void (*)(struct png_struct_def *, unsigned char *, unsigned long), void (*)(struct png_struct_def *))\0"
+	"void (*)(struct png_struct_def *)\0"
+	"int (const unsigned char *, unsigned long, unsigned long)\0"
+	"void (struct png_struct_def *, const unsigned char *, const unsigned char *, unsigned long)\0"
+	"void (struct png_struct_def *, const unsigned char *, unsigned long)\0"
+	"void (struct png_struct_def *, const unsigned char *, unsigned int)\0"
+	"void (struct png_struct_def *, const struct png_info_def *)\0"
+	"void (struct png_struct_def *, const unsigned char *)\0"
+	"void (struct png_struct_def *, unsigned char **, unsigned int)\0"
+	"red\0"
+	"green\0"
+	"blue\0"
+	"year\0"
+	"month\0"
+	"day\0"
+	"hour\0"
+	"minute\0"
+	"second\0"
+	"tm_sec\0"
+	"tm_min\0"
+	"tm_hour\0"
+	"tm_mday\0"
+	"tm_mon\0"
+	"tm_year\0"
+	"tm_wday\0"
+	"tm_yday\0"
+	"tm_isdst\0"
+	"tm_gmtoff\0"
+	"tm_zone\0"
+	"index\0"
+	"gray\0"
+	"alpha\0"
+	"frequency\0"
+	"name\0"
+	"depth\0"
+	"entries\0"
+	"nentries\0"
+	"compression\0"
+	"key\0"
+	"text\0"
+	"text_length\0"
+	"itxt_length\0"
+	"lang\0"
+	"lang_key\0"
+	"data\0"
+	"size\0"
+	"location\0"
+	"opaque\0"
+	"version\0"
+	"width\0"
+	"height\0"
+	"format\0"
+	"flags\0"
+	"colormap_entries\0"
+	"warning_or_error\0"
+	"message\0"
+	"_flags\0"
+	"_IO_read_ptr\0"
+	"_IO_read_end\0"
+	"_IO_read_base\0"
+	"_IO_write_base\0"
+	"_IO_write_ptr\0"
+	"_IO_write_end\0"
+	"_IO_buf_base\0"
+	"_IO_buf_end\0"
+	"_IO_save_base\0"
+	"_IO_backup_base\0"
+	"_IO_save_end\0"
+	"_markers\0"
+	"_chain\0"
+	"_fileno\0"
+	"_flags2\0"
+	"_short_backupbuf\0"
+	"_old_offset\0"
+	"_cur_column\0"
+	"_vtable_offset\0"
+	"_shortbuf\0"
+	"_lock\0"
+	"_offset\0"
+	"_codecvt\0"
+	"_wide_data\0"
+	"_freeres_list\0"
+	"_freeres_buf\0"
+	"_prevchain\0"
+	"_mode\0"
+	"_unused3\0"
+	"_total_written\0"
+	"_unused2\0"
+	"__val\0"
+	"__jmpbuf\0"
+	"__mask_was_saved\0"
+	"__saved_mask\0"
+	"rowbytes\0"
+	"color_type\0"
+	"bit_depth\0"
+	"channels\0"
+	"pixel_depth\0"
+	"png_access_version_number\0"
+	"png_benign_error\0"
+	"png_build_grayscale_palette\0"
+	"png_calloc\0"
+	"png_chunk_benign_error\0"
+	"png_chunk_error\0"
+	"png_chunk_warning\0"
+	"png_convert_from_struct_tm\0"
+	"png_convert_from_time_t\0"
+	"png_convert_to_rfc1123\0"
+	"png_convert_to_rfc1123_buffer\0"
+	"png_create_info_struct\0"
+	"png_create_read_struct\0"
+	"png_create_read_struct_2\0"
+	"png_create_write_struct\0"
+	"png_create_write_struct_2\0"
+	"png_data_freer\0"
+	"png_destroy_info_struct\0"
+	"png_destroy_read_struct\0"
+	"png_destroy_write_struct\0"
+	"png_error\0"
+	"png_free\0"
+	"png_free_data\0"
+	"png_free_default\0"
+	"png_get_IHDR\0"
+	"png_get_PLTE\0"
+	"png_get_bKGD\0"
+	"png_get_bit_depth\0"
+	"png_get_cHRM\0"
+	"png_get_cHRM_XYZ\0"
+	"png_get_cHRM_XYZ_fixed\0"
+	"png_get_cHRM_fixed\0"
+	"png_get_cICP\0"
+	"png_get_cLLI\0"
+	"png_get_cLLI_fixed\0"
+	"png_get_channels\0"
+	"png_get_chunk_cache_max\0"
+	"png_get_chunk_malloc_max\0"
+	"png_get_color_type\0"
+	"png_get_compression_buffer_size\0"
+	"png_get_compression_type\0"
+	"png_get_copyright\0"
+	"png_get_current_pass_number\0"
+	"png_get_current_row_number\0"
+	"png_get_eXIf\0"
+	"png_get_eXIf_1\0"
+	"png_get_error_ptr\0"
+	"png_get_filter_type\0"
+	"png_get_gAMA\0"
+	"png_get_gAMA_fixed\0"
+	"png_get_hIST\0"
+	"png_get_header_ver\0"
+	"png_get_header_version\0"
+	"png_get_iCCP\0"
+	"png_get_image_height\0"
+	"png_get_image_width\0"
+	"png_get_int_32\0"
+	"png_get_interlace_type\0"
+	"png_get_io_chunk_type\0"
+	"png_get_io_ptr\0"
+	"png_get_io_state\0"
+	"png_get_libpng_ver\0"
+	"png_get_mDCV\0"
+	"png_get_mDCV_fixed\0"
+	"png_get_mem_ptr\0"
+	"png_get_oFFs\0"
+	"png_get_pCAL\0"
+	"png_get_pHYs\0"
+	"png_get_pHYs_dpi\0"
+	"png_get_palette_max\0"
+	"png_get_pixel_aspect_ratio\0"
+	"png_get_pixel_aspect_ratio_fixed\0"
+	"png_get_pixels_per_inch\0"
+	"png_get_pixels_per_meter\0"
+	"png_get_progressive_ptr\0"
+	"png_get_rgb_to_gray_status\0"
+	"png_get_rowbytes\0"
+	"png_get_rows\0"
+	"png_get_sBIT\0"
+	"png_get_sCAL\0"
+	"png_get_sCAL_fixed\0"
+	"png_get_sCAL_s\0"
+	"png_get_sPLT\0"
+	"png_get_sRGB\0"
+	"png_get_signature\0"
+	"png_get_tIME\0"
+	"png_get_tRNS\0"
+	"png_get_text\0"
+	"png_get_uint_16\0"
+	"png_get_uint_31\0"
+	"png_get_uint_32\0"
+	"png_get_unknown_chunks\0"
+	"png_get_user_chunk_ptr\0"
+	"png_get_user_height_max\0"
+	"png_get_user_transform_ptr\0"
+	"png_get_user_width_max\0"
+	"png_get_valid\0"
+	"png_get_x_offset_inches\0"
+	"png_get_x_offset_inches_fixed\0"
+	"png_get_x_offset_microns\0"
+	"png_get_x_offset_pixels\0"
+	"png_get_x_pixels_per_inch\0"
+	"png_get_x_pixels_per_meter\0"
+	"png_get_y_offset_inches\0"
+	"png_get_y_offset_inches_fixed\0"
+	"png_get_y_offset_microns\0"
+	"png_get_y_offset_pixels\0"
+	"png_get_y_pixels_per_inch\0"
+	"png_get_y_pixels_per_meter\0"
+	"png_handle_as_unknown\0"
+	"png_image_begin_read_from_file\0"
+	"png_image_begin_read_from_memory\0"
+	"png_image_begin_read_from_stdio\0"
+	"png_image_finish_read\0"
+	"png_image_free\0"
+	"png_image_write_to_file\0"
+	"png_image_write_to_memory\0"
+	"png_image_write_to_stdio\0"
+	"png_info_init_3\0"
+	"png_init_io\0"
+	"png_longjmp\0"
+	"png_malloc\0"
+	"png_malloc_default\0"
+	"png_malloc_warn\0"
+	"png_permit_mng_features\0"
+	"png_process_data\0"
+	"png_process_data_pause\0"
+	"png_process_data_skip\0"
+	"png_progressive_combine_row\0"
+	"png_read_end\0"
+	"png_read_image\0"
+	"png_read_info\0"
+	"png_read_png\0"
+	"png_read_row\0"
+	"png_read_rows\0"
+	"png_read_update_info\0"
+	"png_reset_zstream\0"
+	"png_save_int_32\0"
+	"png_save_uint_16\0"
+	"png_save_uint_32\0"
+	"png_set_IHDR\0"
+	"png_set_PLTE\0"
+	"png_set_add_alpha\0"
+	"png_set_alpha_mode\0"
+	"png_set_alpha_mode_fixed\0"
+	"png_set_bKGD\0"
+	"png_set_background\0"
+	"png_set_background_fixed\0"
+	"png_set_benign_errors\0"
+	"png_set_bgr\0"
+	"png_set_cHRM\0"
+	"png_set_cHRM_XYZ\0"
+	"png_set_cHRM_XYZ_fixed\0"
+	"png_set_cHRM_fixed\0"
+	"png_set_cICP\0"
+	"png_set_cLLI\0"
+	"png_set_cLLI_fixed\0"
+	"png_set_check_for_invalid_index\0"
+	"png_set_chunk_cache_max\0"
+	"png_set_chunk_malloc_max\0"
+	"png_set_compression_buffer_size\0"
+	"png_set_compression_level\0"
+	"png_set_compression_mem_level\0"
+	"png_set_compression_method\0"
+	"png_set_compression_strategy\0"
+	"png_set_compression_window_bits\0"
+	"png_set_crc_action\0"
+	"png_set_eXIf\0"
+	"png_set_eXIf_1\0"
+	"png_set_error_fn\0"
+	"png_set_expand\0"
+	"png_set_expand_16\0"
+	"png_set_expand_gray_1_2_4_to_8\0"
+	"png_set_filler\0"
+	"png_set_filter\0"
+	"png_set_filter_heuristics\0"
+	"png_set_filter_heuristics_fixed\0"
+	"png_set_flush\0"
+	"png_set_gAMA\0"
+	"png_set_gAMA_fixed\0"
+	"png_set_gamma\0"
+	"png_set_gamma_fixed\0"
+	"png_set_gray_to_rgb\0"
+	"png_set_hIST\0"
+	"png_set_iCCP\0"
+	"png_set_interlace_handling\0"
+	"png_set_invalid\0"
+	"png_set_invert_alpha\0"
+	"png_set_invert_mono\0"
+	"png_set_keep_unknown_chunks\0"
+	"png_set_longjmp_fn\0"
+	"png_set_mDCV\0"
+	"png_set_mDCV_fixed\0"
+	"png_set_mem_fn\0"
+	"png_set_oFFs\0"
+	"png_set_option\0"
+	"png_set_pCAL\0"
+	"png_set_pHYs\0"
+	"png_set_packing\0"
+	"png_set_packswap\0"
+	"png_set_palette_to_rgb\0"
+	"png_set_progressive_read_fn\0"
+	"png_set_quantize\0"
+	"png_set_read_fn\0"
+	"png_set_read_status_fn\0"
+	"png_set_read_user_chunk_fn\0"
+	"png_set_read_user_transform_fn\0"
+	"png_set_rgb_to_gray\0"
+	"png_set_rgb_to_gray_fixed\0"
+	"png_set_rows\0"
+	"png_set_sBIT\0"
+	"png_set_sCAL\0"
+	"png_set_sCAL_fixed\0"
+	"png_set_sCAL_s\0"
+	"png_set_sPLT\0"
+	"png_set_sRGB\0"
+	"png_set_sRGB_gAMA_and_cHRM\0"
+	"png_set_scale_16\0"
+	"png_set_shift\0"
+	"png_set_sig_bytes\0"
+	"png_set_strip_16\0"
+	"png_set_strip_alpha\0"
+	"png_set_swap\0"
+	"png_set_swap_alpha\0"
+	"png_set_tIME\0"
+	"png_set_tRNS\0"
+	"png_set_tRNS_to_alpha\0"
+	"png_set_text\0"
+	"png_set_text_compression_level\0"
+	"png_set_text_compression_mem_level\0"
+	"png_set_text_compression_method\0"
+	"png_set_text_compression_strategy\0"
+	"png_set_text_compression_window_bits\0"
+	"png_set_unknown_chunk_location\0"
+	"png_set_unknown_chunks\0"
+	"png_set_user_limits\0"
+	"png_set_user_transform_info\0"
+	"png_set_write_fn\0"
+	"png_set_write_status_fn\0"
+	"png_set_write_user_transform_fn\0"
+	"png_sig_cmp\0"
+	"png_start_read_image\0"
+	"png_warning\0"
+	"png_write_chunk\0"
+	"png_write_chunk_data\0"
+	"png_write_chunk_end\0"
+	"png_write_chunk_start\0"
+	"png_write_end\0"
+	"png_write_flush\0"
+	"png_write_image\0"
+	"png_write_info\0"
+	"png_write_info_before_PLTE\0"
+	"png_write_png\0"
+	"png_write_row\0"
+	"png_write_rows\0"
+	"png_write_sig\0";
 
 static const struct emu_hl_type_layout arm64_types[] = {
 	{ 0, 0 }, { 4, 4 }, { 0, 0 }, { 0, 0 }, { 8, 8 }, { 0, 0 },
@@ -791,7 +1414,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 const struct emu_hl_library emu_hl_lib_png = {
 	"png", "libpng16.so.16",
 	types, sizeof(types) / sizeof(types[0]),
-	fields, params, anns,
+	fields, params, anns, strings,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),
 	named, 0,
 	&darwin_arm64,

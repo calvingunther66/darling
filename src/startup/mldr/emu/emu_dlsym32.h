@@ -20,9 +20,12 @@ extern "C" {
 
 #define EMU_DLSYM32_MAX_ARGS EMU_HOST_CALL_MAX_ARGS
 
+// The strings are in the row, not behind pointers, so that the tables need no dynamic relocations (as emu_hl_str_t in
+// emu_hostlib.h). C lets an initializer fill a whole array and drops the NUL: tests/mldr/emu_dlsym32_string_args.c
+// checks that every row has one.
 struct emu_dlsym32_sig {
-	const char* name;
-	const char* sig;
+	char name[48];
+	char sig[24];
 };
 
 // A host function that reads its own arguments off the guest stack (st->esp) and sets the guest-visible result in st

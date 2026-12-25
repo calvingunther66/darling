@@ -69,6 +69,11 @@ enum emu_hl_kind {
                                  // .hostlib file): its copy, and that of what hangs off it, is brought up to date one way
 #define EMU_HL_F_GUEST_WRITES 0x80u // a STRUCT with a field the guest may set (EMU_HL_FA_GUEST_WRITES)
 
+// A name in a table: the offset of a NUL-terminated string in the library's `strings`, whose first string is empty
+// (emu_hl_str()). Pointers would need dynamic relocations, as mldr is position-independent: ld.so would write to every
+// page of these tables at each start of mldr, which is each exec in the guest, though few processes use them.
+typedef uint32_t emu_hl_str_t;
+
 struct emu_hl_type {
 	uint8_t kind;
 	uint8_t flags;
@@ -77,7 +82,7 @@ struct emu_hl_type {
 	uint32_t count;
 	uint32_t size[EMU_HL_ABI_COUNT];
 	uint32_t align[EMU_HL_ABI_COUNT];
-	const char* name;
+	emu_hl_str_t name;
 };
 
 // Annotations of a struct field, from the .hostlib file
@@ -96,7 +101,7 @@ struct emu_hl_field {
 	uint8_t ann;
 	uint32_t count;
 	uint32_t offset_bits[EMU_HL_ABI_COUNT];
-	const char* name;
+	emu_hl_str_t name;
 };
 
 // Annotations of a function, from the .hostlib file. `arg` is 1-based; 0 is the result.
@@ -135,7 +140,7 @@ struct emu_hl_ann {
 };
 
 struct emu_hl_func {
-	const char* name;
+	emu_hl_str_t name;
 	uint16_t type;     // a FUNCTION
 	uint16_t ann_first;
 	uint16_t ann_count;
@@ -143,7 +148,7 @@ struct emu_hl_func {
 
 // A type the .hostlib file names (a typedef), for code that looks types up by name
 struct emu_hl_named {
-	const char* name;
+	emu_hl_str_t name;
 	uint16_t type;
 };
 
@@ -170,12 +175,19 @@ struct emu_hl_library {
 	const struct emu_hl_field* fields;
 	const uint16_t* params;
 	const struct emu_hl_ann* anns;
+	const char* strings;               // what the names in the tables are offsets into
 	const struct emu_hl_func* funcs;   // sorted by name
 	size_t nfuncs;
 	const struct emu_hl_named* named;  // sorted by name
 	size_t nnamed;
 	const struct emu_hl_layout* darwin_arm64;  // NULL if this library has no ARM64 description
 };
+
+// The string a name in one of lib's tables stands for.
+static inline const char* emu_hl_str(const struct emu_hl_library* lib, emu_hl_str_t name)
+{
+	return lib->strings + name;
+}
 
 // The libraries mldr has descriptions of.
 extern const struct emu_hl_library* const emu_hl_libraries[];

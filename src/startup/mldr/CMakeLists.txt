@@ -200,6 +200,10 @@ add_executable(mldr_dylinker_path_test ${CMAKE_SOURCE_DIR}/tests/mldr/dylinker_p
 target_include_directories(mldr_dylinker_path_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME mldr_dylinker_path COMMAND mldr_dylinker_path_test)
 
+# the relocations ld.so applies at each start of mldr
+add_executable(mldr_startup_relocations_test ${CMAKE_SOURCE_DIR}/tests/mldr/startup_relocations.c)
+add_test(NAME mldr_startup_relocations COMMAND mldr_startup_relocations_test $<TARGET_FILE:mldr>)
+
 add_executable(mldr_fat_slice_test ${CMAKE_SOURCE_DIR}/tests/mldr/fat_slice.c fat_slice.c)
 target_include_directories(mldr_fat_slice_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME mldr_fat_slice COMMAND mldr_fat_slice_test)

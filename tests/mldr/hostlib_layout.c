@@ -50,7 +50,7 @@ static int failures;
 static const struct emu_hl_type* find_type(const struct emu_hl_library* lib, const char* name)
 {
 	for (size_t i = 0; i < lib->ntypes; i++)
-		if (strcmp(lib->types[i].name, name) == 0)
+		if (strcmp(emu_hl_str(lib, lib->types[i].name), name) == 0)
 			return &lib->types[i];
 	return NULL;
 }
@@ -69,7 +69,7 @@ static void check_field(const struct emu_hl_library* lib, const char* type, cons
 	const struct emu_hl_type* t = find_type(lib, type);
 	for (uint32_t i = 0; t != NULL && i < t->count; i++) {
 		const struct emu_hl_field* f = &lib->fields[t->first + i];
-		if (strcmp(f->name, field) == 0) {
+		if (strcmp(emu_hl_str(lib, f->name), field) == 0) {
 			if (f->offset_bits[EMU_HL_ABI_X86_64] != offset * 8) {
 				printf("FAIL: %s %s.%s: offset %u, the compiler says %zu\n", lib->name, type, field,
 					f->offset_bits[EMU_HL_ABI_X86_64] / 8, offset);

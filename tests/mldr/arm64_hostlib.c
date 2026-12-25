@@ -79,14 +79,33 @@ static const struct emu_hl_type types[NTYPES] = {
 	[F_FORMAT] = { .kind = EMU_HL_FUNCTION, .flags = EMU_HL_F_VARIADIC, .ref = I32, .first = P_FORMAT, .count = 3 },
 };
 
+// The names of the description, as offsets into its strings (emu_hl_str_t)
+enum {
+	S_A = 1, S_B = S_A + sizeof("a"), S_X = S_B + sizeof("b"), S_Y = S_X + sizeof("x"), S_Z = S_Y + sizeof("y"),
+	S_V = S_Z + sizeof("z"), S_I = S_V + sizeof("v"), S_F = S_I + sizeof("i"), S_OP = S_F + sizeof("f"),
+	S_BIAS = S_OP + sizeof("op"), S_START = S_BIAS + sizeof("bias"), S_LENGTH = S_START + sizeof("start"),
+	S_MIXED_ARGS = S_LENGTH + sizeof("length"), S_GREETING = S_MIXED_ARGS + sizeof("mixed_args"),
+	S_PAIR_VALUE = S_GREETING + sizeof("greeting"), S_PAIR_MAKE = S_PAIR_VALUE + sizeof("pair_value"),
+	S_VEC3_SCALE = S_PAIR_MAKE + sizeof("pair_make"), S_BIG_SUM = S_VEC3_SCALE + sizeof("vec3_scale"),
+	S_BIG_MAKE = S_BIG_SUM + sizeof("big_sum"), S_MIXED_VALUE = S_BIG_MAKE + sizeof("big_make"),
+	S_APPLY = S_MIXED_VALUE + sizeof("mixed_value"), S_HAND_OVER = S_APPLY + sizeof("apply"),
+	S_USE_OPS = S_HAND_OVER + sizeof("hand_over"), S_SPAN_END = S_USE_OPS + sizeof("use_ops"),
+	S_SPAN_GROW = S_SPAN_END + sizeof("span_end"), S_SUM_LIST = S_SPAN_GROW + sizeof("span_grow"),
+	S_FORMAT_TEXT = S_SUM_LIST + sizeof("sum_list"),
+};
+static const char strings[] = "\0"
+	"a\0" "b\0" "x\0" "y\0" "z\0" "v\0" "i\0" "f\0" "op\0" "bias\0" "start\0" "length\0" "mixed_args\0"
+	"greeting\0" "pair_value\0" "pair_make\0" "vec3_scale\0" "big_sum\0" "big_make\0" "mixed_value\0" "apply\0"
+	"hand_over\0" "use_ops\0" "span_end\0" "span_grow\0" "sum_list\0" "format_text\0";
+
 static const struct emu_hl_field fields[FL_END] = {
-	[FL_PAIR] = { .type = I64, .offset_bits = {0, 0}, .name = "a" }, { .type = I64, .offset_bits = {0, 64}, .name = "b" },
-	[FL_VEC3] = { .type = DOUBLE, .offset_bits = {0, 0}, .name = "x" }, { .type = DOUBLE, .offset_bits = {0, 64}, .name = "y" },
-	{ .type = DOUBLE, .offset_bits = {0, 128}, .name = "z" },
-	[FL_BIG] = { .type = ARR5, .offset_bits = {0, 0}, .name = "v" },
-	[FL_MIXED] = { .type = I32, .offset_bits = {0, 0}, .name = "i" }, { .type = FLOAT, .offset_bits = {0, 32}, .name = "f" },
-	[FL_OPS] = { .type = OP_PTR, .offset_bits = {0, 0}, .name = "op" }, { .type = I64, .offset_bits = {0, 64}, .name = "bias" },
-	[FL_SPAN] = { .type = I64, .offset_bits = {0, 0}, .name = "start" }, { .type = I64, .offset_bits = {0, 64}, .name = "length" },
+	[FL_PAIR] = { .type = I64, .offset_bits = {0, 0}, .name = S_A }, { .type = I64, .offset_bits = {0, 64}, .name = S_B },
+	[FL_VEC3] = { .type = DOUBLE, .offset_bits = {0, 0}, .name = S_X }, { .type = DOUBLE, .offset_bits = {0, 64}, .name = S_Y },
+	{ .type = DOUBLE, .offset_bits = {0, 128}, .name = S_Z },
+	[FL_BIG] = { .type = ARR5, .offset_bits = {0, 0}, .name = S_V },
+	[FL_MIXED] = { .type = I32, .offset_bits = {0, 0}, .name = S_I }, { .type = FLOAT, .offset_bits = {0, 32}, .name = S_F },
+	[FL_OPS] = { .type = OP_PTR, .offset_bits = {0, 0}, .name = S_OP }, { .type = I64, .offset_bits = {0, 64}, .name = S_BIAS },
+	[FL_SPAN] = { .type = I64, .offset_bits = {0, 0}, .name = S_START }, { .type = I64, .offset_bits = {0, 64}, .name = S_LENGTH },
 };
 
 static const uint32_t guest_field_offsets[FL_END] = { 0, 64, 0, 64, 128, 0, 0, 32, 0, 64, 0, 64 };
@@ -118,16 +137,16 @@ static const struct emu_hl_ann annotations[] = {
 };
 
 static const struct emu_hl_func functions[] = {
-	{ .name = "mixed_args", .type = FUNCTION },
-	{ .name = "greeting", .type = GREETING, .ann_first = 0, .ann_count = 1 },
-	{ .name = "pair_value", .type = F_PAIR_VALUE }, { .name = "pair_make", .type = F_PAIR_MAKE },
-	{ .name = "vec3_scale", .type = F_VEC3_SCALE }, { .name = "big_sum", .type = F_BIG_SUM },
-	{ .name = "big_make", .type = F_BIG_MAKE }, { .name = "mixed_value", .type = F_MIXED_VALUE },
-	{ .name = "apply", .type = F_APPLY }, { .name = "hand_over", .type = F_HAND_OVER },
-	{ .name = "use_ops", .type = F_USE_OPS }, { .name = "span_end", .type = F_SPAN_END },
-	{ .name = "span_grow", .type = F_SPAN_GROW },
-	{ .name = "sum_list", .type = F_SUM_LIST, .ann_first = 1, .ann_count = 1 },
-	{ .name = "format_text", .type = F_FORMAT, .ann_first = 2, .ann_count = 1 },
+	{ .name = S_MIXED_ARGS, .type = FUNCTION },
+	{ .name = S_GREETING, .type = GREETING, .ann_first = 0, .ann_count = 1 },
+	{ .name = S_PAIR_VALUE, .type = F_PAIR_VALUE }, { .name = S_PAIR_MAKE, .type = F_PAIR_MAKE },
+	{ .name = S_VEC3_SCALE, .type = F_VEC3_SCALE }, { .name = S_BIG_SUM, .type = F_BIG_SUM },
+	{ .name = S_BIG_MAKE, .type = F_BIG_MAKE }, { .name = S_MIXED_VALUE, .type = F_MIXED_VALUE },
+	{ .name = S_APPLY, .type = F_APPLY }, { .name = S_HAND_OVER, .type = F_HAND_OVER },
+	{ .name = S_USE_OPS, .type = F_USE_OPS }, { .name = S_SPAN_END, .type = F_SPAN_END },
+	{ .name = S_SPAN_GROW, .type = F_SPAN_GROW },
+	{ .name = S_SUM_LIST, .type = F_SUM_LIST, .ann_first = 1, .ann_count = 1 },
+	{ .name = S_FORMAT_TEXT, .type = F_FORMAT, .ann_first = 2, .ann_count = 1 },
 };
 #define NFUNCS (sizeof(functions) / sizeof(functions[0]))
 
@@ -138,7 +157,7 @@ static const struct emu_hl_layout layout = {
 };
 static const struct emu_hl_library library = {
 	.name = "arm64_hostlib_test", .soname = "libdarling-arm64-hostlib-test.so.1",
-	.types = types, .ntypes = NTYPES, .fields = fields, .params = params,
+	.types = types, .ntypes = NTYPES, .fields = fields, .params = params, .strings = strings,
 	.anns = annotations, .funcs = functions, .nfuncs = NFUNCS, .darwin_arm64 = &layout,
 };
 const struct emu_hl_library* const emu_hl_libraries[] = { &library };
@@ -147,7 +166,7 @@ const size_t emu_hl_library_count = 1;
 const struct emu_hl_func* emu_hl_find(const char* name, const struct emu_hl_library** out)
 {
 	for (size_t i = 0; i < NFUNCS; ++i) {
-		if (strcmp(name, functions[i].name) == 0) {
+		if (strcmp(name, emu_hl_str(&library, functions[i].name)) == 0) {
 			*out = &library;
 			return &functions[i];
 		}
